@@ -6,9 +6,9 @@ This file records the changes to `polite-crawler-mcp` in each version. The chang
 
 ## Unreleased
 
-## 0.7.15 - 2026-11-29
+## 0.8.0 - 2026-11-29
 
-- **The server uses polite-crawler 0.7.15.** The changes of the library are in the [changelog of polite-crawler](../../CHANGELOG.md). The server does not change.
+- **The server uses polite-crawler 0.8.0.** The changes of the library are in the [changelog of polite-crawler](../../CHANGELOG.md). The server does not change.
 
 ## 0.7.14 - 2026-11-29
 

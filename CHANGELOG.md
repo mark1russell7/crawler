@@ -15,10 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
-## 0.7.15 - 2026-11-29
+## 0.8.0 - 2026-11-29
 
 - **A limit of the body for `fetchTransport`.** The transport of `polite-crawler/api` reads the body of an answer as a stream, and stops at a limit of bytes. Thus a server that sends a very large body or a body with no end cannot fill the memory of the client. Each new export is beta. [Send to a documented API](packages/polite-crawler/README.md#send-to-a-documented-api) tells how.
-  - The new option `maxBytes` of `FetchTransportOptions` sets the limit. The default is `API_MAX_BYTES`, 64 MiB, so a client with no limit of its own keeps its function. The new field `maxBytes` of an `Exchange` replaces the limit for one request.
+  - The new option `maxBytes` of `FetchTransportOptions` sets the limit. The default is `API_MAX_BYTES`, 64 MiB. This is a change of function: before 0.8.0, the transport had no limit. A client that reads a body of more than 64 MiB sets a larger `maxBytes`. The new field `maxBytes` of an `Exchange` replaces the limit for one request.
   - A body past the limit cancels the stream and throws a `BodyLimitError`, which extends `ApiError`. Its message tells the limit in bytes, and no part of the URL. A `content-length` past the limit stops the request before the read.
   - `send` counts a `BodyLimitError` as a failure of the host, not as a refusal of the client.
   - A `FetchLike` can give `body`, the stream of the `Response` of `fetch`. The text of a body is the same as the text of `text()`.

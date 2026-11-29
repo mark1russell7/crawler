@@ -1377,6 +1377,53 @@ const nextSeal = await sealKept(store.used(), process.env.KEPT_KEY!, { label: "e
 - **One compression for each entry.** Each entry is compressed alone before the encryption. So the size of the seal does not tell how the text of one answer matches the text of another answer.
 - **Web APIs only.** The functions use `crypto.subtle` and `CompressionStream`, so they run in Node.js and in a browser.
 
+### Sign a request for the S3 API
+
+`signSigV4` signs a request with AWS Signature Version 4 (SigV4). Use it for the S3 API and each store that is compatible with it, for example Backblaze B2. The signer does not send the request, and it has no clock. You give the time and the SHA-256 of the body. The signer gives the headers to add and the URL to send.
+
+```ts
+import { payloadHash, signSigV4 } from "polite-crawler/api";
+
+const body = new TextEncoder().encode("hello");
+const signed = await signSigV4({
+  method: "PUT",
+  url: "https://s3.us-west-004.backblazeb2.com/example-bucket/notes/hello.txt",
+  headers: { "content-type": "text/plain" },
+  payloadHash: await payloadHash(body),
+  credentials: { accessKeyId: process.env.S3_KEY_ID!, secretAccessKey: process.env.S3_SECRET! },
+  region: "us-west-004",
+  time: Date.now(),
+});
+await fetch(signed.url, {
+  method: "PUT",
+  headers: { "content-type": "text/plain", ...signed.headers },
+  body,
+});
+```
+
+`signedFetch` signs each request of a `fetch` with the text body of the request and the time of a clock that you give. Use it with `fetchTransport`:
+
+```ts
+import { fetchTransport, signedFetch } from "polite-crawler/api";
+import { realClock } from "polite-crawler/politeness";
+
+const transport = fetchTransport({
+  userAgent: "example-app/1.0 (ops@example.com)",
+  fetch: signedFetch((url, init) => fetch(url, init), {
+    credentials: { accessKeyId: process.env.S3_KEY_ID!, secretAccessKey: process.env.S3_SECRET! },
+    region: "us-west-004",
+    now: realClock.now,
+  }),
+});
+```
+
+- **The rules of S3.** The signer encodes each segment of the path one time, and it does not remove a segment. An encoded slash (`%2F`) in a key stays in its segment. Send the URL of the result, because its path is the signed path.
+- **The query.** The signer sorts the parameters and encodes them as RFC 3986 tells. A plus sign is a plus sign: encode a space as `%20`.
+- **The headers.** The signer signs each header of the request, with the name in lowercase and the value trimmed. It does not sign the headers that a proxy can change, for example `user-agent`. It adds `x-amz-date` and `x-amz-content-sha256`, and `x-amz-security-token` for temporary credentials.
+- **The body.** `payloadHash` gives the SHA-256 of a body. `UNSIGNED_PAYLOAD` signs no body, and S3 accepts it over HTTPS. `signedFetch` signs only a text body: for a body of bytes, use `signSigV4`.
+- **Other services.** Give `service` for an AWS service that is not S3. The signer uses the rules of S3 for the path of each service, so it does not normalize a path.
+- **Web APIs only.** The functions use `crypto.subtle`, so they operate in Node.js and in a browser. The tests use the published AWS test vectors.
+
 ### Quotas of a key
 
 Many free API keys have a quota: a count of calls or messages in each day, month or window. The pace of the host does not count it. `quotaGate` counts the calls of one key, and it refuses a call over the quota before the provider does. `withQuota` puts a gate on an async function and keeps its type. So it fits each path of a call: a `fetch` that a client takes, a transport of `send` and `poll`, or a different client.

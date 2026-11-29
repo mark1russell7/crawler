@@ -507,10 +507,12 @@ decodeBody: build/text.d.mts#decodeBody
 
 ## ./api (build/api.d.mts): names
 
+API_MAX_BYTES: build/api.d.mts#API_MAX_BYTES
 API_TIMEOUT_MS: build/api.d.mts#API_TIMEOUT_MS
 Answer: build/api.d.mts#Answer
 ApiError: build/api.d.mts#ApiError
 ApiScheduler: build/api.d.mts#ApiScheduler
+BodyLimitError: build/api.d.mts#BodyLimitError
 type Classified: build/classify.d.mts#Classified
 Condition: build/api.d.mts#Condition
 Conditions: build/api.d.mts#Conditions
@@ -649,6 +651,9 @@ polite-crawler: ./build/cli.mjs
 
 ## Declarations
 
+### build/api.d.mts#API_MAX_BYTES
+export declare const API_MAX_BYTES: number;
+
 ### build/api.d.mts#API_TIMEOUT_MS
 export declare const API_TIMEOUT_MS: number;
 
@@ -667,6 +672,13 @@ export declare class ApiError extends Error {
 export interface ApiScheduler<S extends Signal = AbortSignal> {
   run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
   readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
+}
+
+### build/api.d.mts#BodyLimitError
+export declare class BodyLimitError extends ApiError {
+  override readonly name: string;
+  readonly limit: number;
+  constructor(message: string, limit: number);
 }
 
 ### build/api.d.mts#Condition
@@ -689,6 +701,7 @@ export interface Exchange {
   readonly headers: Readonly<Record<string, string>>;
   readonly body: string | null;
   readonly read?: "text" | "bytes" | undefined;
+  readonly maxBytes?: number | undefined;
 }
 
 ### build/api.d.mts#FetchLike
@@ -706,6 +719,15 @@ export type FetchLike = (url: string, init: {
   };
   text(): Promise<string>;
   arrayBuffer?(): Promise<ArrayBuffer>;
+  readonly body?: {
+    getReader(): {
+      read(): Promise<{
+        readonly done: boolean;
+        readonly value?: Uint8Array | undefined;
+      }>;
+      cancel(reason?: unknown): Promise<void>;
+    };
+  } | null;
 }>;
 
 ### build/api.d.mts#FetchTransportOptions
@@ -713,6 +735,7 @@ export interface FetchTransportOptions {
   readonly userAgent: string;
   readonly timeoutMs?: number | undefined;
   readonly fetch?: FetchLike | undefined;
+  readonly maxBytes?: number | undefined;
 }
 
 ### build/api.d.mts#Grant
@@ -3141,7 +3164,7 @@ export declare const VENUE_LIMITS: {
 };
 
 ### build/index.d.mts#VERSION
-export declare const VERSION = "0.7.14";
+export declare const VERSION = "0.8.0";
 
 ### build/index.d.mts#Variant
 type Variant = "plain" | "rendered";

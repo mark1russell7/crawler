@@ -13,6 +13,9 @@ export interface Answer {
 }
 
 // @beta
+export const API_MAX_BYTES: number;
+
+// @beta
 export const API_TIMEOUT_MS: number;
 
 // @beta
@@ -26,6 +29,14 @@ export interface ApiScheduler<S extends Signal = AbortSignal> {
     // (undocumented)
     run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
     readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
+}
+
+// @beta
+export class BodyLimitError extends ApiError {
+    constructor(message: string, limit: number);
+    readonly limit: number;
+    // (undocumented)
+    override readonly name: string;
 }
 
 // @public (undocumented)
@@ -56,6 +67,7 @@ export interface Conditions {
 export interface Exchange {
     readonly body: string | null;
     readonly headers: Readonly<Record<string, string>>;
+    readonly maxBytes?: number | undefined;
     readonly method: string;
     readonly read?: "text" | "bytes" | undefined;
     // (undocumented)
@@ -77,6 +89,15 @@ export type FetchLike = (url: string, init: {
     };
     text(): Promise<string>;
     arrayBuffer?(): Promise<ArrayBuffer>;
+    readonly body?: {
+        getReader(): {
+            read(): Promise<{
+                readonly done: boolean;
+                readonly value?: Uint8Array | undefined;
+            }>;
+            cancel(reason?: unknown): Promise<void>;
+        };
+    } | null;
 }>;
 
 // @beta
@@ -85,6 +106,7 @@ export function fetchTransport(options: FetchTransportOptions): Transport;
 // @beta
 export interface FetchTransportOptions {
     readonly fetch?: FetchLike | undefined;
+    readonly maxBytes?: number | undefined;
     readonly timeoutMs?: number | undefined;
     readonly userAgent: string;
 }

@@ -32,6 +32,7 @@ export function downloadPinned(client: PinnedClient, name: string, source: Pinne
 export interface Exchange {
     readonly body: string | null;
     readonly headers: Readonly<Record<string, string>>;
+    readonly maxBytes?: number | undefined;
     readonly method: string;
     readonly read?: "text" | "bytes" | undefined;
     // (undocumented)

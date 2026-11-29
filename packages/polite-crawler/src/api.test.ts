@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  API_MAX_BYTES,
   API_TIMEOUT_MS,
   ApiError,
+  BodyLimitError,
   TOKEN_MARGIN_MS,
   fetchTransport,
   poll,
@@ -579,6 +581,278 @@ describe("fetchTransport", () => {
       expect(error.message).toBe("Example gave no answer to the thing: no answer in 1 s");
     }
     const stopped = await failure(send(pace, transport, input()));
+    expect(stopped.message).toContain("5 failures in a row");
+  });
+});
+
+/** A record of what the transport did with the stream of a body. */
+interface StreamLog {
+  /** This value is the number of reads that the stream answered. */
+  pulls: number;
+  /** This value is the reason of the cancel, or undefined when nothing cancelled the stream. */
+  cancelled: unknown;
+  /** This value is true after a call of `text` or `arrayBuffer`. */
+  buffered: boolean;
+  /** This value is the signal of the last request. */
+  signal: AbortSignal | undefined;
+}
+
+/**
+ * A fetch function that gives the body as a stream of chunks, as the `Response` of `fetch` does.
+ * Each read gives one chunk. With `endless`, the stream gives the last chunk again after the list.
+ */
+const streamFetch = (
+  chunks: readonly Uint8Array[],
+  options: { status?: number; headers?: Record<string, string>; endless?: boolean } = {},
+): { fetch: FetchLike; log: StreamLog } => {
+  const log: StreamLog = { pulls: 0, cancelled: undefined, buffered: false, signal: undefined };
+  const fetch: FetchLike = (_url, init) => {
+    log.signal = init.signal;
+    let index = 0;
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          const chunk = chunks[index] ?? (options.endless === true ? chunks.at(-1) : undefined);
+          index += 1;
+          if (chunk === undefined) {
+            controller.close();
+            return;
+          }
+          log.pulls += 1;
+          controller.enqueue(chunk.slice());
+        },
+        cancel(reason) {
+          log.cancelled = reason;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    const buffered = (): never => {
+      log.buffered = true;
+      throw new Error("The transport read a stream body with a buffered method.");
+    };
+    return Promise.resolve({
+      status: options.status ?? 200,
+      statusText: "OK",
+      headers: new Headers(options.headers ?? {}),
+      text: () => Promise.resolve(buffered()),
+      arrayBuffer: () => Promise.resolve(buffered()),
+      body,
+    });
+  };
+  return { fetch, log };
+};
+
+const utf8 = (text: string): Uint8Array => new TextEncoder().encode(text);
+
+describe("fetchTransport and the limit of the body", () => {
+  it("gives a text body under the limit and at the limit, and refuses one byte more", async () => {
+    const at = streamFetch([utf8("01234"), utf8("56789")]);
+    const transport = fetchTransport({ userAgent: "app/1.0", maxBytes: 10, fetch: at.fetch });
+    expect((await transport(get(), undefined)).body).toBe("0123456789");
+    const under = streamFetch([utf8("0123"), utf8("4")]);
+    expect(
+      (
+        await fetchTransport({ userAgent: "app/1.0", maxBytes: 10, fetch: under.fetch })(
+          get(),
+          undefined,
+        )
+      ).body,
+    ).toBe("01234");
+    expect([at.log.cancelled, at.log.buffered]).toEqual([undefined, false]);
+    const over = streamFetch([utf8("01234"), utf8("567890"), utf8("never read")]);
+    const error = await failure(
+      fetchTransport({ userAgent: "app/1.0", maxBytes: 10, fetch: over.fetch })(get(), undefined),
+    );
+    expect(error).toBeInstanceOf(BodyLimitError);
+    expect(error).toBeInstanceOf(ApiError);
+    expect(error.message).toBe("The body of the answer is larger than the limit of 10 bytes.");
+    expect((error as BodyLimitError).limit).toBe(10);
+    expect(over.log.pulls).toBe(2);
+    expect(over.log.cancelled).toBe(error);
+    expect(over.log.signal?.aborted).toBe(true);
+  });
+
+  it("gives a binary body under the limit and at the limit, and refuses one byte more", async () => {
+    const binary = new Uint8Array([0x1f, 0x8b, 0x08, 0x00, 0xff, 0xfe]);
+    const read = { ...get(), read: "bytes" as const };
+    const at = streamFetch([binary.subarray(0, 4), binary.subarray(4)]);
+    const answer = await fetchTransport({ userAgent: "app/1.0", maxBytes: 6, fetch: at.fetch })(
+      read,
+      undefined,
+    );
+    expect(answer.body).toBe("");
+    expect(answer.bytes).toEqual(binary);
+    const under = streamFetch([binary.subarray(0, 5)]);
+    expect(
+      (
+        await fetchTransport({ userAgent: "app/1.0", maxBytes: 6, fetch: under.fetch })(
+          read,
+          undefined,
+        )
+      ).bytes,
+    ).toEqual(binary.subarray(0, 5));
+    const over = streamFetch([binary, new Uint8Array([0])]);
+    const error = await failure(
+      fetchTransport({ userAgent: "app/1.0", maxBytes: 6, fetch: over.fetch })(read, undefined),
+    );
+    expect(error).toBeInstanceOf(BodyLimitError);
+    expect(error.message).toBe("The body of the answer is larger than the limit of 6 bytes.");
+    expect(over.log.cancelled).toBe(error);
+  });
+
+  it("stops a body that does not end at the limit, after few reads", async () => {
+    const { fetch, log } = streamFetch([new Uint8Array(1024)], { endless: true });
+    const transport = fetchTransport({ userAgent: "app/1.0", maxBytes: 4096, fetch });
+    const error = await failure(transport({ ...get(), read: "bytes" }, undefined));
+    expect(error).toBeInstanceOf(BodyLimitError);
+    expect(log.pulls).toBe(5);
+    expect(log.cancelled).toBe(error);
+  });
+
+  it("lets the limit of an exchange replace the limit of the transport, in each direction", async () => {
+    const body = [utf8("0123456789")];
+    const small = fetchTransport({
+      userAgent: "app/1.0",
+      maxBytes: 4,
+      fetch: streamFetch(body).fetch,
+    });
+    expect((await small({ ...get(), maxBytes: 10 }, undefined)).body).toBe("0123456789");
+    expect(await failure(small(get(), undefined))).toBeInstanceOf(BodyLimitError);
+    const large = fetchTransport({ userAgent: "app/1.0", fetch: streamFetch(body).fetch });
+    const error = await failure(large({ ...get(), maxBytes: 9 }, undefined));
+    expect(error.message).toBe("The body of the answer is larger than the limit of 9 bytes.");
+  });
+
+  it("stops before the read when the content-length is larger than the limit", async () => {
+    const { fetch, log } = streamFetch([utf8("0123456789x")], {
+      headers: { "content-length": "11" },
+    });
+    const transport = fetchTransport({ userAgent: "app/1.0", maxBytes: 10, fetch });
+    const error = await failure(transport(get(), undefined));
+    expect(error).toBeInstanceOf(BodyLimitError);
+    expect(error.message).toBe(
+      "The answer has a content-length of 11 bytes. That is larger than the limit of 10 bytes.",
+    );
+    expect(log.pulls).toBe(0);
+    expect(log.cancelled).toBe(error);
+    expect(log.signal?.aborted).toBe(true);
+    // a content-length at the limit is correct
+    const at = streamFetch([utf8("0123456789")], { headers: { "content-length": "10" } });
+    expect(
+      (
+        await fetchTransport({ userAgent: "app/1.0", maxBytes: 10, fetch: at.fetch })(
+          get(),
+          undefined,
+        )
+      ).body,
+    ).toBe("0123456789");
+  });
+
+  it("does not use the content-length of a coded body, of a HEAD or of a 304", async () => {
+    const large = { "content-length": "999" };
+    const coded = streamFetch([utf8("short")], {
+      headers: { ...large, "content-encoding": "gzip" },
+    });
+    const options = { userAgent: "app/1.0", maxBytes: 10 };
+    expect((await fetchTransport({ ...options, fetch: coded.fetch })(get(), undefined)).body).toBe(
+      "short",
+    );
+    const head = streamFetch([], { headers: large });
+    const answer = await fetchTransport({ ...options, fetch: head.fetch })(
+      { ...get(), method: "HEAD" },
+      undefined,
+    );
+    expect(answer.body).toBe("");
+    const unchanged = streamFetch([], { status: 304, headers: large });
+    expect(
+      (await fetchTransport({ ...options, fetch: unchanged.fetch })(get(), undefined)).status,
+    ).toBe(304);
+  });
+
+  it("decodes a text body as text() of fetch does: no byte order mark, U+FFFD for bad bytes", async () => {
+    // a byte order mark, a character of 4 bytes cut across two chunks, and two bytes that are not UTF-8
+    const bytes = new Uint8Array([
+      0xef, 0xbb, 0xbf, 0x61, 0xf0, 0x9f, 0x98, 0x80, 0xff, 0xc3, 0x62,
+    ]);
+    const { fetch } = streamFetch([bytes.subarray(0, 6), bytes.subarray(6)]);
+    const answer = await fetchTransport({ userAgent: "app/1.0", fetch })(get(), undefined);
+    expect(answer.body).toBe(await new Response(bytes).text());
+    expect(answer.body).toBe("a\u{1f600}��b");
+  });
+
+  it("examines the size of a body after the read for a fetch function with no body stream", async () => {
+    const options = { userAgent: "app/1.0", maxBytes: 6 };
+    // three characters of 2 bytes each in UTF-8, and a character of 4 bytes
+    const text = (body: string) =>
+      fetchTransport({ ...options, fetch: fakeFetch({ status: 200, body }).fetch });
+    expect((await text("ééé")(get(), undefined)).body).toBe("ééé");
+    expect(await failure(text("éééa")(get(), undefined))).toBeInstanceOf(BodyLimitError);
+    expect((await text("ab\u{1f600}")(get(), undefined)).body).toBe("ab\u{1f600}");
+    expect(await failure(text("abc\u{1f600}")(get(), undefined))).toBeInstanceOf(BodyLimitError);
+    expect(await failure(text("1234567")(get(), undefined))).toBeInstanceOf(BodyLimitError);
+    const bytes = (length: number) =>
+      fetchTransport({
+        ...options,
+        fetch: fakeFetch({ status: 200, bytes: new Uint8Array(length) }).fetch,
+      })({ ...get(), read: "bytes" }, undefined);
+    expect((await bytes(6)).bytes).toHaveLength(6);
+    expect(await failure(bytes(7))).toBeInstanceOf(BodyLimitError);
+  });
+
+  it("stops a fetch function with no body stream before the read when the content-length is too large", async () => {
+    let read = false;
+    let signal: AbortSignal | undefined;
+    const fetch: FetchLike = (_url, init) => {
+      signal = init.signal;
+      return Promise.resolve({
+        status: 200,
+        statusText: "OK",
+        headers: new Headers({ "content-length": "7" }),
+        text: () => {
+          read = true;
+          return Promise.resolve("1234567");
+        },
+      });
+    };
+    const error = await failure(
+      fetchTransport({ userAgent: "app/1.0", maxBytes: 6, fetch })(get(), undefined),
+    );
+    expect(error).toBeInstanceOf(BodyLimitError);
+    expect(read).toBe(false);
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it("refuses a limit that is not a positive whole number", async () => {
+    for (const maxBytes of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => fetchTransport({ userAgent: "app/1.0", maxBytes })).toThrow(ApiError);
+      const transport = fetchTransport({ userAgent: "app/1.0", fetch: streamFetch([]).fetch });
+      const error = await failure(transport({ ...get(), maxBytes }, undefined));
+      expect(error).toBeInstanceOf(ApiError);
+      expect(error).not.toBeInstanceOf(BodyLimitError);
+    }
+  });
+
+  it("keeps the function of a client with no limit: the default is 64 MiB", async () => {
+    expect(API_MAX_BYTES).toBe(67_108_864);
+    const chunk = new Uint8Array(1024 * 1024).fill(0x61);
+    const { fetch, log } = streamFetch([chunk, chunk, chunk]);
+    const answer = await fetchTransport({ userAgent: "app/1.0", fetch })(get(), undefined);
+    expect(answer.body).toHaveLength(3 * 1024 * 1024);
+    expect([log.pulls, log.cancelled, log.buffered]).toEqual([3, undefined, false]);
+  });
+
+  it("counts a body past the limit as a failure of the host, and gives the error as it is", async () => {
+    const { pace } = fakePace();
+    const { fetch } = streamFetch([utf8("0123456789")]);
+    const transport = fetchTransport({ userAgent: "app/1.0", maxBytes: 4, fetch });
+    for (let round = 0; round < 5; round += 1) {
+      const error = await failure(send(pace, transport, input()));
+      expect(error).toBeInstanceOf(BodyLimitError);
+      expect(error.message).toBe("The body of the answer is larger than the limit of 4 bytes.");
+    }
+    const stopped = await failure(send(pace, transport, input()));
+    expect(stopped).not.toBeInstanceOf(BodyLimitError);
     expect(stopped.message).toContain("5 failures in a row");
   });
 });

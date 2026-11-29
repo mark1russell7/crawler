@@ -15,6 +15,14 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.0 - 2026-11-29
+
+- **A limit of the body for `fetchTransport`.** The transport of `polite-crawler/api` reads the body of an answer as a stream, and stops at a limit of bytes. Thus a server that sends a very large body or a body with no end cannot fill the memory of the client. Each new export is beta. [Send to a documented API](packages/polite-crawler/README.md#send-to-a-documented-api) tells how.
+  - The new option `maxBytes` of `FetchTransportOptions` sets the limit. The default is `API_MAX_BYTES`, 64 MiB. This is a change of function: before 0.8.0, the transport had no limit. A client that reads a body of more than 64 MiB sets a larger `maxBytes`. The new field `maxBytes` of an `Exchange` replaces the limit for one request.
+  - A body past the limit cancels the stream and throws a `BodyLimitError`, which extends `ApiError`. Its message tells the limit in bytes, and no part of the URL. A `content-length` past the limit stops the request before the read.
+  - `send` counts a `BodyLimitError` as a failure of the host, not as a refusal of the client.
+  - A `FetchLike` can give `body`, the stream of the `Response` of `fetch`. The text of a body is the same as the text of `text()`.
+
 ## 0.7.14 - 2026-11-29
 
 - **Sign a request for the S3 API.** `signSigV4` of `polite-crawler/api` signs a request with AWS Signature Version 4, for the S3 API and each store that is compatible with it. The signer is pure: the caller gives the time and the SHA-256 of the body (`payloadHash`), and the signer gives the headers to add. It follows the canonical rules of S3 and uses only `crypto.subtle`, and `signedFetch` signs each request of a `fetch`. Each export is beta. [Sign a request for the S3 API](packages/polite-crawler/README.md#sign-a-request-for-the-s3-api) tells how.

@@ -4,6 +4,7 @@ import { createBrotliDecompress, createGunzip, createInflate, createInflateRaw }
 import type { Dispatcher } from "undici";
 import { Agent, request } from "undici";
 import type { BlobStore } from "./blobs.ts";
+import { cappedBytes } from "./capped.ts";
 import type { Classified, Outcome } from "./classify.ts";
 import { classify } from "./classify.ts";
 import type { Variant } from "./docs.ts";
@@ -759,22 +760,16 @@ const readBody = async (
       stream = source.pipe(decoder);
     }
   }
-  const chunks: Buffer[] = [];
-  let size = 0;
+  const kept = cappedBytes(maxBytes);
   let truncated = false;
   let cut = false;
   try {
     for await (const chunk of stream as AsyncIterable<Buffer>) {
-      const room = maxBytes - size;
-      if (chunk.length > room) {
-        // the chunk that crosses the maximum gives its first part
-        if (room > 0) chunks.push(chunk.subarray(0, room));
-        size += Math.max(0, room);
+      // the chunk that crosses the maximum gives its first part
+      if (!kept.add(chunk)) {
         truncated = true;
         break;
       }
-      chunks.push(chunk);
-      size += chunk.length;
       if (rawBytes > rawCap) {
         truncated = true;
         break;
@@ -783,7 +778,7 @@ const readBody = async (
   } catch (error) {
     const transport = body.errored !== null || decoders.length === 0;
     // a server that closes a compressed body early: the part before the end is still the page
-    if (!transport && size > 0 && endedEarly(error)) {
+    if (!transport && kept.size > 0 && endedEarly(error)) {
       cut = true;
       truncated = true;
     } else {
@@ -794,13 +789,7 @@ const readBody = async (
     for (const decoder of decoders) decoder.destroy();
   }
   // one copy into a buffer of its own, so no reader sees the shared pool of Node.js
-  const bytes = new Uint8Array(size);
-  let at = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, at);
-    at += chunk.length;
-  }
-  return { bytes, truncated, cut };
+  return { bytes: kept.bytes(), truncated, cut };
 };
 
 /**

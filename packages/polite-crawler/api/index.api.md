@@ -3130,7 +3130,7 @@ export const verifySignature: (request: SignedRequest, directory: KeyDirectory, 
 }) => SignatureCheck;
 
 // @public
-export const VERSION = "0.7.14";
+export const VERSION = "0.7.15";
 
 // @public
 export interface VersionAt {

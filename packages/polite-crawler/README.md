@@ -1277,6 +1277,8 @@ const answer = await send(pace, transport, {
 
 - **The transport is a port.** `fetchTransport` sends with `fetch`. Give a different HTTP client, or a fake in a test. The send changes no part of the exchange.
 - **A User-Agent and a time limit.** `fetchTransport` needs a User-Agent that names the client and a contact. Some APIs refuse a request with no User-Agent. It stops a request and its body after `timeoutMs` (default 30 seconds), and the send counts that as a failure of the host. It does not follow a redirect.
+- **One time limit for each transport.** An exchange has no time limit of its own. The signal of the caller can stop a request before `timeoutMs`, but not after it. For a slow download, make a second transport with a longer `timeoutMs`.
+- **A limit of the body.** `fetchTransport` reads the body as a stream and stops at `maxBytes` (default `API_MAX_BYTES`, 64 MiB). The `maxBytes` of an exchange replaces the limit for that exchange. A `content-length` past the limit stops the request before the read. A body past the limit throws a `BodyLimitError`, and the send counts it as a failure of the host.
 - **The reaction is the reaction of the crawler.** `reactToOutcome` sets the rest and the stops of the host after each answer. A 429 waits the `Retry-After`, a 403 stops the host, and five failures in sequence stop it.
 - **Each answer comes back.** The send gives each status to the caller. It throws an `ApiError` only when the API gives no answer, or when the host is stopped.
 - **Tokens.** `tokenStore` keeps one token of the OAuth 2.0 client credentials grant, and `readGrant` reads the answer of the token endpoint. `sendWithToken` gets a new token after a 401 and sends one more time. A second 401 stops the host.

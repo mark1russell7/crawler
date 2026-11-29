@@ -7,8 +7,8 @@
  * The module imports no Node.js module, and it uses no type of a platform except the signal.
  *
  * The module also has the OAuth 2.0 client credentials grant (RFC 6749, section 4.4): `readGrant`,
- * `tokenStore` and `sendWithToken`. `fetchTransport` is a transport over `fetch` with a User-Agent
- * and a time limit. `poll` sends conditional requests. `freshUntil` gives the end of the freshness
+ * `tokenStore` and `sendWithToken`. `fetchTransport` is a transport over `fetch` with a User-Agent,
+ * a time limit and a limit of the body. `poll` sends conditional requests. `freshUntil` gives the end of the freshness
  * of an answer (RFC 9111), so a client that keeps answers knows when to ask again. `keptFetch` and
  * `keepAnswer` keep the last full answer of a GET with its body, so a 304 gives the kept answer. The
  * client decides where the store is: a store is data. Each export is beta: a minor version can
@@ -19,7 +19,8 @@
  * `signSigV4` signs a request with AWS Signature Version 4 for the S3 API and the stores that are
  * compatible with it. `signedFetch` signs each request of a `fetch`.
  */
-import { ApiError } from "./api-error.ts";
+import { ApiError, BodyLimitError } from "./api-error.ts";
+import { cappedBytes } from "./capped.ts";
 import type { Classified } from "./classify.ts";
 import { classify } from "./classify.ts";
 import type { HostStateStore, Paced, PolicyOptions, ValidatorAnswer } from "./politeness.ts";
@@ -37,7 +38,7 @@ import {
   keptRequestHeaders,
 } from "./kept.ts";
 
-export { ApiError, isApiError } from "./api-error.ts";
+export { ApiError, BodyLimitError, isApiError } from "./api-error.ts";
 export type { Classified, Outcome } from "./classify.ts";
 export { freshUntil } from "./freshness.ts";
 export type { KeepOptions, Kept, KeptAnswer, KeptMemory, KeptStore } from "./kept.ts";
@@ -113,6 +114,11 @@ export interface Exchange {
    * body as text. With `bytes`, the reply has the body in `bytes`, and its `body` is empty.
    */
   readonly read?: "text" | "bytes" | undefined;
+  /**
+   * This value is the limit of the body of the answer, in bytes, for this exchange. It replaces the
+   * limit of the transport. `fetchTransport` reads it. A different transport can ignore it.
+   */
+  readonly maxBytes?: number | undefined;
 }
 
 /**
@@ -256,12 +262,13 @@ export function statusLine(reply: Reply): string {
  * - A `QuotaError` of the transport (`withQuota`) does not change the host.
  * - An `ApiError` of the transport is a refusal of the client, for example a `FetchLike` with no
  *   `arrayBuffer` for an exchange that reads bytes. The host gets only its rest, and its counts do not change.
+ * - A `BodyLimitError` of the transport is a failure of the host: the server sent a body that is too large.
  *
  * The function gives each answer, with each status. The caller reads the status.
  *
  * @throws ApiError when the API gives no answer, or when the host is stopped. `redact` examined the message.
  * @throws QuotaError of the transport, as it is, when a quota refuses the exchange.
- * @throws the ApiError of the transport, as it is, when the transport refuses the exchange.
+ * @throws the ApiError of the transport, as it is, when the transport refuses the exchange or the body is too large.
  * @throws the reason of the signal, when the signal stops the exchange.
  * @beta
  */
@@ -306,7 +313,9 @@ export async function send<S extends Signal = AbortSignal>(
           if (isQuotaError(error)) return { value: { error }, delayMs: 0 };
           // a request that the caller stopped is no fault of the host, and neither is a refusal of the
           // client. Only an ApiError of this copy is a refusal: an error of a different library can have its name.
-          const neutral = signal?.aborted === true || error instanceof ApiError;
+          // A body past its limit is a fault of the server, so it counts as a failure.
+          const refusal = error instanceof ApiError && !(error instanceof BodyLimitError);
+          const neutral = signal?.aborted === true || refusal;
           const facts: OutcomeFacts = {
             outcome: "error",
             status: 0,
@@ -507,8 +516,18 @@ export type FetchLike = (
   readonly statusText: string;
   readonly headers: { forEach(callback: (value: string, name: string) => void): void };
   text(): Promise<string>;
-  /** The transport uses this member only for an exchange that reads `bytes`. */
+  /** The transport uses this member only for an exchange that reads `bytes`, and only when `body` is absent. */
   arrayBuffer?(): Promise<ArrayBuffer>;
+  /**
+   * This value is the body as a stream of bytes. The `Response` of `fetch` has it. When it is
+   * present, the transport reads it and stops at the limit of the body.
+   */
+  readonly body?: {
+    getReader(): {
+      read(): Promise<{ readonly done: boolean; readonly value?: Uint8Array | undefined }>;
+      cancel(reason?: unknown): Promise<void>;
+    };
+  } | null;
 }>;
 
 /**
@@ -517,6 +536,14 @@ export type FetchLike = (
  * @beta
  */
 export const API_TIMEOUT_MS: number = 30_000;
+
+/**
+ * The default limit of the body of one answer of `fetchTransport`: 64 MiB (67108864 bytes). The
+ * limit is large, so a client that has no limit of its own keeps its function.
+ *
+ * @beta
+ */
+export const API_MAX_BYTES: number = 64 * 1024 * 1024;
 
 /**
  * The options of `fetchTransport`.
@@ -534,7 +561,67 @@ export interface FetchTransportOptions {
   readonly timeoutMs?: number | undefined;
   /** This function sends the request. The default is the global `fetch`. */
   readonly fetch?: FetchLike | undefined;
+  /**
+   * This value is the limit of the body of one answer, in bytes. The `maxBytes` of an exchange
+   * replaces it. The default is `API_MAX_BYTES`.
+   */
+  readonly maxBytes?: number | undefined;
 }
+
+/** This function tells if a value is a limit of a body: a whole number of bytes, 1 or more. */
+const isLimit = (value: number): boolean => Number.isSafeInteger(value) && value > 0;
+
+/** An answer with one of these statuses has no body, so its `content-length` does not count. */
+const NO_BODY: ReadonlySet<number> = new Set([204, 205, 304]);
+
+/** This function gives the number of bytes of a text in UTF-8, with no copy of the text. */
+const utf8Length = (text: string): number => {
+  let length = 0;
+  for (let at = 0; at < text.length; at += 1) {
+    const code = text.charCodeAt(at);
+    if (code < 0x80) length += 1;
+    else if (code < 0x800) length += 2;
+    else if (code >= 0xd800 && code <= 0xdbff && (text.charCodeAt(at + 1) & 0xfc00) === 0xdc00) {
+      length += 4;
+      at += 1;
+    } else length += 3;
+  }
+  return length;
+};
+
+/** This function tells if the UTF-8 form of a text has more bytes than the limit. */
+const textOver = (text: string, limit: number): boolean => {
+  // each unit of UTF-16 gives 1 to 3 bytes, so the length of the text often tells the result
+  if (text.length > limit) return true;
+  if (text.length * 3 <= limit) return false;
+  return utf8Length(text) > limit;
+};
+
+/** The stream of a body that `fetchTransport` reads. */
+type BodyStream = NonNullable<Awaited<ReturnType<FetchLike>>["body"]>;
+
+/**
+ * This function reads a stream of bytes up to the limit. Past the limit, it cancels the stream and
+ * throws the error of `over`.
+ */
+const readLimited = async (
+  body: BodyStream,
+  limit: number,
+  over: () => BodyLimitError,
+): Promise<Uint8Array> => {
+  const reader = body.getReader();
+  const kept = cappedBytes(limit);
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return kept.bytes();
+    if (value !== undefined && !kept.add(value)) {
+      const error = over();
+      // the cancel stops the download and frees the socket. The error does not wait for it.
+      reader.cancel(error).catch(() => undefined);
+      throw error;
+    }
+  }
+};
 
 /** A User-Agent is printable ASCII, from 1 to 512 characters, with no space at an end. */
 const USER_AGENT = /^[!-~](?:[ -~]{0,510}[!-~])?$/;
@@ -543,10 +630,18 @@ const USER_AGENT = /^[!-~](?:[ -~]{0,510}[!-~])?$/;
  * This function makes a transport over `fetch`. The transport sends the User-Agent, does not
  * follow a redirect, and stops a request after the time limit. A request that the time limit
  * stopped throws an error, and `send` counts it as a failure of the host. A request that the
- * signal stopped throws the reason of the signal. For an exchange that reads `bytes`, the
- * transport reads the body with `arrayBuffer`.
+ * signal stopped throws the reason of the signal.
  *
- * @throws ApiError when the User-Agent is not printable ASCII, or when the time limit is not a positive number.
+ * The transport reads the body as a stream, up to the limit of the body (`maxBytes`). A body past
+ * the limit stops the read and throws a `BodyLimitError`. `send` counts it as a failure of the host.
+ * A `content-length` past the limit stops the request before the read, when the answer has no content
+ * coding. The text of a body is its UTF-8 decode, as `text()` of `fetch` gives it, with no byte
+ * order mark.
+ *
+ * A `FetchLike` with no `body` gives the body with `text`, or with `arrayBuffer` for an exchange
+ * that reads `bytes`. The transport then examines the size after the read.
+ *
+ * @throws ApiError when the User-Agent is not printable ASCII, or when the time limit or the limit of the body is not a positive number.
  * @beta
  */
 export function fetchTransport(options: FetchTransportOptions): Transport {
@@ -562,10 +657,26 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
       `The time limit of the transport is not a positive number: ${String(timeoutMs)}.`,
     );
   }
+  const maxBytes = options.maxBytes ?? API_MAX_BYTES;
+  if (!isLimit(maxBytes)) {
+    throw new ApiError(
+      `The limit of the body of the transport is not a positive whole number: ${String(maxBytes)}.`,
+    );
+  }
   const fetchOf: FetchLike = options.fetch ?? ((url, init) => globalThis.fetch(url, init));
   return async (exchange, signal) => {
+    const limit = exchange.maxBytes ?? maxBytes;
+    if (!isLimit(limit)) {
+      throw new ApiError(
+        `The limit of the body of the exchange is not a positive whole number: ${String(limit)}.`,
+      );
+    }
     const timeout = AbortSignal.timeout(timeoutMs);
-    const both = signal === undefined ? timeout : AbortSignal.any([signal, timeout]);
+    // this signal stops the download of a body past its limit, also for a FetchLike with no body
+    const stop = new AbortController();
+    const both = AbortSignal.any(
+      signal === undefined ? [timeout, stop.signal] : [signal, timeout, stop.signal],
+    );
     const headers: Record<string, string> = { "user-agent": userAgent, ...exchange.headers };
     try {
       const response = await fetchOf(exchange.url, {
@@ -584,8 +695,40 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
         statusText: response.statusText,
         headers: replyHeaders,
       };
+      const over = (declared?: number): BodyLimitError => {
+        stop.abort();
+        const what =
+          declared === undefined
+            ? "The body of the answer is larger"
+            : `The answer has a content-length of ${String(declared)} bytes. That is larger`;
+        return new BodyLimitError(`${what} than the limit of ${String(limit)} bytes.`, limit);
+      };
+      const length = replyHeaders["content-length"] ?? "";
+      const declared = /^\d+$/.test(length) ? Number(length) : 0;
+      const coding = (replyHeaders["content-encoding"] ?? "identity").trim().toLowerCase();
+      const bodied = exchange.method.toUpperCase() !== "HEAD" && !NO_BODY.has(response.status);
+      // fetch decodes a content coding, so only a body with no coding has its size in content-length
+      if (bodied && coding === "identity" && declared > limit) {
+        const error = over(declared);
+        response.body
+          ?.getReader()
+          .cancel(error)
+          .catch(() => undefined);
+        throw error;
+      }
       // the time limit also stops a body that does not end
-      if (exchange.read !== "bytes") return { ...head, body: await response.text() };
+      const stream = response.body;
+      if (stream !== undefined && stream !== null) {
+        const bytes = await readLimited(stream, limit, over);
+        if (exchange.read === "bytes") return { ...head, body: "", bytes };
+        // the UTF-8 decode of fetch: a byte order mark goes, and each bad sequence gives U+FFFD
+        return { ...head, body: new TextDecoder().decode(bytes) };
+      }
+      if (exchange.read !== "bytes") {
+        const body = await response.text();
+        if (textOver(body, limit)) throw over();
+        return { ...head, body };
+      }
       if (response.arrayBuffer === undefined) {
         // with undici, a body that nobody reads keeps its socket until garbage collection
         await response.text().catch(() => "");
@@ -593,7 +736,9 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
           "The fetch function gives no arrayBuffer, so the transport cannot read bytes.",
         );
       }
-      return { ...head, body: "", bytes: new Uint8Array(await response.arrayBuffer()) };
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.length > limit) throw over();
+      return { ...head, body: "", bytes };
     } catch (error) {
       if (timeout.aborted && signal?.aborted !== true) {
         throw new Error(`no answer in ${String(Math.ceil(timeoutMs / 1000))} s`, { cause: error });

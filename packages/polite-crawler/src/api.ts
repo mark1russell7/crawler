@@ -19,6 +19,7 @@
  * `signSigV4` signs a request with AWS Signature Version 4 for the S3 API and the stores that are
  * compatible with it. `signedFetch` signs each request of a `fetch`.
  */
+import { errorChain } from "@mark1russell7/text/chain";
 import { ApiError, BodyLimitError } from "./api-error.ts";
 import { cappedBytes } from "./capped.ts";
 import type { Classified } from "./classify.ts";
@@ -235,8 +236,9 @@ export interface Answer {
 
 const unchanged: Redact = (text) => text;
 
-const messageOf = (error: unknown): string =>
-  error instanceof Error ? error.message : String(error);
+// The message of a transport error has the text of each cause. The fetch of Node.js says only "fetch failed", and the
+// fault (DNS, TLS, a time-out, a reset) is in its cause. The error keeps no cause object: only the redacted text.
+const messageOf = (error: unknown): string => errorChain(error);
 
 /**
  * This function gives the status line of an answer for a message, with no control character.

@@ -206,6 +206,19 @@ describe("send", () => {
     expect(sent).toHaveLength(5);
   });
 
+  it("gives the text of each cause of a fetch failure, with the secret redacted", async () => {
+    const { pace, clock } = fakePace();
+    const cause = Object.assign(new Error(`connect ETIMEDOUT for https://${HOST}/?key=${SECRET}`), {
+      code: "ETIMEDOUT",
+    });
+    const { transport } = fakeTransport(clock, () => new TypeError("fetch failed", { cause }));
+    const error = await failure(send(pace, transport, input()));
+    expect(error.message).toBe(
+      `Example gave no answer to the thing: fetch failed: connect ETIMEDOUT for https://${HOST}/?key=${MARK}`,
+    );
+    expect(error.cause).toBeUndefined();
+  });
+
   it("changes no message with the default redact function", async () => {
     const { pace, clock } = fakePace();
     const { transport } = fakeTransport(clock, () => new Error(`failed with ${SECRET}`));
@@ -578,7 +591,9 @@ describe("fetchTransport", () => {
     for (let round = 0; round < 5; round += 1) {
       const error = await failure(send(pace, transport, input()));
       expect(error).toBeInstanceOf(ApiError);
-      expect(error.message).toBe("Example gave no answer to the thing: no answer in 1 s");
+      expect(error.message).toBe(
+        "Example gave no answer to the thing: no answer in 1 s: The operation was aborted due to timeout",
+      );
     }
     const stopped = await failure(send(pace, transport, input()));
     expect(stopped.message).toContain("5 failures in a row");

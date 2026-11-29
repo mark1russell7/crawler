@@ -15,6 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.1 - 2026-11-29
+
+- **The message of a transport error tells its cause.** The `fetch` of Node.js throws `fetch failed`, and the fault is in its `cause`. The `ApiError` of the send has the text of each cause, with the secrets redacted. Example: `fetch failed: connect ETIMEDOUT`. The error keeps no cause object. The text comes from `errorChain` of [`@mark1russell7/text`](https://github.com/mark1russell7/text).
+
 ## 0.8.0 - 2026-11-29
 
 - **A limit of the body for `fetchTransport`.** The transport of `polite-crawler/api` reads the body of an answer as a stream, and stops at a limit of bytes. Thus a server that sends a very large body or a body with no end cannot fill the memory of the client. Each new export is beta. [Send to a documented API](packages/polite-crawler/README.md#send-to-a-documented-api) tells how.

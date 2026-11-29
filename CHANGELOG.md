@@ -15,6 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.7.14 - 2026-11-29
+
+- **Sign a request for the S3 API.** `signSigV4` of `polite-crawler/api` signs a request with AWS Signature Version 4, for the S3 API and each store that is compatible with it. The signer is pure: the caller gives the time and the SHA-256 of the body (`payloadHash`), and the signer gives the headers to add. It follows the canonical rules of S3 and uses only `crypto.subtle`, and `signedFetch` signs each request of a `fetch`. Each export is beta. [Sign a request for the S3 API](packages/polite-crawler/README.md#sign-a-request-for-the-s3-api) tells how.
+
 ## 0.7.13 - 2026-11-27
 
 - New versions of the dependencies (the release train).

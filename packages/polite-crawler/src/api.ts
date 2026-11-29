@@ -15,6 +15,9 @@
  * change it.
  *
  * `keptReplies` keeps the last full reply of each URL of a poll, with the body compressed.
+ *
+ * `signSigV4` signs a request with AWS Signature Version 4 for the S3 API and the stores that are
+ * compatible with it. `signedFetch` signs each request of a `fetch`.
  */
 import { ApiError } from "./api-error.ts";
 import type { Classified } from "./classify.ts";
@@ -54,6 +57,8 @@ export type { KeptReplies, KeptReply } from "./kept-replies.ts";
 export { keptReplies } from "./kept-replies.ts";
 export type { OpenedKept, SealOptions } from "./kept-seal.ts";
 export { KEPT_SEAL_FORMAT, KEPT_SEAL_SECRET_MIN, openKept, sealKept } from "./kept-seal.ts";
+export type { SigV4Credentials, SigV4Request, SigV4Signed, SignedFetchOptions } from "./sigv4.ts";
+export { payloadHash, signedFetch, signSigV4, sigV4Encode, UNSIGNED_PAYLOAD } from "./sigv4.ts";
 export type {
   HostCounts,
   HostResult,

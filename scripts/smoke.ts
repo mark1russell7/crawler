@@ -528,12 +528,12 @@ export const start: typeof startMcpServer = startMcpServer;
       { readonly entry: string; readonly without: readonly string[]; readonly budget: number }
     >
   > = {
-    // the size with freshUntil, the quotas of @mark1russell7/service 0.8.20 and the kept answers
-    // (6217 B in CI), and 20 percent more
+    // the size with freshUntil, the quotas of @mark1russell7/service 0.8.20, the kept answers, the
+    // seal, the kept replies and the SigV4 signer (8836 B in CI in 0.7.14), and 20 percent more
     "api without the quota gates": {
       entry: "api",
       without: ["quotaGate", "withQuota"],
-      budget: 7460,
+      budget: 10_604,
     },
   };
   const resolveInConsumer = createRequire(join(consumer, "package.json")).resolve;

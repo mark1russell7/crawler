@@ -197,8 +197,8 @@ importers:
         specifier: ^0.1.2
         version: 0.1.13
       '@mark1russell7/text':
-        specifier: ^0.0.23
-        version: 0.0.23
+        specifier: ^0.0.24
+        version: 0.0.24
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.7
@@ -355,8 +355,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.8
       '@mark1russell7/text':
-        specifier: ^0.0.23
-        version: 0.0.23
+        specifier: ^0.0.24
+        version: 0.0.24
       '@pagefind/default-ui':
         specifier: ^1.5.2
         version: 1.6.0
@@ -1314,8 +1314,8 @@ packages:
     resolution: {integrity: sha512-Y0ZNBrHHeIo9LPJc0dWJrhjQUoK+PQHgotitEaJo3J6xppYPIBqJ0AXQBHjzpdoL7xUWYCqriFNe+WA/4S15KQ==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.23':
-    resolution: {integrity: sha512-WGBZnzGbGbKOAd1458P53ONHWLFpcandQYEks++EAkC1rlEeCiucNRa+68+9wcqBrzHOBTmHmERXG5j2Gy3njw==}
+  '@mark1russell7/text@0.0.24':
+    resolution: {integrity: sha512-KxFWoFpg/W4MRml6p4a1s6pLV2Z2Q+Tcz0lQuinCv4uKYEmDOOrk2/8aWR+twTj9oLwJYGgNWXaDaj7H0bXm9Q==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.6':
@@ -5041,7 +5041,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.21': {}
 
-  '@mark1russell7/text@0.0.23': {}
+  '@mark1russell7/text@0.0.24': {}
 
   '@mark1russell7/text@0.0.6': {}
 

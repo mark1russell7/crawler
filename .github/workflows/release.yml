@@ -75,7 +75,7 @@ jobs:
   build:
     name: Build and pack
     needs: verify
-    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@554c7a6aaeadd3735be1948aa2ada4a0d477789a # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@d15870a3cf885acf80dd4c1d404d417d74e425ee # main
     permissions:
       contents: read
     with:
@@ -138,7 +138,7 @@ jobs:
       # this repository and release.yml. It downloads the artifact "release" and publishes each
       # version that npm does not have, with provenance (.github/actions/npm-publish of the template).
       - id: publish
-        uses: mark1russell7/template/.github/actions/npm-publish@554c7a6aaeadd3735be1948aa2ada4a0d477789a # main
+        uses: mark1russell7/template/.github/actions/npm-publish@d15870a3cf885acf80dd4c1d404d417d74e425ee # main
 
   mcp-registry:
     name: Publish to the MCP registry
@@ -197,7 +197,7 @@ jobs:
     needs: [build, publish]
     # Also after a failed publish: each version that it published before the failure gets its tag.
     if: ${{ !cancelled() && needs.build.result == 'success' }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@554c7a6aaeadd3735be1948aa2ada4a0d477789a # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@d15870a3cf885acf80dd4c1d404d417d74e425ee # main
     permissions:
       contents: write
     with:

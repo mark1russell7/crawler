@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
     "@mark1russell7/api-report": "^0.5.7",
     "@mark1russell7/conventions": "^0.57.0",
     "@mark1russell7/cue": "github:mark1russell7/cue#f2bb6026e14fcfb782eef3e02771ce983d4bff55",

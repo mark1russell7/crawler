@@ -185,8 +185,8 @@ importers:
         specifier: ^0.5.7
         version: 0.5.28
       '@mark1russell7/conventions':
-        specifier: ^0.57.0
-        version: 0.57.5
+        specifier: ^0.59.0
+        version: 0.59.0
       '@mark1russell7/cue':
         specifier: github:mark1russell7/cue#f2bb6026e14fcfb782eef3e02771ce983d4bff55
         version: https://codeload.github.com/mark1russell7/cue/tar.gz/f2bb6026e14fcfb782eef3e02771ce983d4bff55
@@ -1194,11 +1194,6 @@ packages:
     resolution: {integrity: sha512-7vYnlTkNTuPia5GXimxVildlFreRrbpZBqNEq92sNzd9e4pNRQ1r+BbAAH8x/uLzBLA3nr5oNJNp64tDs5zA8A==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/conventions@0.57.5':
-    resolution: {integrity: sha512-gM1fGPX9I2x1E92qmNSwtRQF50CQQIyVu38maXfH6FBQQWxAzKHyEVKQLhWvFSEsRrpywi777yw+UmFcKIpqYQ==}
-    engines: {node: '>=22'}
-    hasBin: true
-
   '@mark1russell7/conventions@0.59.0':
     resolution: {integrity: sha512-LYn7CDE8P0mMyrc+sx1gnTiHKEdOCLcSrQ7YjfILhaltlZeZflDCazjgX2y9WrtruftRK3EUdqtfNgbJCN/uoQ==}
     engines: {node: '>=22'}
@@ -1316,10 +1311,6 @@ packages:
 
   '@mark1russell7/text@0.0.2':
     resolution: {integrity: sha512-m1aIB8X+PDekktzr1fYOp1/7gvlh9iL/2M7ktj/GnmPmVrWin0rTADgTm00dKFdWFRzXraCUYkjyCl3jQZHEVg==}
-    engines: {node: '>=22.12'}
-
-  '@mark1russell7/text@0.0.21':
-    resolution: {integrity: sha512-Y0ZNBrHHeIo9LPJc0dWJrhjQUoK+PQHgotitEaJo3J6xppYPIBqJ0AXQBHjzpdoL7xUWYCqriFNe+WA/4S15KQ==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.28':
@@ -4984,12 +4975,6 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@mark1russell7/conventions@0.57.5':
-    dependencies:
-      '@mark1russell7/code-shape': 0.0.2
-      '@mark1russell7/text': 0.0.21
-      yaml: 2.9.1
-
   '@mark1russell7/conventions@0.59.0':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
@@ -5058,8 +5043,6 @@ snapshots:
       '@clack/prompts': 1.9.0
 
   '@mark1russell7/text@0.0.2': {}
-
-  '@mark1russell7/text@0.0.21': {}
 
   '@mark1russell7/text@0.0.28': {}
 

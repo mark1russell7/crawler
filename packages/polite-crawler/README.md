@@ -1277,6 +1277,8 @@ const answer = await send(pace, transport, {
 
 - **The transport is a port.** `fetchTransport` sends with `fetch`. Give a different HTTP client, or a fake in a test. The send changes no part of the exchange.
 - **A User-Agent and a time limit.** `fetchTransport` needs a User-Agent that names the client and a contact. Some APIs refuse a request with no User-Agent. It stops a request and its body after `timeoutMs` (default 30 seconds), and the send counts that as a failure of the host. It does not follow a redirect.
+- **One time limit for each transport.** An exchange has no time limit of its own. The signal of the caller can stop a request before `timeoutMs`, but not after it. For a slow download, make a second transport with a longer `timeoutMs`.
+- **A limit of the body.** `fetchTransport` reads the body as a stream and stops at `maxBytes` (default `API_MAX_BYTES`, 64 MiB). The `maxBytes` of an exchange replaces the limit for that exchange. A `content-length` past the limit stops the request before the read. A body past the limit throws a `BodyLimitError`, and the send counts it as a failure of the host.
 - **The reaction is the reaction of the crawler.** `reactToOutcome` sets the rest and the stops of the host after each answer. A 429 waits the `Retry-After`, a 403 stops the host, and five failures in sequence stop it.
 - **Each answer comes back.** The send gives each status to the caller. It throws an `ApiError` only when the API gives no answer, or when the host is stopped.
 - **Tokens.** `tokenStore` keeps one token of the OAuth 2.0 client credentials grant, and `readGrant` reads the answer of the token endpoint. `sendWithToken` gets a new token after a 401 and sends one more time. A second 401 stops the host.
@@ -1376,6 +1378,53 @@ const nextSeal = await sealKept(store.used(), process.env.KEPT_KEY!, { label: "e
 - **A bad seal gives an empty store.** Another format, another secret, another label or damaged bytes give no entries and a `note`, and no error. The client then goes on with an empty store, and the server sends full answers.
 - **One compression for each entry.** Each entry is compressed alone before the encryption. So the size of the seal does not tell how the text of one answer matches the text of another answer.
 - **Web APIs only.** The functions use `crypto.subtle` and `CompressionStream`, so they run in Node.js and in a browser.
+
+### Sign a request for the S3 API
+
+`signSigV4` signs a request with AWS Signature Version 4 (SigV4). Use it for the S3 API and each store that is compatible with it, for example Backblaze B2. The signer does not send the request, and it has no clock. You give the time and the SHA-256 of the body. The signer gives the headers to add and the URL to send.
+
+```ts
+import { payloadHash, signSigV4 } from "polite-crawler/api";
+
+const body = new TextEncoder().encode("hello");
+const signed = await signSigV4({
+  method: "PUT",
+  url: "https://s3.us-west-004.backblazeb2.com/example-bucket/notes/hello.txt",
+  headers: { "content-type": "text/plain" },
+  payloadHash: await payloadHash(body),
+  credentials: { accessKeyId: process.env.S3_KEY_ID!, secretAccessKey: process.env.S3_SECRET! },
+  region: "us-west-004",
+  time: Date.now(),
+});
+await fetch(signed.url, {
+  method: "PUT",
+  headers: { "content-type": "text/plain", ...signed.headers },
+  body,
+});
+```
+
+`signedFetch` signs each request of a `fetch` with the text body of the request and the time of a clock that you give. Use it with `fetchTransport`:
+
+```ts
+import { fetchTransport, signedFetch } from "polite-crawler/api";
+import { realClock } from "polite-crawler/politeness";
+
+const transport = fetchTransport({
+  userAgent: "example-app/1.0 (ops@example.com)",
+  fetch: signedFetch((url, init) => fetch(url, init), {
+    credentials: { accessKeyId: process.env.S3_KEY_ID!, secretAccessKey: process.env.S3_SECRET! },
+    region: "us-west-004",
+    now: realClock.now,
+  }),
+});
+```
+
+- **The rules of S3.** The signer encodes each segment of the path one time, and it does not remove a segment. An encoded slash (`%2F`) in a key stays in its segment. Send the URL of the result, because its path is the signed path.
+- **The query.** The signer sorts the parameters and encodes them as RFC 3986 tells. A plus sign is a plus sign: encode a space as `%20`.
+- **The headers.** The signer signs each header of the request, with the name in lowercase and the value trimmed. It does not sign the headers that a proxy can change, for example `user-agent`. It adds `x-amz-date` and `x-amz-content-sha256`, and `x-amz-security-token` for temporary credentials.
+- **The body.** `payloadHash` gives the SHA-256 of a body. `UNSIGNED_PAYLOAD` signs no body, and S3 accepts it over HTTPS. `signedFetch` signs only a text body: for a body of bytes, use `signSigV4`.
+- **Other services.** Give `service` for an AWS service that is not S3. The signer uses the rules of S3 for the path of each service, so it does not normalize a path.
+- **Web APIs only.** The functions use `crypto.subtle`, so they operate in Node.js and in a browser. The tests use the published AWS test vectors.
 
 ### Quotas of a key
 

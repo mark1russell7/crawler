@@ -507,10 +507,12 @@ decodeBody: build/text.d.mts#decodeBody
 
 ## ./api (build/api.d.mts): names
 
+API_MAX_BYTES: build/api.d.mts#API_MAX_BYTES
 API_TIMEOUT_MS: build/api.d.mts#API_TIMEOUT_MS
 Answer: build/api.d.mts#Answer
 ApiError: build/api.d.mts#ApiError
 ApiScheduler: build/api.d.mts#ApiScheduler
+BodyLimitError: build/api.d.mts#BodyLimitError
 type Classified: build/classify.d.mts#Classified
 Condition: build/api.d.mts#Condition
 Conditions: build/api.d.mts#Conditions
@@ -558,10 +560,15 @@ Redact: build/api.d.mts#Redact
 Reply: build/api.d.mts#Reply
 type SealOptions: build/api.d.mts#SealOptions
 Send: build/api.d.mts#Send
+type SigV4Credentials: build/api.d.mts#SigV4Credentials
+type SigV4Request: build/api.d.mts#SigV4Request
+type SigV4Signed: build/api.d.mts#SigV4Signed
 Signal: build/api.d.mts#Signal
+type SignedFetchOptions: build/api.d.mts#SignedFetchOptions
 TOKEN_MARGIN_MS: build/api.d.mts#TOKEN_MARGIN_MS
 Tokens: build/api.d.mts#Tokens
 Transport: build/api.d.mts#Transport
+UNSIGNED_PAYLOAD: build/api.d.mts#UNSIGNED_PAYLOAD
 type ValidatorAnswer: build/politeness.d.mts#ValidatorAnswer
 type ValidatorMemo: build/politeness.d.mts#ValidatorMemo
 type ValidatorReport: build/politeness.d.mts#ValidatorReport
@@ -582,6 +589,7 @@ keptStore: build/api.d.mts#keptStore
 memoryQuotaStore: build/api.d.mts#memoryQuotaStore
 openKept: build/api.d.mts#openKept
 outcomeResult: build/api.d.mts#outcomeResult
+payloadHash: build/api.d.mts#payloadHash
 poll: build/api.d.mts#poll
 quotaGate: build/api.d.mts#quotaGate
 reactToOutcome: build/api.d.mts#reactToOutcome
@@ -591,6 +599,9 @@ readQuotaHeaders: build/api.d.mts#readQuotaHeaders
 sealKept: build/api.d.mts#sealKept
 send: build/api.d.mts#send
 sendWithToken: build/api.d.mts#sendWithToken
+sigV4Encode: build/api.d.mts#sigV4Encode
+signSigV4: build/api.d.mts#signSigV4
+signedFetch: build/api.d.mts#signedFetch
 statusLine: build/api.d.mts#statusLine
 tokenStore: build/api.d.mts#tokenStore
 withQuota: build/api.d.mts#withQuota
@@ -640,6 +651,9 @@ polite-crawler: ./build/cli.mjs
 
 ## Declarations
 
+### build/api.d.mts#API_MAX_BYTES
+export declare const API_MAX_BYTES: number;
+
 ### build/api.d.mts#API_TIMEOUT_MS
 export declare const API_TIMEOUT_MS: number;
 
@@ -658,6 +672,13 @@ export declare class ApiError extends Error {
 export interface ApiScheduler<S extends Signal = AbortSignal> {
   run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
   readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
+}
+
+### build/api.d.mts#BodyLimitError
+export declare class BodyLimitError extends ApiError {
+  override readonly name: string;
+  readonly limit: number;
+  constructor(message: string, limit: number);
 }
 
 ### build/api.d.mts#Condition
@@ -680,6 +701,7 @@ export interface Exchange {
   readonly headers: Readonly<Record<string, string>>;
   readonly body: string | null;
   readonly read?: "text" | "bytes" | undefined;
+  readonly maxBytes?: number | undefined;
 }
 
 ### build/api.d.mts#FetchLike
@@ -697,6 +719,15 @@ export type FetchLike = (url: string, init: {
   };
   text(): Promise<string>;
   arrayBuffer?(): Promise<ArrayBuffer>;
+  readonly body?: {
+    getReader(): {
+      read(): Promise<{
+        readonly done: boolean;
+        readonly value?: Uint8Array | undefined;
+      }>;
+      cancel(reason?: unknown): Promise<void>;
+    };
+  } | null;
 }>;
 
 ### build/api.d.mts#FetchTransportOptions
@@ -704,6 +735,7 @@ export interface FetchTransportOptions {
   readonly userAgent: string;
   readonly timeoutMs?: number | undefined;
   readonly fetch?: FetchLike | undefined;
+  readonly maxBytes?: number | undefined;
 }
 
 ### build/api.d.mts#Grant
@@ -914,9 +946,49 @@ export interface Send {
   readonly tokenRetry?: boolean | undefined;
 }
 
+### build/api.d.mts#SigV4Credentials
+interface SigV4Credentials {
+  readonly accessKeyId: string;
+  readonly secretAccessKey: string;
+  readonly sessionToken?: string | undefined;
+}
+
+### build/api.d.mts#SigV4Request
+interface SigV4Request {
+  readonly method: string;
+  readonly url: string;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly payloadHash: string;
+  readonly credentials: SigV4Credentials;
+  readonly region: string;
+  readonly service?: string | undefined;
+  readonly time: Date | number;
+  readonly contentSha256?: boolean | undefined;
+}
+
+### build/api.d.mts#SigV4Signed
+interface SigV4Signed {
+  readonly url: string;
+  readonly headers: Record<string, string>;
+  readonly host: string;
+  readonly signedHeaders: string;
+  readonly canonicalRequest: string;
+  readonly stringToSign: string;
+  readonly signature: string;
+}
+
 ### build/api.d.mts#Signal
 export interface Signal {
   readonly aborted: boolean;
+}
+
+### build/api.d.mts#SignedFetchOptions
+interface SignedFetchOptions {
+  readonly credentials: SigV4Credentials;
+  readonly region: string;
+  readonly service?: string | undefined;
+  readonly now: () => number;
+  readonly payload?: "signed" | "unsigned" | undefined;
 }
 
 ### build/api.d.mts#TOKEN_MARGIN_MS
@@ -930,6 +1002,9 @@ export interface Tokens<S extends Signal = AbortSignal> {
 
 ### build/api.d.mts#Transport
 export type Transport<S extends Signal = AbortSignal> = (exchange: Exchange, signal: S | undefined) => Promise<Reply>;
+
+### build/api.d.mts#UNSIGNED_PAYLOAD
+export declare const UNSIGNED_PAYLOAD = "UNSIGNED-PAYLOAD";
 
 ### build/api.d.mts#WithQuotaOptions
 interface WithQuotaOptions<A extends readonly unknown[], R> {
@@ -987,6 +1062,9 @@ export declare function openKept(sealed: Uint8Array, secret: string | Uint8Array
 ### build/api.d.mts#outcomeResult
 export declare const outcomeResult: (facts: OutcomeFacts) => HostResult;
 
+### build/api.d.mts#payloadHash
+export declare function payloadHash(body: string | Uint8Array): Promise<string>;
+
 ### build/api.d.mts#poll
 export declare function poll<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, conditions: Conditions, input: Send, signal?: S): Promise<Polled>;
 
@@ -1013,6 +1091,15 @@ export declare function send<S extends Signal = AbortSignal>(pace: Pace<S>, tran
 
 ### build/api.d.mts#sendWithToken
 export declare function sendWithToken<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, tokens: Tokens<S>, input: Send, headers: (token: string) => Readonly<Record<string, string>>, signal?: S): Promise<Answer>;
+
+### build/api.d.mts#sigV4Encode
+export declare function sigV4Encode(text: string): string;
+
+### build/api.d.mts#signSigV4
+export declare function signSigV4(request: SigV4Request): Promise<SigV4Signed>;
+
+### build/api.d.mts#signedFetch
+export declare function signedFetch(fetch: FetchLike, options: SignedFetchOptions): FetchLike;
 
 ### build/api.d.mts#statusLine
 export declare function statusLine(reply: Reply): string;
@@ -3077,7 +3164,7 @@ export declare const VENUE_LIMITS: {
 };
 
 ### build/index.d.mts#VERSION
-export declare const VERSION = "0.7.13";
+export declare const VERSION = "0.8.1";
 
 ### build/index.d.mts#Variant
 type Variant = "plain" | "rendered";

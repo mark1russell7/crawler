@@ -13,6 +13,9 @@ export interface Answer {
 }
 
 // @beta
+export const API_MAX_BYTES: number;
+
+// @beta
 export const API_TIMEOUT_MS: number;
 
 // @beta
@@ -26,6 +29,14 @@ export interface ApiScheduler<S extends Signal = AbortSignal> {
     // (undocumented)
     run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
     readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
+}
+
+// @beta
+export class BodyLimitError extends ApiError {
+    constructor(message: string, limit: number);
+    readonly limit: number;
+    // (undocumented)
+    override readonly name: string;
 }
 
 // @public (undocumented)
@@ -56,6 +67,7 @@ export interface Conditions {
 export interface Exchange {
     readonly body: string | null;
     readonly headers: Readonly<Record<string, string>>;
+    readonly maxBytes?: number | undefined;
     readonly method: string;
     readonly read?: "text" | "bytes" | undefined;
     // (undocumented)
@@ -77,6 +89,15 @@ export type FetchLike = (url: string, init: {
     };
     text(): Promise<string>;
     arrayBuffer?(): Promise<ArrayBuffer>;
+    readonly body?: {
+        getReader(): {
+            read(): Promise<{
+                readonly done: boolean;
+                readonly value?: Uint8Array | undefined;
+            }>;
+            cancel(reason?: unknown): Promise<void>;
+        };
+    } | null;
 }>;
 
 // @beta
@@ -85,6 +106,7 @@ export function fetchTransport(options: FetchTransportOptions): Transport;
 // @beta
 export interface FetchTransportOptions {
     readonly fetch?: FetchLike | undefined;
+    readonly maxBytes?: number | undefined;
     readonly timeoutMs?: number | undefined;
     readonly userAgent: string;
 }
@@ -272,6 +294,9 @@ export interface Paced<T> {
     // (undocumented)
     readonly value: T;
 }
+
+// @beta
+export function payloadHash(body: string | Uint8Array): Promise<string>;
 
 // @public
 export interface PolicyOptions extends Partial<PolitenessPolicy> {
@@ -468,6 +493,55 @@ export interface Signal {
 }
 
 // @beta
+export function signedFetch(fetch: FetchLike, options: SignedFetchOptions): FetchLike;
+
+// @beta
+export interface SignedFetchOptions {
+    readonly credentials: SigV4Credentials;
+    readonly now: () => number;
+    readonly payload?: "signed" | "unsigned" | undefined;
+    readonly region: string;
+    readonly service?: string | undefined;
+}
+
+// @beta
+export function signSigV4(request: SigV4Request): Promise<SigV4Signed>;
+
+// @beta
+export interface SigV4Credentials {
+    readonly accessKeyId: string;
+    readonly secretAccessKey: string;
+    readonly sessionToken?: string | undefined;
+}
+
+// @beta
+export function sigV4Encode(text: string): string;
+
+// @beta
+export interface SigV4Request {
+    readonly contentSha256?: boolean | undefined;
+    readonly credentials: SigV4Credentials;
+    readonly headers: Readonly<Record<string, string>>;
+    readonly method: string;
+    readonly payloadHash: string;
+    readonly region: string;
+    readonly service?: string | undefined;
+    readonly time: Date | number;
+    readonly url: string;
+}
+
+// @beta
+export interface SigV4Signed {
+    readonly canonicalRequest: string;
+    readonly headers: Record<string, string>;
+    readonly host: string;
+    readonly signature: string;
+    readonly signedHeaders: string;
+    readonly stringToSign: string;
+    readonly url: string;
+}
+
+// @beta
 export function statusLine(reply: Reply): string;
 
 // @beta
@@ -484,6 +558,9 @@ export function tokenStore<S extends Signal = AbortSignal>(grant: (signal: S | u
 
 // @beta
 export type Transport<S extends Signal = AbortSignal> = (exchange: Exchange, signal: S | undefined) => Promise<Reply>;
+
+// @beta
+export const UNSIGNED_PAYLOAD = "UNSIGNED-PAYLOAD";
 
 // @public
 export type ValidatorAnswer = "not-modified" | "same" | "changed";

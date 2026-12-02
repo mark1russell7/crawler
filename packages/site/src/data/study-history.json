@@ -32,5 +32,22 @@
 {"token":"Perplexity-User","refused":82,"byName":39,"byStar":43,"welcomed":21,"share":14.7},
 {"token":"Googlebot","refused":22,"byName":4,"byStar":18,"welcomed":77,"share":3.9},
 {"token":"PoliteCrawler","refused":46,"byName":0,"byStar":46,"welcomed":0,"share":8.3}
+]},
+{"version":"2026-12-02","doi":null,"fetched":{"from":"2026-12-02T07:00:41.236Z","to":"2026-12-02T07:01:54.403Z"},"list":{"id":"JZYLY","date":"2026-12-01","size":1000},"runner":"a GitHub Actions runner, ubuntu-latest","answered":553,"states":{"file":506,"none":47,"blocked":85,"unreachable":362},"agents":[
+{"token":"GPTBot","refused":118,"byName":92,"byStar":26,"welcomed":54,"share":21.3},
+{"token":"ClaudeBot","refused":117,"byName":89,"byStar":28,"welcomed":49,"share":21.2},
+{"token":"Google-Extended","refused":102,"byName":78,"byStar":24,"welcomed":47,"share":18.4},
+{"token":"CCBot","refused":130,"byName":95,"byStar":35,"welcomed":30,"share":23.5},
+{"token":"Applebot-Extended","refused":103,"byName":77,"byStar":26,"welcomed":29,"share":18.6},
+{"token":"Bytespider","refused":134,"byName":100,"byStar":34,"welcomed":20,"share":24.2},
+{"token":"meta-externalagent","refused":111,"byName":78,"byStar":33,"welcomed":23,"share":20.1},
+{"token":"OAI-SearchBot","refused":66,"byName":38,"byStar":28,"welcomed":54,"share":11.9},
+{"token":"Claude-SearchBot","refused":75,"byName":44,"byStar":31,"welcomed":33,"share":13.6},
+{"token":"PerplexityBot","refused":91,"byName":66,"byStar":25,"welcomed":55,"share":16.5},
+{"token":"ChatGPT-User","refused":72,"byName":44,"byStar":28,"welcomed":54,"share":13},
+{"token":"Claude-User","refused":74,"byName":43,"byStar":31,"welcomed":30,"share":13.4},
+{"token":"Perplexity-User","refused":78,"byName":41,"byStar":37,"welcomed":25,"share":14.1},
+{"token":"Googlebot","refused":15,"byName":2,"byStar":13,"welcomed":79,"share":2.7},
+{"token":"PoliteCrawler","refused":40,"byName":0,"byStar":40,"welcomed":0,"share":7.2}
 ]}
 ]}

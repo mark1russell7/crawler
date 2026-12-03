@@ -492,7 +492,10 @@ class Slots {
   private used = 0;
   private readonly waiting: Array<() => void> = [];
 
-  constructor(private readonly max: number) {}
+  private readonly max: number;
+  constructor(max: number) {
+    this.max = max;
+  }
 
   /** This method gives a function that frees the slot. It rejects when the signal aborts before a slot is free. */
   async acquire(signal: AbortSignal): Promise<() => void> {
@@ -557,11 +560,11 @@ const stopNote = (reason: string, until: number): string => {
 
 /** A request did not start before its deadline. The crawler gives a skip with `DEADLINE_NOTE` for it. */
 class DeadlineReached extends Error {
-  constructor(
-    /** This value is the earliest start of the request on its host, in milliseconds since the epoch. */
-    readonly readyAt: number,
-  ) {
+  /** This value is the earliest start of the request on its host, in milliseconds since the epoch. */
+  readonly readyAt: number;
+  constructor(readyAt: number) {
     super(DEADLINE_NOTE);
+    this.readyAt = readyAt;
   }
 }
 
@@ -631,7 +634,10 @@ const headerOf =
 
 class Lru<K, V> {
   private readonly map = new Map<K, V>();
-  constructor(private readonly max: number) {}
+  private readonly max: number;
+  constructor(max: number) {
+    this.max = max;
+  }
 
   get(key: K): V | undefined {
     const value = this.map.get(key);
@@ -667,11 +673,10 @@ class Lru<K, V> {
 
 /** A body failed in transport (a reset, a timeout) or in decompression. */
 class BodyError extends Error {
-  constructor(
-    readonly kind: "transport" | "decode",
-    cause: unknown,
-  ) {
+  readonly kind: "transport" | "decode";
+  constructor(kind: "transport" | "decode", cause: unknown) {
     super(messageOf(cause), { cause });
+    this.kind = kind;
   }
 }
 
@@ -1043,7 +1048,9 @@ export class Crawler {
   private readonly signer: RequestSigner | undefined;
   // ── end of signed requests ──
 
-  constructor(private readonly options: CrawlerOptions) {
+  private readonly options: CrawlerOptions;
+  constructor(options: CrawlerOptions) {
+    this.options = options;
     // ── signed requests: a bad key throws here, as each bad option does ──
     this.signer = signerOf(options.signer);
     if (!isProductToken(options.token)) {

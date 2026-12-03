@@ -129,7 +129,7 @@ export interface StartMcpOptions extends OpenOptions, CrawlToolOptions {
 export const startMcpServer: (options: StartMcpOptions) => Promise<void>;
 
 // @public
-export const VERSION = "0.8.1";
+export const VERSION = "0.8.2";
 
 // (No @packageDocumentation comment for this package)
 

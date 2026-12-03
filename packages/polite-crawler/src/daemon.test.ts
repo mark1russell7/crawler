@@ -392,6 +392,9 @@ describe("the daemon", () => {
     expect(existsSync(join(dir, "daemon", "lock"))).toBe(false);
   });
 
+  // On Windows, the lock asks PowerShell for the start time of a live owner, and it waits up to
+  // 30 seconds for the answer. On 2026-12-03 this test used more than 30 seconds on a Windows
+  // runner. Thus its limit of 90 seconds is wider than the limit of the query.
   it("removes the lock of a process that stopped, and refuses the lock or the state of a live process", async () => {
     const dir = await store();
     const lock = join(dir, "daemon", "lock");
@@ -420,7 +423,7 @@ describe("the daemon", () => {
     writeFileSync(file, JSON.stringify({ ...state, running: false }));
     const second = await started(options(dir, { tick: "1h" }));
     await second.stop();
-  });
+  }, 90_000);
 
   it("lets the check in progress end at a stop, within the grace", async () => {
     const dir = await store();

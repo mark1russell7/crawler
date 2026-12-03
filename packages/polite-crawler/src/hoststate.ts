@@ -139,10 +139,9 @@ export class SqliteHostStateStore implements HostStateStore, QuotaStore {
   private closed = false;
   private readonly pollMs: number;
 
-  constructor(
-    readonly path: string,
-    options: SqliteHostStateOptions = {},
-  ) {
+  readonly path: string;
+  constructor(path: string, options: SqliteHostStateOptions = {}) {
+    this.path = path;
     this.pollMs = Math.max(1, Math.min(SHARED_WAIT_MS, options.pollMs ?? SHARED_WAIT_MS));
     this.db = openDatabase(path, {
       wal: path !== ":memory:",

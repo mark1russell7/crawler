@@ -186,10 +186,9 @@ export class VectorStore {
   private readonly matrices = new Map<string, Matrix>();
   private closed = false;
 
-  constructor(
-    readonly path: string,
-    options: VectorStoreOptions = {},
-  ) {
+  readonly path: string;
+  constructor(path: string, options: VectorStoreOptions = {}) {
+    this.path = path;
     // the store is a projection, so a power cut can cost its last transactions and nothing else
     this.db = openDatabase(path, {
       wal: path !== ":memory:",

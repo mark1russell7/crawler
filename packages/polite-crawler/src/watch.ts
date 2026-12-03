@@ -448,10 +448,9 @@ export class WatchStore {
   /** This value is the shortest `every` in milliseconds. */
   readonly floorMs: number;
 
-  constructor(
-    readonly path: string,
-    options: WatchStoreOptions = {},
-  ) {
+  readonly path: string;
+  constructor(path: string, options: WatchStoreOptions = {}) {
+    this.path = path;
     const floor = options.floorMs ?? WATCH_LIMITS.floorMs;
     if (!Number.isFinite(floor) || floor < 0)
       throw new RangeError(

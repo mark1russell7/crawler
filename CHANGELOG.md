@@ -17,7 +17,7 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## 0.8.2 - 2026-12-03
 
-- **Each constructor parameter property is now an explicit field.** cue 2 turns on the TypeScript option `erasableSyntaxOnly`. The public API does not change.
+- **Each constructor parameter property becomes an explicit field.** cue 2 turns on the TypeScript option `erasableSyntaxOnly`. The public API does not change, but the API report lists three fields in a different order.
 - The development tools `@mark1russell7/cue` and `@mark1russell7/ste-lint` come from npm, not from git commits.
 
 ## 0.8.1 - 2026-11-29

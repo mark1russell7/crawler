@@ -47,7 +47,7 @@ jobs:
   gate:
     name: Is there a new release
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
       run: ${{ steps.gate.outputs.run }}
       # After a Release run, the tag of the release of polite-crawler that the run made. Else empty.

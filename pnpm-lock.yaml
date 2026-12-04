@@ -196,7 +196,7 @@ importers:
         version: 0.5.34
       '@mark1russell7/conventions':
         specifier: ^0.64.2
-        version: 0.64.3
+        version: 0.64.4
       '@mark1russell7/cue':
         specifier: ^2.1.5
         version: 2.1.5
@@ -366,7 +366,7 @@ importers:
         version: 5.3.0
       '@mark1russell7/site-pages':
         specifier: ^0.8.0
-        version: 0.8.16
+        version: 0.8.17
       '@mark1russell7/text':
         specifier: ^0.0.28
         version: 0.0.28
@@ -1204,8 +1204,8 @@ packages:
     resolution: {integrity: sha512-7vYnlTkNTuPia5GXimxVildlFreRrbpZBqNEq92sNzd9e4pNRQ1r+BbAAH8x/uLzBLA3nr5oNJNp64tDs5zA8A==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/conventions@0.64.3':
-    resolution: {integrity: sha512-4wn5STdyC6L3FYA3n+41PyN9zh+kuEDLxh58x6FuZQn3frhJpjtnny+WL/zd756+ZVVI9+CaUNAcZ3rh2oQDUQ==}
+  '@mark1russell7/conventions@0.64.4':
+    resolution: {integrity: sha512-RGFmT6/TJ0yutoiCfWrDBP+so+n+9RS9g13CGxnnACQu2YX4njjtfRNP8cSAD/7TplVoE9yEUkEzPQs9uJkBIg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1294,8 +1294,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/site-pages@0.8.16':
-    resolution: {integrity: sha512-n0gTChV2U1fAxbJFVF3y27MSMVBoqDO56T5VxtuwXPLAnOGdRBXYlDy9x/HADYHMHzKbZZR4TJl4phmXHEDvdA==}
+  '@mark1russell7/site-pages@0.8.17':
+    resolution: {integrity: sha512-NdIWRo9pF6P5eM8V1ocX/3wv7SaP/EjZQ+/JTQDlqj/WP9Ig0JdSIebdsvaNTwlf7GCm9VAgCl7ObwPOLg+c2Q==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -4964,7 +4964,7 @@ snapshots:
 
   '@mark1russell7/api-report@0.5.34':
     dependencies:
-      '@mark1russell7/conventions': 0.64.3
+      '@mark1russell7/conventions': 0.64.4
 
   '@mark1russell7/code-shape@0.0.2': {}
 
@@ -4991,7 +4991,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@mark1russell7/conventions@0.64.3':
+  '@mark1russell7/conventions@0.64.4':
     dependencies:
       '@mark1russell7/code-shape': 0.0.2
       '@mark1russell7/text': 0.0.32
@@ -5044,7 +5044,7 @@ snapshots:
       ws: 8.23.1
       zod: 4.6.7
 
-  '@mark1russell7/site-pages@0.8.16':
+  '@mark1russell7/site-pages@0.8.17':
     dependencies:
       '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.36

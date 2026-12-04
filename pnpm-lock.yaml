@@ -366,7 +366,7 @@ importers:
         version: 5.3.0
       '@mark1russell7/site-pages':
         specifier: ^0.9.0
-        version: 0.9.0
+        version: 0.9.1
       '@mark1russell7/text':
         specifier: ^0.0.28
         version: 0.0.28
@@ -1294,8 +1294,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/site-pages@0.9.0':
-    resolution: {integrity: sha512-/FbG4hFcsP7cOOcI6DUePpL/EzngMTy7P7EvoNyeIaBaOnt1dvSrvkvt4AB37vX6o3PoYVE69MB/tVS5jrpyAw==}
+  '@mark1russell7/site-pages@0.9.1':
+    resolution: {integrity: sha512-nu/UfL18pL90AcEnPb1NdtG64qOZGyTE5w7tCg4i6R9RMqkaAn4tGfyxAaK/PX1iMSpELN1Bp3VSPnVFBhEFoQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1331,6 +1331,10 @@ packages:
 
   '@mark1russell7/text@0.0.32':
     resolution: {integrity: sha512-4y7tHHvGDLDIOlhBj+WY0c0PuIPemCiE0wC4bTdjMokrXLHAt69urBLzodHNPOrMUu++fH+0n1o4BITgs3GpNg==}
+    engines: {node: '>=22.12'}
+
+  '@mark1russell7/text@0.0.33':
+    resolution: {integrity: sha512-784yCnN1oA7XnqfE1k0ZEiXG+MeYvLgS8nP05nZxMBdYqIgaKkOKC7DrSmYduWIZYKpbeg9aPUN126nQNvSnUg==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.6':
@@ -5044,11 +5048,12 @@ snapshots:
       ws: 8.23.1
       zod: 4.6.7
 
-  '@mark1russell7/site-pages@0.9.0':
+  '@mark1russell7/site-pages@0.9.1':
     dependencies:
+      '@mark1russell7/files': 0.0.12
       '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.36
-      '@mark1russell7/text': 0.0.32
+      '@mark1russell7/text': 0.0.33
 
   '@mark1russell7/sqlite@0.3.12': {}
 
@@ -5066,6 +5071,8 @@ snapshots:
   '@mark1russell7/text@0.0.28': {}
 
   '@mark1russell7/text@0.0.32': {}
+
+  '@mark1russell7/text@0.0.33': {}
 
   '@mark1russell7/text@0.0.6': {}
 

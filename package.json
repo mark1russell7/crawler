@@ -55,6 +55,10 @@
           "packages/polite-crawler/test/corpus/robots/**"
         ],
         "reason": "The robots corpus keeps real robots.txt files of web sites, byte for byte, as test fixtures. A path in them that starts with /home is a URL path of the site, not the home folder of a user."
+      },
+      "no-console": {
+        "baseline": 0,
+        "reason": "The source has no console call: output for a person goes to the printer of @mark1russell7/text/print. A baseline of 0 holds it."
       }
     }
   }

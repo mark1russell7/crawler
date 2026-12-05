@@ -42,6 +42,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { createPrinter } from "@mark1russell7/text/print";
 import { openCrawler } from "../src/index.ts";
 import { readClaims } from "./measure.mts";
 import type { Arm, SessionRecord } from "./session-result.mts";
@@ -55,6 +56,9 @@ import {
   skippedRecord,
   summarize,
 } from "./session-result.mts";
+
+/** The output of the command: a line for a person to stdout, an error line to stderr. */
+const printer = createPrinter({ out: process.stdout, err: process.stderr });
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -81,12 +85,12 @@ try {
     },
   });
 } catch (error) {
-  console.error(error instanceof Error ? error.message : String(error));
+  printer.error(error);
   process.exit(2);
 }
 const { values: args, positionals } = parsed;
 const fail = (message: string): never => {
-  console.error(message);
+  printer.error(message);
   process.exit(2);
 };
 
@@ -195,7 +199,7 @@ function run(): void {
       const entry = recordOf(claim, arm, stream, problem, rep);
       records.push(entry);
       spent += entry.costUsd;
-      console.log(
+      printer.line(
         `${arm} ${claim.id} #${String(rep)}: ${entry.status} ${entry.check}, ${String(entry.turns)} turns, ${entry.costUsd.toFixed(4)} USD, ${String(Math.round((Date.now() - started) / 1000))} s${problem === null ? "" : ` (${problem})`}`,
       );
       // Two sessions in a row with no result: Claude Code cannot start (a key or an install fault).
@@ -207,7 +211,7 @@ function run(): void {
     join(dir, "sessions.json"),
     `${JSON.stringify({ arm, model, budget, repeat, spent, stopped, records }, null, 2)}\n`,
   );
-  console.log(
+  printer.line(
     `${arm}: ${String(records.length)} sessions, ${spent.toFixed(4)} USD${stopped === null ? "" : `, stopped: ${stopped}`}`,
   );
   process.exit(stopped !== null || records.some((entry) => entry.status === "failed") ? 1 : 0);
@@ -229,10 +233,10 @@ async function checkOnPage(records: SessionRecord[]): Promise<SessionRecord[]> {
         try {
           const page = await crawler.fetch(url, { onBehalfOf: ["Claude-User"], render: "never" });
           docs.set(url, page.doc);
-          console.log(`${page.outcome} ${String(page.status)} ${url}`);
+          printer.line(`${page.outcome} ${String(page.status)} ${url}`);
         } catch (error) {
           docs.set(url, null);
-          console.log(`error ${url}: ${error instanceof Error ? error.message : String(error)}`);
+          printer.line(`error ${url}: ${error instanceof Error ? error.message : String(error)}`);
         }
       }),
     );
@@ -297,5 +301,5 @@ async function summary(): Promise<void> {
   const markdown = markdownOf(arms, records, model);
   if (args.markdown !== undefined) writeFileSync(args.markdown, markdown);
   if (args.summary !== undefined) appendFileSync(args.summary, markdown);
-  console.log(markdown);
+  printer.line(markdown);
 }

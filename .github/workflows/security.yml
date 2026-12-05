@@ -30,7 +30,7 @@ jobs:
       security-events: write
       actions: read
     steps:
-      - uses: mark1russell7/template/.github/actions/security-scan@1eabce68bfd74b0df53b8c487b2e63efd08ff373 # main
+      - uses: mark1russell7/template/.github/actions/security-scan@6377ef32cac725389d29637ed872a61dbff38152 # main
         with:
           # The default setup of code scanning already analyzes this repository with CodeQL
           codeql: false

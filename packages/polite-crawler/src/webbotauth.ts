@@ -131,7 +131,10 @@ export interface SignatureCheck {
 
 /** A token of a structured field, for example `ed25519` in `alg=ed25519`. */
 class Token {
-  constructor(readonly value: string) {}
+  readonly value: string;
+  constructor(value: string) {
+    this.value = value;
+  }
 }
 
 type BareItem = string | number | boolean | Uint8Array | Token;
@@ -163,7 +166,10 @@ const BASE64 = /^[A-Za-z0-9+/=]*$/;
 /** This class reads one structured field from its text. */
 class FieldParser {
   private at = 0;
-  constructor(private readonly text: string) {}
+  private readonly text: string;
+  constructor(text: string) {
+    this.text = text;
+  }
 
   private peek(): string {
     return this.text[this.at] ?? "";

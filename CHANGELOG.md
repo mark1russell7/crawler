@@ -15,6 +15,11 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.2 - 2026-12-03
+
+- **Each constructor parameter property becomes an explicit field.** cue 2 turns on the TypeScript option `erasableSyntaxOnly`. The public API does not change, but the API report lists three fields in a different order.
+- The development tools `@mark1russell7/cue` and `@mark1russell7/ste-lint` come from npm, not from git commits.
+
 ## 0.8.1 - 2026-11-29
 
 - **The message of a transport error tells its cause.** The `fetch` of Node.js throws `fetch failed`, and the fault is in its `cause`. The `ApiError` of the send has the text of each cause, with the secrets redacted. Example: `fetch failed: connect ETIMEDOUT`. The error keeps no cause object. The text comes from `errorChain` of [`@mark1russell7/text`](https://github.com/mark1russell7/text).

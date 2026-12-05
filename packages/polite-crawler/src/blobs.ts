@@ -80,10 +80,9 @@ export class FileBlobStore implements BlobStore {
   >();
   private readonly sync: boolean;
 
-  constructor(
-    readonly dir: string,
-    options: FileBlobStoreOptions = {},
-  ) {
+  readonly dir: string;
+  constructor(dir: string, options: FileBlobStoreOptions = {}) {
+    this.dir = dir;
     this.sync = options.sync ?? true;
   }
 

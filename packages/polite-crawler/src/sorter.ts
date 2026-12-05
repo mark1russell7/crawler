@@ -38,10 +38,12 @@ export class LineSorter {
   private bytes = 0;
   private readonly runs: string[] = [];
 
-  constructor(
-    private readonly dir: string,
-    private readonly limit: number = 8 * 1024 * 1024,
-  ) {}
+  private readonly dir: string;
+  private readonly limit: number;
+  constructor(dir: string, limit: number = 8 * 1024 * 1024) {
+    this.dir = dir;
+    this.limit = limit;
+  }
 
   /** This value is the count of sorted files that the sorter wrote. */
   get files(): number {

@@ -1000,12 +1000,12 @@ class OtherApiError extends Error {
 }
 class OtherQuotaError extends OtherApiError {
   override readonly name: string = "QuotaError";
-  constructor(
-    message: string,
-    readonly key: string,
-    readonly resetAt: number,
-  ) {
+  readonly key: string;
+  readonly resetAt: number;
+  constructor(message: string, key: string, resetAt: number) {
     super(message);
+    this.key = key;
+    this.resetAt = resetAt;
   }
 }
 

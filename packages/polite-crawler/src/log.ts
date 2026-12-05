@@ -115,10 +115,9 @@ export class CaptureLog implements CaptureReader {
   private draining: Promise<void> | undefined;
   private readonly sync: boolean;
 
-  constructor(
-    readonly dir: string,
-    options: CaptureLogOptions = {},
-  ) {
+  readonly dir: string;
+  constructor(dir: string, options: CaptureLogOptions = {}) {
+    this.dir = dir;
     this.sync = options.sync ?? true;
   }
 

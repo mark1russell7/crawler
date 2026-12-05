@@ -228,7 +228,7 @@ jobs:
     name: Open the pull request
     needs: [study, branch]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write
@@ -275,7 +275,7 @@ jobs:
     name: Start CI on the branch
     needs: branch
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       actions: write
     steps:
@@ -297,7 +297,7 @@ jobs:
     needs: [study, branch, pull-request, ci]
     if: failure()
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       issues: write
     steps:

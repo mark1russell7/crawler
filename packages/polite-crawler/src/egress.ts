@@ -35,11 +35,12 @@ export interface EgressOptions {
  */
 export class EgressRefused extends Error {
   readonly code: string = "EGRESS_REFUSED";
-  constructor(
-    readonly address: string,
-    readonly kind: string,
-  ) {
+  readonly address: string;
+  readonly kind: string;
+  constructor(address: string, kind: string) {
     super(egressNote(address, kind));
+    this.address = address;
+    this.kind = kind;
     this.name = "EgressRefused";
   }
 }

@@ -1965,8 +1965,8 @@ interface DocDigest {
 
 ### build/index.d.mts#DocIndex
 export declare class DocIndex implements ReadingIndex {
-  readonly path: string;
   get stale(): boolean;
+  readonly path: string;
   constructor(path: string, options?: DocIndexOptions);
   get(doc: string): Doc | undefined;
   upsert(input: DocInput, now: string): Doc;
@@ -2045,9 +2045,9 @@ interface EgressOptions {
 
 ### build/index.d.mts#EgressRefused
 export declare class EgressRefused extends Error {
+  readonly code: string;
   readonly address: string;
   readonly kind: string;
-  readonly code: string;
   constructor(address: string, kind: string);
 }
 
@@ -3164,7 +3164,7 @@ export declare const VENUE_LIMITS: {
 };
 
 ### build/index.d.mts#VERSION
-export declare const VERSION = "0.8.1";
+export declare const VERSION = "0.8.2";
 
 ### build/index.d.mts#Variant
 type Variant = "plain" | "rendered";
@@ -3580,8 +3580,8 @@ type WatchStop = "done" | "max-pages" | "budget" | "cancelled" | "closed" | "err
 
 ### build/index.d.mts#WatchStore
 export declare class WatchStore {
-  readonly path: string;
   readonly floorMs: number;
+  readonly path: string;
   constructor(path: string, options?: WatchStoreOptions);
   add(url: string, options: WatchOptions, now: number): WatchEntry;
   reschedule(url: string, options: WatchRescheduleOptions, now: number): WatchEntry | undefined;

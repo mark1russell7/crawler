@@ -645,10 +645,9 @@ export class DocIndex implements ReadingIndex {
     return this.empty;
   }
 
-  constructor(
-    readonly path: string,
-    options: DocIndexOptions = {},
-  ) {
+  readonly path: string;
+  constructor(path: string, options: DocIndexOptions = {}) {
+    this.path = path;
     // openDatabase sets the wait for the lock of a different process first, before any statement
     // that writes. The index is a projection, so a power cut can cost its last transactions and
     // nothing else (`synchronous: "NORMAL"`).

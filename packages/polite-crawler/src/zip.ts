@@ -63,10 +63,12 @@ export class TalliedFile {
   private crcValue = 0;
   private count = 0;
 
-  private constructor(
-    readonly path: string,
-    private readonly handle: FileHandle,
-  ) {}
+  readonly path: string;
+  private readonly handle: FileHandle;
+  private constructor(path: string, handle: FileHandle) {
+    this.path = path;
+    this.handle = handle;
+  }
 
   /** This method makes a new file. It fails when the file exists. */
   static async create(path: string): Promise<TalliedFile> {

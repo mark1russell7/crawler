@@ -53,13 +53,15 @@ export const realClock: Clock = {
 
 /** The crawler does not ask a host again until the stop ends, after a refusal (a challenge, 403 or 402). */
 export class HostStopped extends Error {
-  constructor(
-    readonly host: string,
-    readonly reason: string,
-    /** This value is the end of the stop, in milliseconds since the epoch. `Infinity` is a stop with no end. */
-    readonly until: number = Number.POSITIVE_INFINITY,
-  ) {
+  readonly host: string;
+  readonly reason: string;
+  /** This value is the end of the stop, in milliseconds since the epoch. `Infinity` is a stop with no end. */
+  readonly until: number;
+  constructor(host: string, reason: string, until: number = Number.POSITIVE_INFINITY) {
     super(`${host} stopped: ${reason}`);
+    this.host = host;
+    this.reason = reason;
+    this.until = until;
   }
 }
 
@@ -369,7 +371,9 @@ export class MemoryHostStateStore implements HostStateStore {
   private readonly memos = new Map<string, ValidatorMemo>();
   private sweepAt: number;
 
-  constructor(private readonly maxHosts: number = 10_000) {
+  private readonly maxHosts: number;
+  constructor(maxHosts: number = 10_000) {
+    this.maxHosts = maxHosts;
     this.sweepAt = maxHosts;
   }
 
@@ -492,11 +496,11 @@ export class HostScheduler {
   private readonly leaseMs: number;
   private readonly fallbackDelayMs: number;
 
-  constructor(
-    private readonly clock: Clock,
-    private readonly maxActive: number,
-    options: SchedulerOptions = {},
-  ) {
+  private readonly clock: Clock;
+  private readonly maxActive: number;
+  constructor(clock: Clock, maxActive: number, options: SchedulerOptions = {}) {
+    this.clock = clock;
+    this.maxActive = maxActive;
     if (!Number.isInteger(maxActive) || maxActive < 1) {
       throw new RangeError(`maxActive must be an integer of 1 or more, not ${String(maxActive)}`);
     }

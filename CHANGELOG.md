@@ -15,6 +15,11 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.3 - 2026-12-06
+
+- **`checkLink` tells if a cited URL still answers.** The entry `polite-crawler/api` has it. It sends a HEAD at the pace of the host, and one GET when a server refuses the HEAD. It follows each redirect at the pace of its own host, up to `LINK_MAX_HOPS`. The verdict is `live` (2xx), `broken` (404, 410, a redirect loop or a URL that is not http or https) or `unknown`. A bot wall, a rate limit or an error of the server is `unknown`, not `broken`.
+- **An exchange can read no body.** With `read: "none"`, `fetchTransport` cancels the body and gives an empty `body`. The size of the body does not count against the limit.
+
 ## 0.8.2 - 2026-12-03
 
 - **Each constructor parameter property becomes an explicit field.** cue 2 turns on the TypeScript option `erasableSyntaxOnly`. The public API does not change, but the API report lists three fields in a different order.

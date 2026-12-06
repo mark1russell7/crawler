@@ -16,6 +16,8 @@
  *
  * `keptReplies` keeps the last full reply of each URL of a poll, with the body compressed.
  *
+ * `checkLink` tells if a cited URL still answers: live, broken or unknown. It follows each redirect at the pace of its host.
+ *
  * `signSigV4` signs a request with AWS Signature Version 4 for the S3 API and the stores that are
  * compatible with it. `signedFetch` signs each request of a `fetch`.
  */
@@ -42,6 +44,8 @@ import {
 export { ApiError, BodyLimitError, isApiError } from "./api-error.ts";
 export type { Classified, Outcome } from "./classify.ts";
 export { freshUntil } from "./freshness.ts";
+export type { LinkCheck, LinkResult, LinkVerdict } from "./link.ts";
+export { checkLink, LINK_MAX_HOPS } from "./link.ts";
 export type { KeepOptions, Kept, KeptAnswer, KeptMemory, KeptStore } from "./kept.ts";
 export {
   hasValidator,
@@ -112,9 +116,10 @@ export interface Exchange {
   readonly body: string | null;
   /**
    * This value tells how the transport reads the body of the answer. The default `text` gives the
-   * body as text. With `bytes`, the reply has the body in `bytes`, and its `body` is empty.
+   * body as text. With `bytes`, the reply has the body in `bytes`, and its `body` is empty. With
+   * `none`, the transport cancels the body and the reply has an empty `body`, for example for a check of a link.
    */
-  readonly read?: "text" | "bytes" | undefined;
+  readonly read?: "text" | "bytes" | "none" | undefined;
   /**
    * This value is the limit of the body of the answer, in bytes, for this exchange. It replaces the
    * limit of the transport. `fetchTransport` reads it. A different transport can ignore it.
@@ -708,7 +713,11 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
       const length = replyHeaders["content-length"] ?? "";
       const declared = /^\d+$/.test(length) ? Number(length) : 0;
       const coding = (replyHeaders["content-encoding"] ?? "identity").trim().toLowerCase();
-      const bodied = exchange.method.toUpperCase() !== "HEAD" && !NO_BODY.has(response.status);
+      // an exchange that reads no body cancels it, so its size does not count
+      const bodied =
+        exchange.read !== "none" &&
+        exchange.method.toUpperCase() !== "HEAD" &&
+        !NO_BODY.has(response.status);
       // fetch decodes a content coding, so only a body with no coding has its size in content-length
       if (bodied && coding === "identity" && declared > limit) {
         const error = over(declared);
@@ -720,6 +729,16 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
       }
       // the time limit also stops a body that does not end
       const stream = response.body;
+      if (exchange.read === "none") {
+        // the cancel frees the socket. A FetchLike with no stream gives its body to text, which the transport drops.
+        if (stream !== undefined && stream !== null)
+          await stream
+            .getReader()
+            .cancel()
+            .catch(() => undefined);
+        else await response.text().catch(() => "");
+        return { ...head, body: "" };
+      }
       if (stream !== undefined && stream !== null) {
         const bytes = await readLimited(stream, limit, over);
         if (exchange.read === "bytes") return { ...head, body: "", bytes };

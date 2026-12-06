@@ -537,6 +537,10 @@ type KeptMemory: build/api.d.mts#KeptMemory
 type KeptReplies: build/api.d.mts#KeptReplies
 type KeptReply: build/api.d.mts#KeptReply
 type KeptStore: build/api.d.mts#KeptStore
+LINK_MAX_HOPS: build/api.d.mts#LINK_MAX_HOPS
+type LinkCheck: build/api.d.mts#LinkCheck
+type LinkResult: build/api.d.mts#LinkResult
+type LinkVerdict: build/api.d.mts#LinkVerdict
 type OpenedKept: build/api.d.mts#OpenedKept
 type Outcome: build/classify.d.mts#Outcome
 type OutcomeFacts: build/api.d.mts#OutcomeFacts
@@ -574,6 +578,7 @@ type ValidatorMemo: build/politeness.d.mts#ValidatorMemo
 type ValidatorReport: build/politeness.d.mts#ValidatorReport
 type ValidatorVerdict: build/politeness.d.mts#ValidatorVerdict
 type WithQuotaOptions: build/api.d.mts#WithQuotaOptions
+checkLink: build/api.d.mts#checkLink
 fetchTransport: build/api.d.mts#fetchTransport
 freshUntil: build/api.d.mts#freshUntil
 hasValidator: build/api.d.mts#hasValidator
@@ -700,7 +705,7 @@ export interface Exchange {
   readonly url: string;
   readonly headers: Readonly<Record<string, string>>;
   readonly body: string | null;
-  readonly read?: "text" | "bytes" | undefined;
+  readonly read?: "text" | "bytes" | "none" | undefined;
   readonly maxBytes?: number | undefined;
 }
 
@@ -812,6 +817,31 @@ interface KeptStore {
   get(key: string): Kept | undefined;
   set(key: string, kept: Kept): void;
 }
+
+### build/api.d.mts#LINK_MAX_HOPS
+export declare const LINK_MAX_HOPS: number;
+
+### build/api.d.mts#LinkCheck
+interface LinkCheck {
+  readonly url: string;
+  readonly source?: string | undefined;
+  readonly headers?: Readonly<Record<string, string>> | undefined;
+  readonly maxHops?: number | undefined;
+  readonly redact?: Redact | undefined;
+}
+
+### build/api.d.mts#LinkResult
+interface LinkResult {
+  readonly url: string;
+  readonly verdict: LinkVerdict;
+  readonly status: number | null;
+  readonly finalUrl: string;
+  readonly hops: readonly string[];
+  readonly reason: string;
+}
+
+### build/api.d.mts#LinkVerdict
+type LinkVerdict = "live" | "broken" | "unknown";
 
 ### build/api.d.mts#OpenedKept
 interface OpenedKept {
@@ -1012,6 +1042,9 @@ interface WithQuotaOptions<A extends readonly unknown[], R> {
   readonly read?: ((result: R, gate: QuotaGate) => QuotaReading | undefined) | undefined;
   readonly onError?: ((error: unknown) => void) | undefined;
 }
+
+### build/api.d.mts#checkLink
+export declare function checkLink<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, check: LinkCheck, signal?: S): Promise<LinkResult>;
 
 ### build/api.d.mts#fetchTransport
 export declare function fetchTransport(options: FetchTransportOptions): Transport;
@@ -3164,7 +3197,7 @@ export declare const VENUE_LIMITS: {
 };
 
 ### build/index.d.mts#VERSION
-export declare const VERSION = "0.8.2";
+export declare const VERSION = "0.8.3";
 
 ### build/index.d.mts#Variant
 type Variant = "plain" | "rendered";

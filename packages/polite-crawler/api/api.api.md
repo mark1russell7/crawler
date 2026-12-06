@@ -39,6 +39,9 @@ export class BodyLimitError extends ApiError {
     override readonly name: string;
 }
 
+// @beta
+export function checkLink<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, check: LinkCheck, signal?: S): Promise<LinkResult>;
+
 // @public (undocumented)
 export interface Classified {
     // (undocumented)
@@ -69,7 +72,7 @@ export interface Exchange {
     readonly headers: Readonly<Record<string, string>>;
     readonly maxBytes?: number | undefined;
     readonly method: string;
-    readonly read?: "text" | "bytes" | undefined;
+    readonly read?: "text" | "bytes" | "none" | undefined;
     // (undocumented)
     readonly url: string;
 }
@@ -252,6 +255,31 @@ export interface KeptStore {
 
 // @beta
 export function keptStore(entries?: Iterable<readonly [string, Kept]>): KeptMemory;
+
+// @beta
+export const LINK_MAX_HOPS: number;
+
+// @beta
+export interface LinkCheck {
+    readonly headers?: Readonly<Record<string, string>> | undefined;
+    readonly maxHops?: number | undefined;
+    readonly redact?: Redact | undefined;
+    readonly source?: string | undefined;
+    readonly url: string;
+}
+
+// @beta
+export interface LinkResult {
+    readonly finalUrl: string;
+    readonly hops: readonly string[];
+    readonly reason: string;
+    readonly status: number | null;
+    readonly url: string;
+    readonly verdict: LinkVerdict;
+}
+
+// @beta
+export type LinkVerdict = "live" | "broken" | "unknown";
 
 // @beta
 export function memoryQuotaStore(): QuotaStore;

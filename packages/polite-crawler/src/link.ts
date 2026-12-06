@@ -58,6 +58,7 @@ export interface LinkCheck {
 export interface LinkResult {
   /** This value is the URL of the check. */
   readonly url: string;
+  /** This value is the verdict of the check. */
   readonly verdict: LinkVerdict;
   /** This value is the status of the last answer, or null when no answer came. */
   readonly status: number | null;

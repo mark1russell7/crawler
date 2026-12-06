@@ -34,7 +34,7 @@ export interface Exchange {
     readonly headers: Readonly<Record<string, string>>;
     readonly maxBytes?: number | undefined;
     readonly method: string;
-    readonly read?: "text" | "bytes" | undefined;
+    readonly read?: "text" | "bytes" | "none" | undefined;
     // (undocumented)
     readonly url: string;
 }

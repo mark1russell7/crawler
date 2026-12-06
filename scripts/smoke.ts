@@ -509,8 +509,9 @@ export const start: typeof startMcpServer = startMcpServer;
     // of quantity in the range of service changes this size: 13418 B with quantity 0.4.1, 16024 B on
     // 2026-11-18 after 0.4.2, and 16449 B after 0.4.3. The code of polite-crawler did not change. The
     // item quota-gates-units finds the part of quantity that the quota gates bundle. The part "api
-    // without the quota gates" below holds the size for a caller that does not use them.
-    api: 19_739,
+    // without the quota gates" below holds the size for a caller that does not use them. With checkLink,
+    // the check of a cited link, the size is 19925 B in CI on 2026-12-06. The budget adds 20 percent.
+    api: 23_910,
     html: 192_000,
   };
   // A budget is the size of an entry and 20 percent more. When the entry shrinks, a budget that

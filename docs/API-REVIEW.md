@@ -78,6 +78,7 @@ The reports also show what API Extractor found:
 | `keptReplies`, `KeptReplies`, `KeptReply` | `/api` | The last full reply of each URL of a poll, with the body compressed: a 304 reads it again. It is new, so the first API clients can change it. |
 | `KEPT_SEAL_FORMAT`, `KEPT_SEAL_SECRET_MIN`, `OpenedKept`, `openKept`, `SealOptions`, `sealKept` | `/api` | The sealed form of a store of kept answers, for a place that others can read. It is new, so the first API clients can change it. A change of the bytes gets a new format name. |
 | `payloadHash`, `signedFetch`, `SignedFetchOptions`, `signSigV4`, `SigV4Credentials`, `sigV4Encode`, `SigV4Request`, `SigV4Signed`, `UNSIGNED_PAYLOAD` | `/api` | The AWS Signature Version 4 of a request, for the S3 API and the stores that are compatible with it. It is new, so the first API clients can change it. |
+| `checkLink`, `LINK_MAX_HOPS`, `LinkCheck`, `LinkResult`, `LinkVerdict` | `/api` | The check of a cited link: live, broken or unknown. It is new, so the first clients can change it. |
 | `freshUntil` | `/api` | The end of the freshness of an answer, as RFC 9111 calculates it. A client that keeps answers asks again at that time. It is new, so the first API clients can change it. |
 | `downloadPinned`, `DownloadOptions`, `isNoRead`, `NoRead`, `PINNED_TIMEOUT_MS`, `pinnedClient`, `PinnedClient`, `PinnedClientOptions`, `pinnedFile`, `PinnedSource`, `PinnedTry`, `sha256Of` | `/pinned` | The download of a pinned file. It is new, so the first clients can change it. |
 
@@ -153,6 +154,6 @@ The package is the MCP server of polite-crawler since 0.2.0. Its tiers follow th
 | --- | --- | --- | --- |
 | polite-crawler root | 238 | 140 | 0 |
 | `/robots`, `/hours`, `/html`, `/classify`, `/politeness`, `/signals`, `/urls`, `/text` | 94 | 2 | 0 |
-| `/api` | 13 | 85 | 0 |
+| `/api` | 13 | 90 | 0 |
 | `/pinned` | 12 | 20 | 0 |
 | polite-crawler-mcp | 17 | 5 | 0 |

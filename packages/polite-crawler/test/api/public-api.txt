@@ -562,6 +562,7 @@ type QuotaWindow: build/api.d.mts#QuotaWindow
 type ReactionContext: build/api.d.mts#ReactionContext
 Redact: build/api.d.mts#Redact
 Reply: build/api.d.mts#Reply
+Resend: build/api.d.mts#Resend
 type SealOptions: build/api.d.mts#SealOptions
 Send: build/api.d.mts#Send
 type SigV4Credentials: build/api.d.mts#SigV4Credentials
@@ -864,6 +865,7 @@ export interface Pace<S extends Signal = AbortSignal> {
   readonly now: () => number;
   readonly policy?: PolicyOptions | undefined;
   readonly random?: (() => number) | undefined;
+  readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 ### build/api.d.mts#Polled
@@ -959,6 +961,12 @@ export interface Reply {
   readonly bytes?: Uint8Array | undefined;
 }
 
+### build/api.d.mts#Resend
+export interface Resend {
+  readonly count: number;
+  readonly reason: string;
+}
+
 ### build/api.d.mts#SealOptions
 interface SealOptions {
   readonly label?: string | undefined;
@@ -974,6 +982,7 @@ export interface Send {
   readonly secrets?: readonly string[] | undefined;
   readonly redact?: Redact | undefined;
   readonly tokenRetry?: boolean | undefined;
+  readonly resend?: Resend | undefined;
 }
 
 ### build/api.d.mts#SigV4Credentials
@@ -1631,6 +1640,7 @@ interface CrawlerOptions {
   readonly hostState?: HostStateStore | undefined;
   readonly onEvent?: ((event: CrawlEvent) => void) | undefined;
   readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
+  readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 ### build/index.d.mts#DAEMON_DEFAULTS
@@ -3007,6 +3017,7 @@ interface RuntimeOptions {
   readonly extractors?: Readonly<Record<string, Extractor>> | undefined;
   readonly recipes?: ReadonlyArray<Recipe<never>> | undefined;
   readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
+  readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 ### build/index.d.mts#SITEMAP_LIMITS

@@ -145,6 +145,7 @@ The package is the MCP server of polite-crawler since 0.2.0. Its tiers follow th
 | --- | --- | --- |
 | `createMcpServer`, `CrawlMcpServer`, `CrawlServerOptions`, `CrawlToolOptions`, `startMcpServer`, `StartMcpOptions`, `startMcpHttpServer`, `StartMcpHttpOptions`, `McpHttpServer`, `McpHttpOptions`, `mcpHttpHost`, `MCP_HTTP_DEFAULTS`, `makeToken`, `sameToken`, `checkToken`, `SERVER_NAME`, `VERSION` | stable | The server over stdio and over HTTP, its options, the host of the daemon, and the rules of the token. The README and the site document them. |
 | `crawlHostOptions`, `crawlTools`, `crawlContent`, `serveMcpHttp` | beta | The parts of the server on the shared MCP host. Their types come from `@procedures/mcp-server`, which can change before its 1.0. |
+| `/module`: the default module, `mcpNamespaces`, `mcpInstructions`, `mcpContent` | beta | The module entry of the one procedures server. Its types come from `@procedures/client` and `@procedures/mcp-server`. |
 | `INSTRUCTIONS` | beta | The text that the MCP client gives to the model. A version can change the text. |
 | `McpTaskStore`, `McpTaskInfo`, `McpTaskStoreOptions` | the tier of `@procedures/mcp-server` | Exports of the shared host, which the package gives again so that a program needs no second import. |
 

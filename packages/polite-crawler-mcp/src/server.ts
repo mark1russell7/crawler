@@ -2,10 +2,10 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { defineModule } from "@procedures/client";
 import type { McpHost, McpHostOptions, McpTaskStore } from "@procedures/mcp-server";
 import { createMcpHost } from "@procedures/mcp-server";
-import type { OpenOptions, PoliteCrawler } from "polite-crawler";
+import type { HybridCrawler, OpenOptions, PoliteCrawler } from "polite-crawler";
 import { browserMissing, openCrawler } from "polite-crawler";
 import type { CrawlToolOptions } from "./tools.ts";
-import { chooseTools } from "./tool-names.ts";
+import { CRAWL_NAMESPACE, chooseTools } from "./tool-names.ts";
 import { crawlContent, crawlTools, instructionsFor } from "./tools.ts";
 import { SERVER_NAME, VERSION } from "./version.ts";
 
@@ -50,7 +50,7 @@ export const crawlHostOptions = (
   options: CrawlServerOptions = {},
 ): McpHostOptions => ({
   modules: [defineModule("polite-crawler", crawlTools(crawler, options))],
-  surface: { namespaces: ["crawl"] },
+  surface: { namespaces: [CRAWL_NAMESPACE] },
   // the tools keep their names: crawl_fetch, not crawl.fetch
   toolName: (path) => path.join("_"),
   name: SERVER_NAME,
@@ -93,6 +93,25 @@ export const createMcpServer = (
 };
 
 /**
+ * This function opens the crawler of a server, as the server on the standard input and output
+ * opens it. When the default renderer has no browser, it turns rendering off one time and gives
+ * the reason in `renderOff`. A given `renderOff` turns rendering off too. The module entry of
+ * the one procedures server uses this function at the first use of a tool.
+ */
+export const openServerCrawler = async (
+  open: OpenOptions,
+  given?: string,
+): Promise<{ readonly crawler: HybridCrawler; readonly renderOff: string | undefined }> => {
+  // a missing browser turns rendering off one time, at start
+  const renderOff = given ?? (open.renderer === undefined ? await browserMissing() : undefined);
+  const crawler = openCrawler({
+    ...open,
+    ...(renderOff === undefined ? {} : { renderer: false as const }),
+  });
+  return { crawler, renderOff };
+};
+
+/**
  * This function starts the MCP server on the standard input and output. The fetches apply the
  * robots.txt rules for `Claude-User` too, because an assistant asks for these pages. When the
  * default renderer has no browser, the server turns rendering off at start and writes one note.
@@ -108,12 +127,7 @@ export const startMcpServer = async (options: StartMcpOptions): Promise<void> =>
     ...open
   } = options;
   const chosen = chooseTools(tools);
-  // a missing browser turns rendering off one time, at start
-  const renderOff = given ?? (open.renderer === undefined ? await browserMissing() : undefined);
-  const crawler = openCrawler({
-    ...open,
-    ...(renderOff === undefined ? {} : { renderer: false as const }),
-  });
+  const { crawler, renderOff } = await openServerCrawler(open, given);
   const host = createMcpHost({
     ...crawlHostOptions(crawler, { onBehalfOf, allowUserProvided, renderOff, tools }),
     // the process stops at the end of the input, after the crawler closed

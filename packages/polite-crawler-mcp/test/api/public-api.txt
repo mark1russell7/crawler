@@ -32,6 +32,13 @@ serveMcpHttp: build/index.d.mts#serveMcpHttp
 startMcpHttpServer: build/index.d.mts#startMcpHttpServer
 startMcpServer: build/index.d.mts#startMcpServer
 
+## ./module (build/module.d.mts): names
+
+default: build/module.d.mts#crawlModule
+mcpContent: build/module.d.mts#mcpContent
+mcpInstructions: build/module.d.mts#mcpInstructions
+mcpNamespaces: build/module.d.mts#mcpNamespaces
+
 ## bin: 1 commands
 
 polite-crawler-mcp: ./build/cli.mjs
@@ -144,3 +151,15 @@ export declare const startMcpHttpServer: (crawler: PoliteCrawler, options?: Star
 
 ### build/index.d.mts#startMcpServer
 export declare const startMcpServer: (options: StartMcpOptions) => Promise<void>;
+
+### build/module.d.mts#crawlModule
+declare const crawlModule: ProcedureModule;
+
+### build/module.d.mts#mcpContent
+export declare const mcpContent: McpToolContentHook;
+
+### build/module.d.mts#mcpInstructions
+export declare const mcpInstructions: string;
+
+### build/module.d.mts#mcpNamespaces
+export declare const mcpNamespaces: readonly string[];

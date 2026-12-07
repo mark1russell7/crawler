@@ -84,6 +84,7 @@ export interface Pace<S extends Signal = AbortSignal> {
     readonly policy?: PolicyOptions | undefined;
     readonly random?: (() => number) | undefined;
     readonly scheduler: ApiScheduler<S>;
+    readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 // @public (undocumented)

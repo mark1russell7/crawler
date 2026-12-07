@@ -204,6 +204,8 @@ export async function downloadPinned(
     let url = start;
     let redirects = 0;
     let attempt = 0;
+    // the reason of a new try of the same URL, for the span of the send
+    let again = "";
     while (attempt < limit) {
       let reply: Reply;
       try {
@@ -215,6 +217,7 @@ export async function downloadPinned(
             host: new URL(url).host,
             what: `the file ${name}`,
             exchange: { method: "GET", url, headers: {}, body: null, read: "bytes" },
+            ...(attempt > 0 ? { resend: { count: attempt, reason: again } } : {}),
           },
           options.signal,
         ));
@@ -222,6 +225,7 @@ export async function downloadPinned(
         if (!isApiError(error)) throw error;
         tries.push({ url, result: error.message });
         attempt += 1;
+        again = "no answer";
         continue;
       }
       const next = redirectOf(reply, url);
@@ -240,6 +244,7 @@ export async function downloadPinned(
         break;
       }
       tries.push({ url, result: statusLine(reply) });
+      again = `status ${String(reply.status)}`;
       if (!retryable(reply.status)) break;
     }
   }

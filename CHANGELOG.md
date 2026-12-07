@@ -15,6 +15,16 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.4 - 2026-12-07
+
+- **Spans of OpenTelemetry for each request.** Each request of `fetch` and of `polite-crawler/api` is a span of kind CLIENT, with the HTTP semantic conventions. The package uses only `@opentelemetry/api`, so the spans go to the tracer provider of the host. With no SDK, each span is a no-op. [Traces](packages/polite-crawler/README.md#traces-opentelemetry) tells how.
+  - The URL of a span has no query, no fragment and no user information, because a query can hold a key. A span holds no header, no body and no message of an error.
+  - The event `polite_crawler.host_wait` marks the end of the wait of the host schedule. Thus a slow call shows the polite wait and the time of the server.
+  - A new try has the event `polite_crawler.retry` and the attribute `http.request.resend_count`. The new field `resend` of a `Send` marks a new try. `sendWithToken`, `checkLink` and `downloadPinned` mark their new tries.
+  - Each call of the grant of `tokenStore` is a span `polite_crawler.token`, with no token and no secret.
+  - The new option `traceparentHosts` of `CrawlerOptions`, `openCrawler` and `Pace` names the hosts that get the header `traceparent`. The default is no host, so the trace context does not go to the servers of others.
+  - The package has the new dependency `@opentelemetry/api`.
+
 ## 0.8.3 - 2026-12-06
 
 - **`checkLink` tells if a cited URL still answers.** The entry `polite-crawler/api` has it. It sends a HEAD at the pace of the host, and one GET when a server refuses the HEAD. It follows each redirect at the pace of its own host, up to `LINK_MAX_HOPS`. The verdict is `live` (2xx), `broken` (404, 410, a redirect loop or a URL that is not http or https) or `unknown`. A bot wall, a rate limit or an error of the server is `unknown`, not `broken`.

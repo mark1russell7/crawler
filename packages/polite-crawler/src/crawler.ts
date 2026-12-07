@@ -51,6 +51,7 @@ import {
 } from "./robots.ts";
 import type { AiInput, Signals } from "./signals.ts";
 import { NO_SIGNALS, metaSignals, readSignals } from "./signals.ts";
+import { endFetchSpan, endWithError, noteWait, startRequestSpan, traceHeaders } from "./trace.ts";
 import { BOT_PAGE, DEFAULT_TOKEN } from "./version.ts";
 import { cacheKeyOf } from "./urls.ts";
 // ── signed requests (Web Bot Auth) ──
@@ -314,6 +315,12 @@ export interface CrawlerOptions {
    */
   readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
   // ── end of signed requests ──
+  /**
+   * These hosts get the header `traceparent` of the span of each request, for example `example.org`
+   * or `127.0.0.1:8080`. An entry with no port matches each port. The default is no host, so the
+   * trace context does not go to the servers of others.
+   */
+  readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 /** @beta */
@@ -1917,11 +1924,17 @@ export class Crawler {
       minIntervalMs: request_.minIntervalMs,
     });
     const robotsFile = request_.recipe === "robots.txt";
+    // the span of the request: the wait of the host is an event, so a slow call tells the wait from the server
+    const span = startRequestSpan("GET", target);
+    const queued = this.clock.now();
+    // the error of a request with no answer, for the type of the error of the span
+    let failure: unknown;
 
     try {
-      return await this.scheduler.run(
+      const step = await this.scheduler.run(
         host,
         async (): Promise<Paced<Step>> => {
+          noteWait(span, this.clock.now() - queued);
           // an equal request that waited in the queue can find a fresh copy now
           const again =
             range === undefined
@@ -1984,11 +1997,12 @@ export class Crawler {
           try {
             response = await request(target, {
               method: "GET",
-              headers,
+              headers: traceHeaders(span, target, this.options.traceparentHosts, headers),
               dispatcher: this.dispatcher,
               signal: abort,
             });
           } catch (error) {
+            failure = error;
             const egress = egressError(error);
             if (egress !== undefined)
               return { value: { fetched: await skip(egress.message) }, delayMs: 0 };
@@ -2328,7 +2342,10 @@ export class Crawler {
         },
         this.paced(signal, request_.deadline),
       );
+      endFetchSpan(span, step.fetched, failure);
+      return step;
     } catch (error) {
+      endWithError(span, error, "skipped");
       if (error instanceof HostStopped)
         return { fetched: await skip(stopNote(error.reason, error.until)) };
       if (error instanceof DeadlineReached)

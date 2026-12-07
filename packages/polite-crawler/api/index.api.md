@@ -362,6 +362,7 @@ export interface CrawlerOptions {
     readonly scopeRank?: ((scope: string) => number) | undefined;
     readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
     readonly token: string;
+    readonly traceparentHosts?: readonly string[] | undefined;
     readonly userAgent: string;
 }
 
@@ -2545,6 +2546,7 @@ export interface RuntimeOptions {
     readonly scopeRank?: ((scope: string) => number) | undefined;
     readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
     readonly token?: string | undefined;
+    readonly traceparentHosts?: readonly string[] | undefined;
     readonly userAgent?: string | undefined;
 }
 
@@ -3130,7 +3132,7 @@ export const verifySignature: (request: SignedRequest, directory: KeyDirectory, 
 }) => SignatureCheck;
 
 // @public
-export const VERSION = "0.8.3";
+export const VERSION = "0.8.4";
 
 // @public
 export interface VersionAt {

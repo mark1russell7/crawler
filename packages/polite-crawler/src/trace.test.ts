@@ -73,7 +73,7 @@ const fakePace = (traceparentHosts?: readonly string[]): Pace => {
 const transport = fetchTransport({ userAgent: "trace-test/1.0 (ops@example.com)" });
 
 /** The text of each attribute and each event of the spans, to search for a secret. */
-const textOf = (spans: readonly ReadableSpan[]): string =>
+const spanText = (spans: readonly ReadableSpan[]): string =>
   JSON.stringify(
     spans.map((span) => ({
       name: span.name,
@@ -133,7 +133,7 @@ describe("the spans of polite-crawler/api", () => {
       "polite_crawler.outcome": "ok",
     });
     expect(span.events.map((event) => event.name)).toContain(WAIT_EVENT);
-    const text = textOf(spans);
+    const text = spanText(spans);
     expect(text).not.toContain(KEY);
     expect(text).not.toContain(BEARER);
     expect(text).not.toContain("api_key");
@@ -265,7 +265,7 @@ describe("the spans of polite-crawler/api", () => {
       "polite_crawler.retry.reason": "status 401",
     });
     expect(data[1]!.attributes["http.request.resend_count"]).toBe(1);
-    const text = textOf(spans);
+    const text = spanText(spans);
     for (const secret of [CLIENT_SECRET, basic, ACCESS_TOKEN, KEY])
       expect(text).not.toContain(secret);
   });
@@ -329,7 +329,7 @@ describe("the spans of the page path", () => {
       "polite_crawler.outcome": "ok",
     });
     expect(span.events.map((event) => event.name)).toContain(WAIT_EVENT);
-    expect(textOf(spans)).not.toContain(KEY);
+    expect(spanText(spans)).not.toContain(KEY);
     expect(server.requests[0]!.fields["traceparent"]).toBeUndefined();
   });
 

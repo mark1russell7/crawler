@@ -171,6 +171,8 @@ export interface RuntimeOptions {
    * `createWebBotAuthSigner`, or a `RequestSigner`. Without it, the crawler signs nothing.
    */
   readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
+  /** These hosts get the header `traceparent` of the span of each request (`CrawlerOptions.traceparentHosts`). The default is no host. */
+  readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 /**
@@ -298,6 +300,7 @@ export const createRuntime = (options: RuntimeOptions): StoreRuntime => {
     obeyDefaultToken: options.obeyDefaultToken,
     onEvent: options.onEvent,
     signer: options.signer,
+    traceparentHosts: options.traceparentHosts,
   });
   let closing: Promise<void> | undefined;
   return {

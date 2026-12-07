@@ -362,6 +362,7 @@ export interface CrawlerOptions {
     readonly scopeRank?: ((scope: string) => number) | undefined;
     readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
     readonly token: string;
+    readonly traceparentHosts?: readonly string[] | undefined;
     readonly userAgent: string;
 }
 
@@ -2545,6 +2546,7 @@ export interface RuntimeOptions {
     readonly scopeRank?: ((scope: string) => number) | undefined;
     readonly signer?: RequestSigner | WebBotAuthOptions | undefined;
     readonly token?: string | undefined;
+    readonly traceparentHosts?: readonly string[] | undefined;
     readonly userAgent?: string | undefined;
 }
 

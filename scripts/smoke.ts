@@ -510,8 +510,10 @@ export const start: typeof startMcpServer = startMcpServer;
     // 2026-11-18 after 0.4.2, and 16449 B after 0.4.3. The code of polite-crawler did not change. The
     // item quota-gates-units finds the part of quantity that the quota gates bundle. The part "api
     // without the quota gates" below holds the size for a caller that does not use them. With checkLink,
-    // the check of a cited link, the size is 19925 B in CI on 2026-12-06. The budget adds 20 percent.
-    api: 23_910,
+    // the check of a cited link, the size is 19925 B in CI on 2026-12-06. The spans of
+    // @opentelemetry/api 1.10 add the API of OpenTelemetry: 24214 B in CI on 2026-12-07. The budget
+    // adds 20 percent.
+    api: 29_057,
     html: 192_000,
   };
   // A budget is the size of an entry and 20 percent more. When the entry shrinks, a budget that
@@ -530,11 +532,12 @@ export const start: typeof startMcpServer = startMcpServer;
     >
   > = {
     // the size with freshUntil, the quotas of @mark1russell7/service 0.8.20, the kept answers, the
-    // seal, the kept replies and the SigV4 signer (8836 B in CI in 0.7.14), and 20 percent more
+    // seal, the kept replies and the SigV4 signer (8836 B in CI in 0.7.14). The spans of
+    // @opentelemetry/api 1.10 make it 14658 B in CI on 2026-12-07. The budget adds 20 percent.
     "api without the quota gates": {
       entry: "api",
       without: ["quotaGate", "withQuota"],
-      budget: 10_604,
+      budget: 17_590,
     },
   };
   const resolveInConsumer = createRequire(join(consumer, "package.json")).resolve;

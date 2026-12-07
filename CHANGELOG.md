@@ -15,6 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.5 - 2026-12-07
+
+- **The library does not change.** The version moves with `polite-crawler-mcp`, which gets a module for the one procedures server.
+
 ## 0.8.4 - 2026-12-07
 
 - **Spans of OpenTelemetry for each request.** Each request of `fetch` and of `polite-crawler/api` is a span of kind CLIENT, with the HTTP semantic conventions. The package uses only `@opentelemetry/api`, so the spans go to the tracer provider of the host. With no SDK, each span is a no-op. [Traces](packages/polite-crawler/README.md#traces-opentelemetry) tells how.

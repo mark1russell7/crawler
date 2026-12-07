@@ -21,7 +21,7 @@ import {
   formatDiff,
 } from "polite-crawler";
 import { z } from "zod";
-import { TOOL_NAMES, chooseTools } from "./tool-names.ts";
+import { CRAWL_NAMESPACE, TOOL_NAMES, chooseTools } from "./tool-names.ts";
 
 /*
  * The nine tools of the MCP server are procedures on the shared MCP host (`createMcpHost` of
@@ -363,14 +363,16 @@ const LISTS: Readonly<Record<string, string>> = {
 /**
  * This content hook makes the text blocks of each tool from its structured content. The first
  * block is the JSON of the crawler. The second block holds the envelopes of the text from web
- * pages, when there is text.
+ * pages, when there is text. The hook finds a tool by its procedure path, so the tool name of the
+ * host does not change the blocks. The server of this package and the module entry use this hook.
  *
  * @beta
  */
 export const crawlContent: McpToolContentHook = ({ tool, value }): McpToolContent | undefined => {
   if (value === null || typeof value !== "object" || !("web_content" in value)) return undefined;
   const { web_content: web, ...data } = value as Answer;
-  const list = LISTS[tool.name];
+  // the path, not the name: a host names the tool crawl_fetch or crawl.fetch
+  const list = LISTS[tool.procedurePath.join("_")];
   return {
     content: [
       { type: "text", text: json(list === undefined ? data : data[list]) },
@@ -489,7 +491,7 @@ const tool = <I extends z.ZodRawShape, O extends z.ZodRawShape>(
   run: (args: z.output<z.ZodObject<I>>, ctx: ProcedureContext) => Promise<Answer>,
 ): AnyProcedure =>
   createProcedure()
-    .path(["crawl", name])
+    .path([CRAWL_NAMESPACE, name])
     .input(z.object(config.input))
     .output(z.object(config.output))
     .meta({

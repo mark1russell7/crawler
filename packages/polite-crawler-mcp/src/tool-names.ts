@@ -3,6 +3,9 @@
  * command line checks `--tools` before it loads the crawler and the MCP host.
  */
 
+/** This is the namespace of the procedures of the tools: the path `crawl.fetch` gives the tool `crawl_fetch`. */
+export const CRAWL_NAMESPACE = "crawl";
+
 /** These are the names of the nine tools, in the order of the tool list. */
 export const TOOL_NAMES: readonly string[] = [
   "crawl_fetch",

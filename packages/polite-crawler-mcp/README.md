@@ -152,6 +152,26 @@ await server.connect(serverSide);
 
 The option `tools` of `createMcpServer`, `startMcpServer`, `startMcpHttpServer` and `crawlTools` takes the names of `--tools`, for example `{ tools: ["quote"] }`. The instructions of the server then name only these tools. A name that is not a tool is an error.
 
+## Use it in the one procedures server
+
+The entry `polite-crawler-mcp/module` gives the tools to a procedures server that loads modules. The dev-tools server of `@procedures/mcp-dev-tools` is such a server. Its `MCP_BUNDLES` takes the path of a module file. Put this file in a folder with `polite-crawler-mcp` in its `node_modules`:
+
+```js
+// crawl.mjs
+export { default, mcpNamespaces, mcpInstructions, mcpContent } from "polite-crawler-mcp/module";
+```
+
+```sh
+MCP_BUNDLES=./crawl.mjs POLITE_CRAWLER_DIR=./store mcp-dev-tools
+```
+
+- The entry reads the variables of the table above. It has no command line, so it gives all nine tools.
+- The import opens no store. The crawler opens at the first use of a tool.
+- The entry exports `mcpNamespaces`, `mcpInstructions` and `mcpContent`. The server gives the instructions and the text blocks of the own server.
+- The one server names the tools `crawl.fetch`. Claude Code shows the name `crawl_fetch`.
+
+`src/one-server.test.ts` compares the two servers: the tool list, the instructions and the text blocks of each call.
+
 Before 0.2.0, `createMcpServer` of `polite-crawler/mcp` gave an `McpServer` of the MCP SDK. In 0.2.0, it gives a `CrawlMcpServer` with `connect`, `close` and `host`. The store of the tasks is `McpTaskStore`, not `CrawlTaskStore`: its `running()` gives `createdAt` and `updatedAt`.
 
 ## License

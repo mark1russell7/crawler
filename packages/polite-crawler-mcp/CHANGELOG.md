@@ -6,6 +6,12 @@ This file records the changes to `polite-crawler-mcp` in each version. The chang
 
 ## Unreleased
 
+## 0.8.5 - 2026-12-07
+
+- **The entry `polite-crawler-mcp/module` gives the tools to the one procedures server.** The dev-tools server of `@procedures/mcp-dev-tools` loads it through `MCP_BUNDLES`. It gives the same tools, instructions and text blocks as the own server. The entry reads the variables of the server, and the crawler opens at the first use of a tool.
+- **`crawlContent` finds a tool by its procedure path.** A host that names the tool `crawl.fetch` now gets the same first block as `crawl_fetch`.
+- **The server uses `@procedures/client` and `@procedures/mcp-server` 0.71.4.**
+
 ## 0.8.4 - 2026-12-07
 
 - **The server uses polite-crawler 0.8.4.** The changes of the library are in the [changelog of polite-crawler](../../CHANGELOG.md). The server does not change.

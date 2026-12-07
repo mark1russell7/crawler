@@ -314,6 +314,7 @@ export interface Pace<S extends Signal = AbortSignal> {
     readonly policy?: PolicyOptions | undefined;
     readonly random?: (() => number) | undefined;
     readonly scheduler: ApiScheduler<S>;
+    readonly traceparentHosts?: readonly string[] | undefined;
 }
 
 // @public (undocumented)
@@ -488,6 +489,12 @@ export interface Reply {
 }
 
 // @beta
+export interface Resend {
+    readonly count: number;
+    readonly reason: string;
+}
+
+// @beta
 export function sealKept(entries: Iterable<readonly [string, Kept]>, secret: string | Uint8Array, options?: SealOptions): Promise<Uint8Array<ArrayBuffer>>;
 
 // @beta
@@ -502,6 +509,7 @@ export interface Send {
     readonly host: string;
     readonly minIntervalMs?: number | undefined;
     readonly redact?: Redact | undefined;
+    readonly resend?: Resend | undefined;
     readonly secrets?: readonly string[] | undefined;
     readonly source: string;
     readonly tokenRetry?: boolean | undefined;

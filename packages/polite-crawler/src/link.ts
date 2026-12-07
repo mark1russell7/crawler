@@ -15,7 +15,7 @@
 import { ApiError } from "./api-error.ts";
 import type { Outcome } from "./classify.ts";
 import { send, statusLine } from "./api.ts";
-import type { Answer, Pace, Redact, Signal, Transport } from "./api.ts";
+import type { Answer, Pace, Redact, Resend, Signal, Transport } from "./api.ts";
 
 /**
  * The most redirects that `checkLink` follows. The next redirect makes the link broken.
@@ -127,7 +127,7 @@ export async function checkLink<S extends Signal = AbortSignal>(
   if (url === null) return result("broken", null, check.url, "the URL is not an http or https URL");
   for (;;) {
     const at = url.href;
-    const ask = (method: "HEAD" | "GET"): Promise<Answer> =>
+    const ask = (method: "HEAD" | "GET", resend?: Resend): Promise<Answer> =>
       send(
         pace,
         transport,
@@ -137,13 +137,15 @@ export async function checkLink<S extends Signal = AbortSignal>(
           what: `the link ${at}`,
           exchange: { method, url: at, headers: { ...check.headers }, body: null, read: "none" },
           redact: check.redact,
+          ...(resend === undefined ? {} : { resend }),
         },
         signal,
       );
     let answer: Answer;
     try {
       answer = await ask("HEAD");
-      if (RETRY_WITH_GET.has(answer.classified.outcome)) answer = await ask("GET");
+      if (RETRY_WITH_GET.has(answer.classified.outcome))
+        answer = await ask("GET", { count: 1, reason: `HEAD ${answer.classified.outcome}` });
     } catch (error) {
       if (signal?.aborted === true || !(error instanceof ApiError)) throw error;
       return result("unknown", null, at, error.message);

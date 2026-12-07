@@ -31,6 +31,15 @@ import { policyFor, restAfter, validatorsToSend } from "./politeness.ts";
 import type { OutcomeFacts } from "./reaction.ts";
 import { outcomeResult, reactToOutcome } from "./reaction.ts";
 import { isQuotaError } from "./quota.ts";
+import {
+  endWithError,
+  endWithStatus,
+  inSpan,
+  noteRetry,
+  noteWait,
+  startRequestSpan,
+  traceHeaders,
+} from "./trace.ts";
 import type { KeepOptions, KeptStore } from "./kept.ts";
 import {
   hasValidator,
@@ -193,6 +202,25 @@ export interface Pace<S extends Signal = AbortSignal> {
   readonly policy?: PolicyOptions | undefined;
   /** This function gives a number in [0, 1) for the jitter of a backoff. The default is `Math.random`. */
   readonly random?: (() => number) | undefined;
+  /**
+   * These hosts get the header `traceparent` of the span of each send, for example `api.example.org`
+   * or `127.0.0.1:8080`. An entry with no port matches each port. The default is no host, so the trace
+   * context does not go to the servers of others.
+   */
+  readonly traceparentHosts?: readonly string[] | undefined;
+}
+
+/**
+ * A new try of an earlier exchange. The span of the send gets the event `polite_crawler.retry` and
+ * the attribute `http.request.resend_count`.
+ *
+ * @beta
+ */
+export interface Resend {
+  /** This value is the number of the try: 1 for the first new try. */
+  readonly count: number;
+  /** This value tells why the client tries again, for example `status 401`. It holds no secret. */
+  readonly reason: string;
 }
 
 /**
@@ -227,6 +255,8 @@ export interface Send {
   readonly redact?: Redact | undefined;
   /** With true, a 401 does not stop the host. The client then gets a new token one time. */
   readonly tokenRetry?: boolean | undefined;
+  /** This value marks the exchange as a new try of an earlier exchange. The span of the send records it. */
+  readonly resend?: Resend | undefined;
 }
 
 /**
@@ -273,6 +303,10 @@ export function statusLine(reply: Reply): string {
  *
  * The function gives each answer, with each status. The caller reads the status.
  *
+ * Each send is a span of kind CLIENT with the HTTP semantic conventions of OpenTelemetry. The event
+ * `polite_crawler.host_wait` marks the end of the wait of the host schedule. The URL of the span
+ * has no query. Only a host of `traceparentHosts` of the pace gets the header `traceparent`.
+ *
  * @throws ApiError when the API gives no answer, or when the host is stopped. `redact` examined the message.
  * @throws QuotaError of the transport, as it is, when a quota refuses the exchange.
  * @throws the ApiError of the transport, as it is, when the transport refuses the exchange or the body is too large.
@@ -305,15 +339,27 @@ export async function send<S extends Signal = AbortSignal>(
       scheduler.store.stop(host, reaction.stop.until, reaction.stop.reason);
     return reaction.restMs;
   };
+  const span = startRequestSpan(input.exchange.method, input.exchange.url);
+  if (input.resend !== undefined) noteRetry(span, input.resend.count, input.resend.reason);
+  const queued = pace.now();
   let attempt: Answer | { readonly error: unknown };
   try {
     attempt = await scheduler.run<Answer | { readonly error: unknown }>(
       host,
       async () => {
         const started = pace.now();
+        noteWait(span, started - queued);
+        const headers = traceHeaders(
+          span,
+          input.exchange.url,
+          pace.traceparentHosts,
+          input.exchange.headers,
+        );
+        const exchange =
+          headers === input.exchange.headers ? input.exchange : { ...input.exchange, headers };
         let reply: Reply;
         try {
-          reply = await transport(input.exchange, signal);
+          reply = await transport(exchange, signal);
         } catch (error) {
           // a quota refused the exchange before it started, so the host keeps its state and its pace.
           // The guard accepts a refusal of another copy of the package too.
@@ -346,6 +392,7 @@ export async function send<S extends Signal = AbortSignal>(
       signal,
     );
   } catch (error) {
+    endWithError(span, error);
     if (signal?.aborted === true) throw error;
     throw new ApiError(
       redact(`The client of ${input.source} did not send ${input.what}: ${messageOf(error)}`),
@@ -353,11 +400,13 @@ export async function send<S extends Signal = AbortSignal>(
   }
   if ("error" in attempt) {
     const { error } = attempt;
+    endWithError(span, error, "error");
     if (signal?.aborted === true || isQuotaError(error) || error instanceof ApiError) throw error;
     throw new ApiError(
       redact(`${input.source} gave no answer to ${input.what}: ${messageOf(error)}`),
     );
   }
+  endWithStatus(span, attempt.reply.status, attempt.classified.outcome);
   return attempt;
 }
 
@@ -446,6 +495,10 @@ export interface Tokens<S extends Signal = AbortSignal> {
  * This function makes a store of one token. The store gets a new token from `grant` when the token
  * ends. `now` gives the time in milliseconds since the epoch.
  *
+ * Each call of `grant` is a span `polite_crawler.token` of kind INTERNAL. The sends of the grant are
+ * its children. The span holds no token and no secret: only the reason of the call and the life of
+ * the token.
+ *
  * @beta
  */
 export function tokenStore<S extends Signal = AbortSignal>(
@@ -454,18 +507,32 @@ export function tokenStore<S extends Signal = AbortSignal>(
 ): Tokens<S> {
   let held: Grant | undefined;
   let pending: Promise<Grant> | undefined;
+  let dropped = false;
   return {
     async get(signal) {
       if (held !== undefined && now() < held.until) return held.token;
-      pending ??= grant(signal).finally(() => {
+      const reason = held !== undefined ? "expired" : dropped ? "dropped" : "first";
+      pending ??= inSpan(
+        "polite_crawler.token",
+        { "polite_crawler.token.reason": reason },
+        async (span) => {
+          const next = await grant(signal);
+          span.setAttribute("polite_crawler.token.life_ms", Math.max(0, next.until - now()));
+          return next;
+        },
+      ).finally(() => {
         pending = undefined;
       });
       const next = await pending;
       held = next;
+      dropped = false;
       return next.token;
     },
     drop(token) {
-      if (token === undefined || held?.token === token) held = undefined;
+      if (token === undefined || held?.token === token) {
+        if (held !== undefined) dropped = true;
+        held = undefined;
+      }
     },
   };
 }
@@ -474,7 +541,7 @@ export function tokenStore<S extends Signal = AbortSignal>(
  * This function sends an exchange with a token. `headers` gives the headers of the token, for
  * example `authorization`. After an answer 401, the function forgets the token, gets a new token,
  * and sends the exchange one more time. A second 401 stops the host. The token goes into the
- * secrets of the messages.
+ * secrets of the messages. The span of the second send has the event `polite_crawler.retry`.
  *
  * @throws ApiError as `send` does, and the error of the grant.
  * @beta
@@ -487,20 +554,29 @@ export async function sendWithToken<S extends Signal = AbortSignal>(
   headers: (token: string) => Readonly<Record<string, string>>,
   signal?: S,
 ): Promise<Answer> {
-  const once = async (tokenRetry: boolean): Promise<{ answer: Answer; token: string }> => {
+  const once = async (
+    tokenRetry: boolean,
+    resend?: Resend,
+  ): Promise<{ answer: Answer; token: string }> => {
     const token = await tokens.get(signal);
     const exchange = {
       ...input.exchange,
       headers: { ...input.exchange.headers, ...headers(token) },
     };
     const secrets = [...(input.secrets ?? []), token];
-    const answer = await send(pace, transport, { ...input, exchange, secrets, tokenRetry }, signal);
+    const answer = await send(
+      pace,
+      transport,
+      { ...input, exchange, secrets, tokenRetry, ...(resend === undefined ? {} : { resend }) },
+      signal,
+    );
     return { answer, token };
   };
   const first = await once(true);
   if (first.answer.reply.status !== 401) return first.answer;
   tokens.drop(first.token);
-  return (await once(false)).answer;
+  return (await once(false, { count: (input.resend?.count ?? 0) + 1, reason: "status 401" }))
+    .answer;
 }
 
 /**

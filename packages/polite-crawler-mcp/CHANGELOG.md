@@ -10,6 +10,10 @@ This file records the changes to `polite-crawler-mcp` in each version. The chang
 - **`crawlContent` finds a tool by its procedure path.** A host that names the tool `crawl.fetch` now gets the same first block as `crawl_fetch`.
 - **The server uses `@procedures/client` and `@procedures/mcp-server` 0.71.4.**
 
+## 0.8.4 - 2026-12-07
+
+- **The server uses polite-crawler 0.8.4.** The changes of the library are in the [changelog of polite-crawler](../../CHANGELOG.md). The server does not change.
+
 ## 0.8.3 - 2026-12-06
 
 - **The server uses polite-crawler 0.8.3.** The changes of the library are in the [changelog of polite-crawler](../../CHANGELOG.md). The server does not change.

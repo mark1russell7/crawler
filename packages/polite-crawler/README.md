@@ -249,6 +249,7 @@ The readers give more facts than before:
 - `obeyDefaultToken`: a crawler with a token of your own also obeys the group of `PoliteCrawler` when its `User-Agent` links the bot page of polite-crawler. Site owners read that page. The stricter rules apply. Set false when you host a bot page of your own.
 - `maxRenders`: the pages that the browser renders at one time. The default is 2, because each render holds a browser context. A render waits for a slot before the lease of its host, so the wait is not time of the host.
 - `signer`: the signer of each request (Web Bot Auth). [Signed requests](#signed-requests-web-bot-auth) tells its options.
+- `traceparentHosts`: the hosts that get the header `traceparent` of the span of each request. The default is no host. [Traces](#traces-opentelemetry) tells how.
 - `scope`, `labels` and `scopeRank`: the labels of each record. One fetch of a robots.txt can serve requests of different scopes. Its record takes the labels of each request and the scope with the highest `scopeRank`, the most private one.
 
 `openCrawler` takes `egress`, `politeness` and `hostState` too, and also `clock`, `scope`, `onEvent`, `extractors` and `recipes` ([the recipes of an application](#writing-a-recipe)). Its default `hostState` is the file `hosts.sqlite` in the store. Thus the processes on one store share the pace, the stops and the validator memo of each host.
@@ -1254,6 +1255,29 @@ User-agent: PoliteCrawler
 Disallow: /
 ```
 
+## Traces (OpenTelemetry)
+
+Each request of `fetch` and of `polite-crawler/api` is a span of kind CLIENT. The span follows the HTTP semantic conventions of OpenTelemetry. The package uses only `@opentelemetry/api`. Thus the spans go to the tracer provider of your application. With no SDK, each span is a no-op.
+
+- **The attributes.** A span has `http.request.method`, `server.address`, `server.port`, `url.full` and `http.response.status_code`. A status of 400 or more, and a request with no answer, set `error.type` and the error status.
+- **No secret.** `url.full` has no query, no fragment and no user information, because a query can hold a key. A span holds no header and no body. `error.type` is the code or the name of an error, not its message.
+- **The wait of the host.** The event `polite_crawler.host_wait` marks the end of the wait of the host schedule. Its attribute `polite_crawler.wait_ms` is the wait. Thus a slow call shows the polite wait and the time of the server.
+- **A new try.** A new try of an earlier request has the event `polite_crawler.retry` and the attribute `http.request.resend_count`. `sendWithToken` marks its send after a 401. `checkLink` marks its GET after a HEAD. `downloadPinned` marks each new try. Give `resend` in a `Send` to mark a new try of your own.
+- **The token.** Each call of the grant of `tokenStore` is a span `polite_crawler.token` of kind INTERNAL. The requests of the grant are its children. The span holds no token and no secret.
+- **The trace context.** By default, no request sends the header `traceparent`, so the trace context does not go to the servers of others. Name your own hosts in `traceparentHosts` of `CrawlerOptions`, `openCrawler` or a `Pace`. An entry with no port, for example `api.example.org`, matches each port. The propagator of your application writes the headers.
+
+```ts
+import { fetchTransport, send } from "polite-crawler/api";
+import { HostScheduler, realClock } from "polite-crawler/politeness";
+
+const pace = {
+  scheduler: new HostScheduler(realClock, 4),
+  now: realClock.now,
+  // only this host of your own gets the trace context
+  traceparentHosts: ["api.internal.example"],
+};
+```
+
 ## Send to a documented API
 
 The entry point `polite-crawler/api` sends the requests of an API client with the same politeness as the crawler. It stores no page. Give it the scheduler of the crawler, so a host has one pace for pages and API requests.
@@ -1275,7 +1299,7 @@ const answer = await send(pace, transport, {
 });
 ```
 
-- **The transport is a port.** `fetchTransport` sends with `fetch`. Give a different HTTP client, or a fake in a test. The send changes no part of the exchange.
+- **The transport is a port.** `fetchTransport` sends with `fetch`. Give a different HTTP client, or a fake in a test. The send changes no part of the exchange. The only exception is the trace context for a host of `traceparentHosts` ([Traces](#traces-opentelemetry)).
 - **A User-Agent and a time limit.** `fetchTransport` needs a User-Agent that names the client and a contact. Some APIs refuse a request with no User-Agent. It stops a request and its body after `timeoutMs` (default 30 seconds), and the send counts that as a failure of the host. It does not follow a redirect.
 - **One time limit for each transport.** An exchange has no time limit of its own. The signal of the caller can stop a request before `timeoutMs`, but not after it. For a slow download, make a second transport with a longer `timeoutMs`.
 - **A limit of the body.** `fetchTransport` reads the body as a stream and stops at `maxBytes` (default `API_MAX_BYTES`, 64 MiB). The `maxBytes` of an exchange replaces the limit for that exchange. A `content-length` past the limit stops the request before the read. A body past the limit throws a `BodyLimitError`, and the send counts it as a failure of the host.

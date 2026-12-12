@@ -238,7 +238,7 @@ importers:
     dependencies:
       '@mark1russell7/service':
         specifier: ^0.8.20
-        version: 0.8.20(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
+        version: 0.8.20(@grpc/grpc-js@1.14.7)(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
       '@mark1russell7/sqlite':
         specifier: ^0.3.2
         version: 0.3.12
@@ -267,6 +267,9 @@ importers:
       '@mark1russell7/cue':
         specifier: ^2.1.5
         version: 2.1.5
+      '@mark1russell7/otel-ts':
+        specifier: ^0.16.9
+        version: 0.16.9(6e7cc9ea984032e06a60ee5bf72634eb)
       '@mark1russell7/rigor-generators':
         specifier: ^0.1.16
         version: 0.1.19
@@ -288,15 +291,27 @@ importers:
       '@opentelemetry/core':
         specifier: ^3.1.2
         version: 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/instrumentation':
+        specifier: ^0.301.2
+        version: 0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
+      '@opentelemetry/resources':
+        specifier: ^3.1.2
+        version: 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-logs':
         specifier: ^3.1.2
         version: 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-metrics':
         specifier: ^3.1.2
         version: 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-node':
+        specifier: ~0.301.2
+        version: 0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
       '@opentelemetry/sdk-trace':
         specifier: ^3.1.2
         version: 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions':
+        specifier: ^1.40.0
+        version: 1.45.0
       '@types/node':
         specifier: ^22.19.0
         version: 22.20.7
@@ -335,10 +350,10 @@ importers:
         version: 1.32.2(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@4.6.7)
       '@procedures/client':
         specifier: ^0.71.4
-        version: 0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+        version: 0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       '@procedures/mcp-server':
         specifier: ^0.71.4
-        version: 0.71.5(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)
+        version: 0.71.5(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)
       polite-crawler:
         specifier: workspace:^
         version: link:../polite-crawler
@@ -351,7 +366,7 @@ importers:
         version: 2.1.5
       '@procedures/mcp-dev-tools':
         specifier: ^0.71.4
-        version: 0.71.4(@cfworker/json-schema@4.1.8)(@mark1russell7/service@0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(supports-color@8.1.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)
+        version: 0.71.4(@cfworker/json-schema@4.1.8)(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@mark1russell7/service@0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(supports-color@8.1.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)
       '@types/node':
         specifier: ^22.19.0
         version: 22.20.7
@@ -1002,6 +1017,15 @@ packages:
   '@fontsource-variable/atkinson-hyperlegible-next@5.3.0':
     resolution: {integrity: sha512-UnLzNUy1RWoLDfydAatP4NaRm99X/WbQEph7q/PymJnCFIOOwKOx3pBmp5ys8trO0dM+CKGuJgeZP9fAR4mQpA==}
 
+  '@grpc/grpc-js@1.14.7':
+    resolution: {integrity: sha512-W4W/fcBMGRVtG6dW2c7cw2mnpS3hvbBd+oQXjh2iYFTZDk1JJmcNqkM5KSaPubQpamlUUurrlb7G1s9NJeERmQ==}
+    engines: {node: '>=12.10.0'}
+
+  '@grpc/proto-loader@0.8.1':
+    resolution: {integrity: sha512-wtF6h+DY6M3YaDBPAmvuuA6jV8Sif9MjtOI5euKFWRgCDl5PeDpPsHR9u2l6St5ceY8AZgoNDww5+HvEsXFsGg==}
+    engines: {node: '>=6'}
+    hasBin: true
+
   '@hono/node-server@2.1.11':
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
     engines: {node: '>=20'}
@@ -1199,6 +1223,9 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
+  '@js-sdsl/ordered-map@4.4.2':
+    resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
+
   '@loaderkit/resolve@1.0.6':
     resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
 
@@ -1269,6 +1296,81 @@ packages:
   '@mark1russell7/optional@1.6.0':
     resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
     engines: {node: '>=22.12'}
+
+  '@mark1russell7/otel-ts@0.16.9':
+    resolution: {integrity: sha512-131bc3hscP36k8dhO2v+7g9Cb0Mt9/vSZPlBRCluRMSJcsPysTqu5dblzjjP2yLz2VDENMMmCeTn8G5vyVZYhQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@grafana/faro-web-sdk': ^2.13.0
+      '@mark1russell7/lag': '>=0.4.2 <0.6.0'
+      '@opentelemetry/auto-instrumentations-web': ^0.70.1
+      '@opentelemetry/context-async-hooks': ^3.1.1
+      '@opentelemetry/context-zone': ^3.1.1
+      '@opentelemetry/core': ^3.1.1
+      '@opentelemetry/exporter-logs-otlp-http': ^0.301.2
+      '@opentelemetry/exporter-logs-otlp-proto': ^0.301.2
+      '@opentelemetry/exporter-metrics-otlp-http': ^0.301.2
+      '@opentelemetry/exporter-metrics-otlp-proto': ^0.301.2
+      '@opentelemetry/exporter-trace-otlp-http': ^0.301.2
+      '@opentelemetry/exporter-trace-otlp-proto': ^0.301.2
+      '@opentelemetry/instrumentation': ^0.301.2
+      '@opentelemetry/instrumentation-long-task': ^0.69.0
+      '@opentelemetry/instrumentation-runtime-node': ^0.38.0
+      '@opentelemetry/resources': ^3.1.1
+      '@opentelemetry/sdk-logs': ^3.1.1
+      '@opentelemetry/sdk-metrics': ^3.1.1
+      '@opentelemetry/sdk-node': '>=0.300.0 <0.400.0'
+      '@opentelemetry/sdk-trace': ^3.1.1
+      '@opentelemetry/semantic-conventions': ^1.40.0
+      async-browser-context: ^0.3.0
+      page-lifecycle-tracker: ^0.1.3
+    peerDependenciesMeta:
+      '@grafana/faro-web-sdk':
+        optional: true
+      '@mark1russell7/lag':
+        optional: true
+      '@opentelemetry/auto-instrumentations-web':
+        optional: true
+      '@opentelemetry/context-async-hooks':
+        optional: true
+      '@opentelemetry/context-zone':
+        optional: true
+      '@opentelemetry/core':
+        optional: true
+      '@opentelemetry/exporter-logs-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-logs-otlp-proto':
+        optional: true
+      '@opentelemetry/exporter-metrics-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-metrics-otlp-proto':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-proto':
+        optional: true
+      '@opentelemetry/instrumentation':
+        optional: true
+      '@opentelemetry/instrumentation-long-task':
+        optional: true
+      '@opentelemetry/instrumentation-runtime-node':
+        optional: true
+      '@opentelemetry/resources':
+        optional: true
+      '@opentelemetry/sdk-logs':
+        optional: true
+      '@opentelemetry/sdk-metrics':
+        optional: true
+      '@opentelemetry/sdk-node':
+        optional: true
+      '@opentelemetry/sdk-trace':
+        optional: true
+      '@opentelemetry/semantic-conventions':
+        optional: true
+      async-browser-context:
+        optional: true
+      page-lifecycle-tracker:
+        optional: true
 
   '@mark1russell7/quantity@0.4.8':
     resolution: {integrity: sha512-E0R4RoDMdNN+oqSCGsWXVIUo/RCGJozvumrBSoBlWcooJ7ALgW3+OxJ3B2PyrMkvBDNSBBEL7jTZ5I53xkaOrQ==}
@@ -1450,6 +1552,10 @@ packages:
     resolution: {integrity: sha512-U8yHa7xHpvb//aLjTyowHF4hksms/VKGyDKsyj+2sQcmFZWEUfluUilbhVsj7TxruMb/yv8tp65TtU8ZFAWgbw==}
     engines: {node: '>=22.12'}
 
+  '@mark1russell7/text@0.0.30':
+    resolution: {integrity: sha512-QGryxFTutzBexpnOS/rZFs0fDpTH3XB+Vv+DbN6p87ftvnfNU4NZ/SPY0FXKUYRnoXtvq1mxgYiaCZ7faQaJgA==}
+    engines: {node: '>=22.12'}
+
   '@mark1russell7/text@0.0.37':
     resolution: {integrity: sha512-6fxRkLsuc6QtBWcCZWrWOLoVrP49TzzB6kRzKx2xaDCbkK5NHjBPMBtI8rLxN98b1Z0oL0vVGQkOOY2jG1OzSg==}
     engines: {node: '>=22.12'}
@@ -1515,14 +1621,134 @@ packages:
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
     engines: {node: '>=8.0.0'}
 
+  '@opentelemetry/configuration@0.301.2':
+    resolution: {integrity: sha512-Xjf9rIXMNCefC5yWMceI5/+oix/99ueoy613NacfQlOP5hPGNSt3p3C+FUF4Q1/Cw51xswa3JSIHvcIpaD3u9Q==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/context-async-hooks@3.1.1':
+    resolution: {integrity: sha512-xOosgbes1+6bHPhVnYCd3EihFN8MpafEQwzmxeZ2zKXwWwV4F4780Pb097E326RZjCHTvUkwOYnXOALTfRfHVg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.0.0 <1.11.0'
+
   '@opentelemetry/context-async-hooks@3.1.2':
     resolution: {integrity: sha512-2TDXgwntFgi+A3/7eu7IBhBuxtyFSKiId+piSBGv6+MYxx1qMMYRslf2iwl8CiT0hOHnzo8XU9WeDI4xOxkgeg==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.11.0'
 
+  '@opentelemetry/core@3.1.1':
+    resolution: {integrity: sha512-6wc9r0zrTsAVOd/5UrZBsrHhXWNfwisolgWxd8o3Eu1HKIz8cAxQjOdGrrJB406ceFiGV+ckTcLdXzB+y/QVTA==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
   '@opentelemetry/core@3.1.2':
     resolution: {integrity: sha512-Vbur9GXZq8dev/3urTac9519yJjQohCOyWBl1F2wF8oLvBmHo13QYL5VmBJUaU2GVyoGzYwv/tupCv/34s79OQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/exporter-logs-otlp-grpc@0.301.2':
+    resolution: {integrity: sha512-feriP2q4TNxTXZcYnbSt/vNHd0AJP7G8i9YYyDcdKUBDP2S0AnYjg8LMvBlBy1SYrH9LiP+TW19pJhS9k8zCVw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-logs-otlp-http@0.301.2':
+    resolution: {integrity: sha512-l3K1Fp2qaxAS8wKPyjVm7/QfnvJXZZfPuGXa+AYzNeoOk6qxcZwWZhLe9SYemWxDrtPTl3Mj82diLgVzbz54Hw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-logs-otlp-proto@0.301.2':
+    resolution: {integrity: sha512-zRsGllN9FdOFIgZQII53tQls8dtCLPejeWvEil5+nY/19irYoCnk569USfH08yObge+LXaLHLQN1n6A8Y3pVvg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-metrics-otlp-grpc@0.301.2':
+    resolution: {integrity: sha512-YzVDIxoR8yW+piRuK/upNieO0KPmKcqvodusIt7xd3Q/vNgsX+4SP4GvmcHp0czYqAyrQrn5O2rnEsma76uAmA==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-metrics-otlp-http@0.301.2':
+    resolution: {integrity: sha512-DfnOIyttIFfw+P699WIUyinro4nZUvyYUulIvi/jYmOqNiMmj7FDTbSb0pKQqBvQmN2eXekLhMB11fMqc1RSNw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-metrics-otlp-proto@0.301.2':
+    resolution: {integrity: sha512-ytTVo6YQgqRXSu5hV4LnqhVYIVlAncqbdmX730pg9g6zAeeIUSmO7/KK3mKjQMT0mPZcoRZlkMHxBqIC78mJLw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-prometheus@0.301.2':
+    resolution: {integrity: sha512-t3hz8uXV9kqKqL5jQkdwb+gN6KaMaEV8X8Xg0B/9P616j8zOG1CARyfD7Qv4ghzm+LT4jsCykqC0hd8eKuq92g==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/exporter-trace-otlp-grpc@0.301.2':
+    resolution: {integrity: sha512-hqIU1aT28hHQXf8IG9FQQ0wkabXQoGVbaWTZ5SCsl70ujrc7ZBoWIy+9h89ToxJJ4SvyrcfPqx4onys4U9RnLA==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-trace-otlp-http@0.301.2':
+    resolution: {integrity: sha512-mGyy0Jv/jgEnVdLME6SyxzPJgZml2vIZAJTF1/SKoM8baqDFsQSeFQ15vjo3qDxTOnbf04t2Y62oofsUy0ETDw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-trace-otlp-proto@0.301.2':
+    resolution: {integrity: sha512-3MOk/LZJI/5D5Wq6F1B0+TclRwyLZI4hoqOnAl4PcPBfbaBZND5IplOD4tWLV4QtwobYeCyZwP9DpeKBLPWviw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/exporter-zipkin@3.1.1':
+    resolution: {integrity: sha512-Y0lKFdA3gTh0lA9W+J7AKRvcKnLFfxv4z73WHZNc/LcqwL8XhgGvu0ML/ogN1VvKXNmIB95ipXbI66D3JTKcgQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/instrumentation@0.301.2':
+    resolution: {integrity: sha512-14ZUepvK+YiMfhy3Hugh4UuY5THEfVOcsY0+L+DertoVmdh4MTR5H0JvD1IT2jGLKPZiIg+apDCM2CTuGh6UzQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/otlp-exporter-base@0.301.2':
+    resolution: {integrity: sha512-XlC8Mqeqk5vY9/jXU2No4tAPDO4g7d3QqgxznctJrM1wzF/xKUiBvQwlQguGL98nEBweq2NCkXMGj4QIGSpplg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/otlp-grpc-exporter-base@0.301.2':
+    resolution: {integrity: sha512-T5cuZMG/XL1I5ppn7oeOBG7Oh8oF65OuJoulyUTRFBMyfbv4uX2576UTc7HeFzzAcP7uZri2GBWKuhwVIIcuGg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': ^1.10.0
+
+  '@opentelemetry/otlp-transformer@0.301.2':
+    resolution: {integrity: sha512-Ap4MhVvrta1YAXoLKLdX9KuEy8zfupMRaDmbOFm0afxPqe56dAo2cCe52TDN6t175E6i4hnrBMzDXpnDR843eg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/propagator-b3@3.1.1':
+    resolution: {integrity: sha512-UVP+W4yVKP96A8qj90h69Ydp5J21uPABOaYmPLmmhBGrhJksBfZ+gXsHyMEQxsY6PIikaHuoneEpuhe6KAY8QQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/resources@3.1.1':
+    resolution: {integrity: sha512-dSd0FI1rfl+WHeaZxCTCEvwv6vcmUqkOHHTGWMkmyHg+PyL/wLbCqgsGKgI0wOwT0KGy9IMPAvY85hT8IPwApA==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
@@ -1533,14 +1759,38 @@ packages:
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
 
+  '@opentelemetry/sdk-logs@3.1.1':
+    resolution: {integrity: sha512-Z2V826tjNXRaCP7EtaJGzNuk16o8rq8OWnYBS60tfCkGyUv3Eugrz3GIj7AiXb5MAyeeOR2PJ9EC8WjeGeAgbg==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
   '@opentelemetry/sdk-logs@3.1.2':
     resolution: {integrity: sha512-7v4vYf/zjc/FH42IhkDoc+cEkAGkkH+40TqOwPoA7zmWxYHFTXe4ForjdiI4jHT84SKoeIOhHLOh2HRVMhs2Ug==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
 
+  '@opentelemetry/sdk-metrics@3.1.1':
+    resolution: {integrity: sha512-QBDkERTMERMxwtH7hHbE6esoo+5Tdb79MtF9lMh1EIFlij39prkSEWlfSD2flUGGv15b0GQ1X2jj/JqG9gQBTw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
   '@opentelemetry/sdk-metrics@3.1.2':
     resolution: {integrity: sha512-YtvERiB1MNAU3KXe0f5MEW1ShaVZz4avY8ugM0Tp2BQQ1H1MCMLy4cPmCig48mCsArrsxDxKkASZAw+vTHkGxQ==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/sdk-node@0.301.2':
+    resolution: {integrity: sha512-U2fwtTmx1wd1YnB3NTJdg0VBylFUA5dnfYhA9fK1Cfa30u9yTRGfa0DS5bnsqcA2Hb4P/wayd21VyHBUqqLLpw==}
+    engines: {node: '>=22.15.0'}
+    peerDependencies:
+      '@opentelemetry/api': '>=1.10.0 <1.11.0'
+
+  '@opentelemetry/sdk-trace@3.1.1':
+    resolution: {integrity: sha512-DJZXZJu1H3kek9Kh9SqJ46yN3faiNiabnqkEtl9eVnBvs4KuK+ynmk9jOyB0NfWAXWGZlTivCf46uwiXyr2PGA==}
     engines: {node: '>=22.15.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.10.0 <1.11.0'
@@ -2690,6 +2940,9 @@ packages:
   cjs-module-lexer@1.4.3:
     resolution: {integrity: sha512-9z8TZaGM1pfswYeXrUpzPrkx8UnWYdhJclsiYMm6x/w5+nN+8Tf/LnAgfLGQCm59qAOxU8WwHEq2vNwF6i4j+Q==}
 
+  cjs-module-lexer@2.3.0:
+    resolution: {integrity: sha512-lmNyBzi6iYiqyrExTctfmjd8tInx+dHu9PBomTfH5RXS53c27JMFJgzNv5TyAnm3PgGf+MLy0+Ws41/HlVxdKQ==}
+
   cli-highlight@2.1.11:
     resolution: {integrity: sha512-9KDcoEVwyUXrjcJNvHD0NFc/hiwe/WPVYIleQh2O1N2Zro5gWJZ/K+3DGn8w8P/F6FxOgzyC5bxDyHIgCSPhGg==}
     engines: {node: '>=8.0.0', npm: '>=5.0.0'}
@@ -2701,6 +2954,10 @@ packages:
 
   cliui@7.0.4:
     resolution: {integrity: sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==}
+
+  cliui@8.0.1:
+    resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
+    engines: {node: '>=12'}
 
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
@@ -2906,6 +3163,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -3245,6 +3503,10 @@ packages:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
+  import-in-the-middle@3.7.1:
+    resolution: {integrity: sha512-Bxnb2pIpS1C2PdtpQH6rar03EPLcOWUSb1xH+3MLKcEBwe/OiKide3RzMYbTAiasYjzJriehz5rdPZ5KFJSN6w==}
+    engines: {node: '>=18'}
+
   import-lazy@4.0.0:
     resolution: {integrity: sha512-rKtvo6a868b5Hu3heneU+L4yEQ4jYKLtjpnPeUdK7h0yzXGmyBTypknlkCvHFBqfX9YlorEiMM6Dnq/5atfHkw==}
     engines: {node: '>=8'}
@@ -3426,6 +3688,9 @@ packages:
       canvas:
         optional: true
 
+  lodash.camelcase@4.3.0:
+    resolution: {integrity: sha512-TwuEnCnxbc3rAvhf/LbG7tJUDzhqXyFnv3dtzLOPgCG/hODL7WFnsbwktkD7yUV0RrreP/l1PALq/YSg6VvjlA==}
+
   long@5.3.2:
     resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
 
@@ -3586,6 +3851,9 @@ packages:
   minimatch@9.0.9:
     resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==}
     engines: {node: '>=16 || 14 >=14.17'}
+
+  module-details-from-path@1.0.4:
+    resolution: {integrity: sha512-EGWKgxALGMgzvxYF1UyGTy0HXX/2vHLkw6+NvDKW2jypWbHpjQuj4UMcqQWXHERJhVGKikolT06G3bcKe4fi7w==}
 
   mongodb-connection-string-url@7.0.3:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
@@ -3921,6 +4189,10 @@ packages:
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
     engines: {node: '>=0.10.0'}
+
+  require-in-the-middle@8.0.1:
+    resolution: {integrity: sha512-QT7FVMXfWOYFbeRBF6nu+I6tr2Tf3u0q8RIEjNob/heKY/nh7drD/k7eeMFmSQgnTtCzLDcCu/XEnpW2wk4xCQ==}
+    engines: {node: '>=9.3.0 || >=8.10.0 <9.0.0'}
 
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
@@ -4572,9 +4844,17 @@ packages:
     resolution: {integrity: sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==}
     engines: {node: '>=10'}
 
+  yargs-parser@21.1.1:
+    resolution: {integrity: sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw==}
+    engines: {node: '>=12'}
+
   yargs@16.2.2:
     resolution: {integrity: sha512-Nt9ZJjXTv5R8MHbqby/wXQ6Gi0Bb3TcYZkR1bzuL4yB2OxWPkXknz513gEF0GoA6tn00UpbPvERW8rzCuWCA6w==}
     engines: {node: '>=10'}
+
+  yargs@17.7.3:
+    resolution: {integrity: sha512-GZtjxm/J/4TSxuL3FNYjCmLktBTnIw/rVmKSIyKeYAZpmJB2ig9VauCC5xsa82GNKVKDAqpOn3KVzNt0zmrU0g==}
+    engines: {node: '>=12'}
 
   yocto-queue@1.2.2:
     resolution: {integrity: sha512-4LCcse/U2MHZ63HAJVE+v71o7yOdIe4cZ70Wpf8D/IyjDKYQLV5GD46B+hSTjJsvV5PztjvHoU580EftxjDZFQ==}
@@ -5172,6 +5452,18 @@ snapshots:
 
   '@fontsource-variable/atkinson-hyperlegible-next@5.3.0': {}
 
+  '@grpc/grpc-js@1.14.7':
+    dependencies:
+      '@grpc/proto-loader': 0.8.1
+      '@js-sdsl/ordered-map': 4.4.2
+
+  '@grpc/proto-loader@0.8.1':
+    dependencies:
+      lodash.camelcase: 4.3.0
+      long: 5.3.2
+      protobufjs: 7.6.6
+      yargs: 17.7.3
+
   '@hono/node-server@2.1.11(hono@4.13.23)':
     dependencies:
       hono: 4.13.23
@@ -5317,6 +5609,8 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@js-sdsl/ordered-map@4.4.2': {}
+
   '@loaderkit/resolve@1.0.6':
     dependencies:
       '@braidai/lang': 1.1.2
@@ -5381,6 +5675,27 @@ snapshots:
 
   '@mark1russell7/optional@1.6.0': {}
 
+  '@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb)':
+    dependencies:
+      '@mark1russell7/text': 0.0.30
+      '@opentelemetry/api': 1.10.0
+    optionalDependencies:
+      '@opentelemetry/context-async-hooks': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/core': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-metrics-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-metrics-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/instrumentation': 0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
+      '@opentelemetry/resources': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-node': 0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
+      '@opentelemetry/sdk-trace': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
   '@mark1russell7/quantity@0.4.8(zod@4.6.7)':
     dependencies:
       '@mark1russell7/rational': 0.1.3
@@ -5425,7 +5740,7 @@ snapshots:
       - '@vitest/coverage-v8'
       - vite
 
-  '@mark1russell7/service@0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)':
+  '@mark1russell7/service@0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/collections': 0.11.6(zod@4.6.7)
@@ -5435,12 +5750,14 @@ snapshots:
       '@mark1russell7/rigor-generators': 0.1.19
       '@mark1russell7/text': 0.0.6
     optionalDependencies:
+      '@grpc/grpc-js': 1.14.7
+      '@mark1russell7/otel-ts': 0.16.9(6e7cc9ea984032e06a60ee5bf72634eb)
       '@opentelemetry/api': 1.10.0
       mongodb: 7.10.0
       ws: 8.23.1
       zod: 4.6.7
 
-  '@mark1russell7/service@0.8.20(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)':
+  '@mark1russell7/service@0.8.20(@grpc/grpc-js@1.14.7)(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)':
     dependencies:
       '@mark1russell7/algebra': 0.8.10(zod@4.6.7)
       '@mark1russell7/collections': 0.11.6(zod@4.6.7)
@@ -5449,6 +5766,7 @@ snapshots:
       '@mark1russell7/rigor-generators': 0.1.19
       '@mark1russell7/text': 0.0.6
     optionalDependencies:
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.10.0
       mongodb: 7.10.0
       ws: 8.23.1
@@ -5475,6 +5793,8 @@ snapshots:
   '@mark1russell7/text@0.0.13': {}
 
   '@mark1russell7/text@0.0.28': {}
+
+  '@mark1russell7/text@0.0.30': {}
 
   '@mark1russell7/text@0.0.37': {}
 
@@ -5572,19 +5892,164 @@ snapshots:
 
   '@opentelemetry/api@1.10.0': {}
 
+  '@opentelemetry/configuration@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      yaml: 2.9.1
+
+  '@opentelemetry/context-async-hooks@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+
   '@opentelemetry/context-async-hooks@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
+
+  '@opentelemetry/core@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/core@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/semantic-conventions': 1.45.0
 
+  '@opentelemetry/exporter-logs-otlp-grpc@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-grpc-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-logs-otlp-http@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-logs-otlp-proto@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-metrics-otlp-grpc@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/exporter-metrics-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-grpc-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-metrics-otlp-http@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-metrics-otlp-proto@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/exporter-metrics-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-prometheus@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/exporter-trace-otlp-grpc@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-grpc-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-trace-otlp-http@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-trace-otlp-proto@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/exporter-zipkin@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/instrumentation@0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      import-in-the-middle: 3.7.1
+      require-in-the-middle: 8.0.1(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@opentelemetry/otlp-exporter-base@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/otlp-grpc-exporter-base@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@grpc/grpc-js': 1.14.7
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer': 0.301.2(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/otlp-transformer@0.301.2(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/propagator-b3@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/resources@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
   '@opentelemetry/resources@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 3.1.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+
+  '@opentelemetry/sdk-logs@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/sdk-logs@3.1.2(@opentelemetry/api@1.10.0)':
@@ -5594,11 +6059,53 @@ snapshots:
       '@opentelemetry/resources': 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/semantic-conventions': 1.45.0
 
+  '@opentelemetry/sdk-metrics@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
+
   '@opentelemetry/sdk-metrics@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 3.1.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/resources': 3.1.2(@opentelemetry/api@1.10.0)
+
+  '@opentelemetry/sdk-node@0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/configuration': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/context-async-hooks': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-grpc': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-metrics-otlp-grpc': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-metrics-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-metrics-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-prometheus': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-grpc': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-http': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-proto': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-zipkin': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/instrumentation': 0.301.2(@opentelemetry/api@1.10.0)(supports-color@8.1.1)
+      '@opentelemetry/otlp-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-grpc-exporter-base': 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/propagator-b3': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-metrics': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
+    transitivePeerDependencies:
+      - supports-color
+
+  '@opentelemetry/sdk-trace@3.1.1(@opentelemetry/api@1.10.0)':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/core': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/resources': 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/semantic-conventions': 1.45.0
 
   '@opentelemetry/sdk-trace@3.1.2(@opentelemetry/api@1.10.0)':
     dependencies:
@@ -5761,21 +6268,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@procedures/bundle-mcp@0.71.4(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)':
+  '@procedures/bundle-mcp@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/compiler': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/cue': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/dag': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/docker': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/json': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/lib': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/mongo': 0.71.4(@opentelemetry/api@1.10.0)(express@5.3.0(supports-color@8.1.1))(ws@8.23.1)
-      '@procedures/pnpm': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/procedure': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/sink': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/sqlite': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/vitest': 0.71.4(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/compiler': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/cue': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/dag': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/docker': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/json': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/lib': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/mongo': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(express@5.3.0(supports-color@8.1.1))(ws@8.23.1)
+      '@procedures/pnpm': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/procedure': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/sink': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/sqlite': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/vitest': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@edge-runtime/vm'
@@ -5811,14 +6318,14 @@ snapshots:
       - vite
       - ws
 
-  '@procedures/client@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/client@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/coeval': 0.38.3(zod@4.6.7)
       '@mark1russell7/collections': 0.10.2(zod@4.6.7)
       '@mark1russell7/quantity': 0.4.8(zod@4.6.7)
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/service': 0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
+      '@mark1russell7/service': 0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
       '@opentelemetry/api': 1.10.0
       '@types/ws': 8.18.2
       ws: 8.23.1
@@ -5836,14 +6343,14 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/client@0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/client@0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/algebra': 0.9.18(zod@4.6.7)
       '@mark1russell7/coeval': 0.38.3(zod@4.6.7)
       '@mark1russell7/collections': 0.10.2(zod@4.6.7)
       '@mark1russell7/quantity': 0.4.8(zod@4.6.7)
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/service': 0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
+      '@mark1russell7/service': 0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
       '@opentelemetry/api': 1.10.0
       '@types/ws': 8.18.2
       ws: 8.23.1
@@ -5861,11 +6368,11 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/collections@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(zod@4.6.7)':
+  '@procedures/collections@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(zod@4.6.7)':
     dependencies:
       '@mark1russell7/collections': 0.10.2(zod@4.6.7)
       '@mark1russell7/rigor-generators': 0.2.10
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
     transitivePeerDependencies:
       - '@grpc/grpc-js'
       - '@mark1russell7/otel-ts'
@@ -5879,11 +6386,11 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@procedures/compiler@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/compiler@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@mark1russell7/coeval': 0.38.3(zod@4.6.7)
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5897,12 +6404,12 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/cue@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/cue@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/cue': 2.1.5
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/fs': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/fs': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5916,11 +6423,11 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/dag@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/dag@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/collections': 0.11.6(zod@4.6.7)
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/compiler': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/compiler': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5935,10 +6442,10 @@ snapshots:
       - typescript-api
       - utf-8-validate
 
-  '@procedures/docker@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/docker@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5952,11 +6459,11 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/fs@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/fs@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/collections': 0.11.6(zod@4.6.7)
       '@mark1russell7/files': 0.0.4
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5970,12 +6477,12 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/git@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/git@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/files': 0.0.13
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/fs': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/fs': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -5989,9 +6496,9 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/http@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/http@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6005,10 +6512,10 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/json@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/json@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/compiler': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/compiler': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       yaml: 2.9.1
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6024,15 +6531,15 @@ snapshots:
       - typescript-api
       - utf-8-validate
 
-  '@procedures/lib@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/lib@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/files': 0.0.4
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/dag': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/fs': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/git': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/pnpm': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/dag': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/fs': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/git': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/pnpm': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       ts-morph: 24.0.0
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6048,16 +6555,16 @@ snapshots:
       - typescript-api
       - utf-8-validate
 
-  '@procedures/mcp-dev-tools@0.71.4(@cfworker/json-schema@4.1.8)(@mark1russell7/service@0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(supports-color@8.1.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)':
+  '@procedures/mcp-dev-tools@0.71.4(@cfworker/json-schema@4.1.8)(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@mark1russell7/service@0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(supports-color@8.1.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)':
     dependencies:
-      '@mark1russell7/service': 0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
+      '@mark1russell7/service': 0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
       '@mark1russell7/text': 0.0.13
-      '@procedures/bundle-mcp': 0.71.4(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/compiler': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/fs': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/mcp-server': 0.71.4(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)
-      '@procedures/pnpm': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/bundle-mcp': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.1)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/compiler': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/fs': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/mcp-server': 0.71.4(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)
+      '@procedures/pnpm': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@cfworker/json-schema'
@@ -6095,44 +6602,44 @@ snapshots:
       - vite
       - ws
 
-  '@procedures/mcp-server@0.71.4(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)':
+  '@procedures/mcp-server@0.71.4(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)':
     dependencies:
       '@mark1russell7/text': 0.0.5
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@4.6.7)
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/mcp': 0.71.4(@procedures/client@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/mcp': 0.71.4(@procedures/client@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))
       zod: 4.6.7
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@procedures/mcp-server@0.71.5(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)':
+  '@procedures/mcp-server@0.71.5(@cfworker/json-schema@4.1.8)(@procedures/client@0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))(supports-color@8.1.1)':
     dependencies:
       '@mark1russell7/text': 0.0.5
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.8)(supports-color@8.1.1)(zod@4.6.7)
-      '@procedures/client': 0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/mcp': 0.71.5(@procedures/client@0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))
+      '@procedures/client': 0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/mcp': 0.71.5(@procedures/client@0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))
       zod: 4.6.7
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@procedures/mcp@0.71.4(@procedures/client@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))':
+  '@procedures/mcp@0.71.4(@procedures/client@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
 
-  '@procedures/mcp@0.71.5(@procedures/client@0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))':
+  '@procedures/mcp@0.71.5(@procedures/client@0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0))':
     dependencies:
-      '@procedures/client': 0.71.5(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.5(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
 
-  '@procedures/mongo@0.71.4(@opentelemetry/api@1.10.0)(express@5.3.0(supports-color@8.1.1))(ws@8.23.1)':
+  '@procedures/mongo@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(express@5.3.0(supports-color@8.1.1))(ws@8.23.1)':
     dependencies:
       '@mark1russell7/collections': 0.10.2(zod@4.6.7)
       '@mark1russell7/rigor-generators': 0.2.10
-      '@mark1russell7/service': 0.13.9(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
+      '@mark1russell7/service': 0.13.9(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(mongodb@7.10.0)(ws@8.23.1)(zod@4.6.7)
       '@mark1russell7/text': 0.0.5
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/collections': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(zod@4.6.7)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/collections': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(zod@4.6.7)
       mongodb: 7.10.0
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6156,10 +6663,10 @@ snapshots:
       - utf-8-validate
       - ws
 
-  '@procedures/pnpm@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/pnpm@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6173,9 +6680,9 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/procedure@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/procedure@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6189,10 +6696,10 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/shell@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/shell@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@opentelemetry/api': 1.10.0
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6206,10 +6713,10 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/sink@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/sink@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/http': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/http': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6223,11 +6730,11 @@ snapshots:
       - pg
       - utf-8-validate
 
-  '@procedures/sqlite@0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
+  '@procedures/sqlite@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)':
     dependencies:
       '@mark1russell7/sqlite': 0.3.12
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/compiler': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/compiler': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@grpc/grpc-js'
@@ -6242,10 +6749,10 @@ snapshots:
       - typescript-api
       - utf-8-validate
 
-  '@procedures/vitest@0.71.4(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))':
+  '@procedures/vitest@0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
-      '@procedures/client': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
-      '@procedures/shell': 0.71.4(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/client': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
+      '@procedures/shell': 0.71.4(@grpc/grpc-js@1.14.7)(@mark1russell7/otel-ts@0.16.9(6e7cc9ea984032e06a60ee5bf72634eb))(express@5.3.0(supports-color@8.1.1))(mongodb@7.10.0)
       '@vitest/coverage-v8': 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2)
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       zod: 4.6.7
@@ -6970,6 +7477,8 @@ snapshots:
 
   cjs-module-lexer@1.4.3: {}
 
+  cjs-module-lexer@2.3.0: {}
+
   cli-highlight@2.1.11:
     dependencies:
       chalk: 4.1.2
@@ -6986,6 +7495,12 @@ snapshots:
       '@colors/colors': 1.5.0
 
   cliui@7.0.4:
+    dependencies:
+      string-width: 4.2.3
+      strip-ansi: 6.0.1
+      wrap-ansi: 7.0.0
+
+  cliui@8.0.1:
     dependencies:
       string-width: 4.2.3
       strip-ansi: 6.0.1
@@ -7585,6 +8100,12 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
+  import-in-the-middle@3.7.1:
+    dependencies:
+      cjs-module-lexer: 2.3.0
+      es-module-lexer: 3.0.5
+      module-details-from-path: 1.0.4
+
   import-lazy@4.0.0: {}
 
   import-without-cache@0.4.1: {}
@@ -7706,6 +8227,8 @@ snapshots:
       html-escaper: 3.0.3
       htmlparser2: 10.1.0
       uhyphen: 0.2.0
+
+  lodash.camelcase@4.3.0: {}
 
   long@5.3.2: {}
 
@@ -7989,6 +8512,8 @@ snapshots:
   minimatch@9.0.9:
     dependencies:
       brace-expansion: 2.1.8
+
+  module-details-from-path@1.0.4: {}
 
   mongodb-connection-string-url@7.0.3:
     dependencies:
@@ -8304,6 +8829,13 @@ snapshots:
   require-directory@2.1.1: {}
 
   require-from-string@2.0.2: {}
+
+  require-in-the-middle@8.0.1(supports-color@8.1.1):
+    dependencies:
+      debug: 4.4.3(supports-color@8.1.1)
+      module-details-from-path: 1.0.4
+    transitivePeerDependencies:
+      - supports-color
 
   resolve-pkg-maps@1.0.0: {}
 
@@ -9004,6 +9536,8 @@ snapshots:
 
   yargs-parser@20.2.9: {}
 
+  yargs-parser@21.1.1: {}
+
   yargs@16.2.2:
     dependencies:
       cliui: 7.0.4
@@ -9013,6 +9547,16 @@ snapshots:
       string-width: 4.2.3
       y18n: 5.0.8
       yargs-parser: 20.2.9
+
+  yargs@17.7.3:
+    dependencies:
+      cliui: 8.0.1
+      escalade: 3.2.0
+      get-caller-file: 2.0.5
+      require-directory: 2.1.1
+      string-width: 4.2.3
+      y18n: 5.0.8
+      yargs-parser: 21.1.1
 
   yocto-queue@1.2.2: {}
 

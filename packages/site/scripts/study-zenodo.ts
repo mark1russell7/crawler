@@ -75,7 +75,7 @@ const lines = [
   "",
   result.published
     ? "After the record is public, record its DOI from the root of the repository:"
-    : "Review the draft on Zenodo and click Publish. Then record its DOI from the root of the repository:",
+    : "Review the draft on Zenodo and click Publish. Sign in to the Zenodo account that made the token first: for each other login (or no login), the draft link goes to the record page, which gives Page not found until the record is published. Then record its DOI from the root of the repository:",
   "",
   "```sh",
   `pnpm exec tsx packages/site/scripts/robots-study.ts doi ${version} ${result.doi}`,

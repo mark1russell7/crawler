@@ -45,7 +45,7 @@ defaults:
 
 jobs:
   ci:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
     with:
       # check:conventions reads each commit of a pull request back to its merge base (the rules release-files
       # and unreleased-change). The whole history is about 2 MB.
@@ -106,7 +106,7 @@ jobs:
 
   # 22.19.0 is the floor of "engines": its SQLite has FTS5, and undici 8 needs it.
   test-node:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
     with:
       node-versions: '["22.19.0", "26"]'
       timeout-minutes: 30
@@ -117,7 +117,7 @@ jobs:
       coverage-on-main: false
 
   test-os:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
     with:
       os: '["windows-latest", "macos-latest"]'
       node-versions: '["24"]'
@@ -141,12 +141,12 @@ jobs:
         with:
           persist-credentials: false
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
       # The public API: the build of the package against the reports in packages/polite-crawler/api/
       - run: pnpm build
       - run: pnpm api --check
@@ -203,7 +203,7 @@ jobs:
   # The site of .github/site.json: the build, the site check and the probe, with no deploy (CI.md of the
   # template, "The site config"). The Pages workflow deploys the same site from main.
   site:
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@c07c57eedd5d2f2583819d19305771d0663e5b47 # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@3f74fbb093b1a8db111817c3a51d53e670a8a895 # main
     permissions:
       contents: read
 

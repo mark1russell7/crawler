@@ -36,6 +36,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { QUANTITY_TIME_FILES, keptInputs, unexpectedFiles } from "./bundle-inputs.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageDir = join(root, "packages", "polite-crawler");
@@ -508,7 +509,9 @@ export const start: typeof startMcpServer = startMcpServer;
     // consumer of this check installs the dependencies of service from the registry, so each release
     // of quantity in the range of service changes this size: 13418 B with quantity 0.4.1, 16024 B on
     // 2026-11-18 after 0.4.2, and 16449 B after 0.4.3. The code of polite-crawler did not change. The
-    // item quota-gates-units finds the part of quantity that the quota gates bundle. The part "api
+    // limiter imports only the entry quantity/time, so the bundle keeps the engine of the unit system
+    // and the tables of the time units, not the table of all units. The engine is about 3.7 kB after
+    // gzip of the size. The check of the files of quantity below holds this. The part "api
     // without the quota gates" below holds the size for a caller that does not use them. With checkLink,
     // the check of a cited link, the size is 19925 B in CI on 2026-12-06. The spans of
     // @opentelemetry/api 1.10 add the API of OpenTelemetry: 24214 B in CI on 2026-12-07. The budget
@@ -539,6 +542,13 @@ export const start: typeof startMcpServer = startMcpServer;
       without: ["quotaGate", "withQuota"],
       budget: 17_590,
     },
+  };
+  // The files of @mark1russell7/quantity that a bundle keeps. The limiter converts only times and
+  // counts, so a bundle with the quota gates keeps the files of the time entry, and no more. A bundle
+  // without the quota gates keeps no file of quantity.
+  const quantityFiles: Readonly<Record<string, readonly string[]>> = {
+    api: QUANTITY_TIME_FILES,
+    "api without the quota gates": [],
   };
   const resolveInConsumer = createRequire(join(consumer, "package.json")).resolve;
   const sources: [string, string, number][] = Object.entries(budgets).map(([name, budget]) => [
@@ -573,11 +583,26 @@ export const start: typeof startMcpServer = startMcpServer;
       format: "esm",
       minify: true,
       write: false,
+      metafile: true,
       logLevel: "silent",
     });
     const output = bundled.outputFiles[0];
     if (output === undefined) throw new Error(`esbuild gave no output for ${name}`);
     const size = gzipSync(output.contents).length;
+    const allowedQuantity = quantityFiles[name];
+    if (allowedQuantity !== undefined) {
+      const extra = unexpectedFiles(
+        keptInputs(bundled.metafile.outputs),
+        "@mark1russell7/quantity",
+        allowedQuantity,
+      );
+      check(
+        extra.length === 0,
+        extra.length === 0
+          ? `${manifest.name}/${name} keeps only the files of quantity that it needs`
+          : `${manifest.name}/${name} keeps files of quantity that the limiter does not need: ${extra.join(", ")}`,
+      );
+    }
     check(
       size <= budget,
       `${manifest.name}/${name}: ${String(size)} bytes after gzip, the budget is ${String(budget)}`,

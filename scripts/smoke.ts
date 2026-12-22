@@ -36,7 +36,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { QUANTITY_TIME_FILES, unexpectedFiles } from "./bundle-inputs.ts";
+import { QUANTITY_TIME_FILES, keptInputs, unexpectedFiles } from "./bundle-inputs.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageDir = join(root, "packages", "polite-crawler");
@@ -592,7 +592,7 @@ export const start: typeof startMcpServer = startMcpServer;
     const allowedQuantity = quantityFiles[name];
     if (allowedQuantity !== undefined) {
       const extra = unexpectedFiles(
-        Object.keys(bundled.metafile.inputs),
+        keptInputs(bundled.metafile.outputs),
         "@mark1russell7/quantity",
         allowedQuantity,
       );

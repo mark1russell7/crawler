@@ -298,7 +298,7 @@ export function statusLine(reply: Reply): string {
  * - An error 5xx and an exchange with no answer are failures. After 5 failures in sequence, the host stops.
  * - A `QuotaError` of the transport (`withQuota`) does not change the host.
  * - An `ApiError` of the transport is a refusal of the client, for example a `FetchLike` with no
- *   `arrayBuffer` for an exchange that reads bytes. The request never reached the host, so the host
+ *   `arrayBuffer` for an exchange that reads bytes. The request did not reach the host, so the host
  *   gets no rest and its counts do not change. The next request to the host goes at once.
  * - A `BodyLimitError` of the transport is a failure of the host: the server sent a body that is too large.
  *

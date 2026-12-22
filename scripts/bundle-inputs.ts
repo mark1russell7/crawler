@@ -8,6 +8,22 @@
 // an amount (`format`), the amount (`quantity`) or the schema (`schema`). These files add size, and
 // the limiter does not need them.
 
+/** One output of the metafile of esbuild: the bytes that each input gives to it. */
+export interface BundleOutput {
+  readonly inputs: Readonly<Record<string, { readonly bytesInOutput: number }>>;
+}
+
+/**
+ * This function gives the inputs that have bytes in the bundle. The list `metafile.inputs` also has
+ * each file that esbuild read and then dropped, so it does not tell what a bundle keeps.
+ */
+export const keptInputs = (outputs: Readonly<Record<string, BundleOutput>>): string[] =>
+  Object.values(outputs).flatMap((output) =>
+    Object.entries(output.inputs)
+      .filter(([, input]) => input.bytesInOutput > 0)
+      .map(([file]) => file),
+  );
+
 /** This function gives the files of one package in the inputs of a bundle, without their folder and their extension. */
 export const filesOfPackage = (inputs: readonly string[], name: string): string[] => {
   const marker = `/node_modules/${name}/`;

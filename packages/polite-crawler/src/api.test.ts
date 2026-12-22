@@ -558,6 +558,28 @@ describe("fetchTransport", () => {
     expect(calls).toHaveLength(7);
   });
 
+  it("gives the host no rest after a refusal of the client, so the next request goes at once", async () => {
+    const { pace, clock } = fakePace();
+    const refuse = new ApiError("The client refused the exchange.");
+    const { transport, sent } = fakeTransport(clock, (_, index) =>
+      index === 0 ? refuse : reply(200, {}),
+    );
+    expect(await failure(send(pace, transport, input()))).toBe(refuse);
+    await send(pace, transport, input());
+    expect(sent).toHaveLength(2);
+    expect(sent[1]!.at - sent[0]!.at).toBe(0);
+  });
+
+  it("keeps the rest of the host after a request that reached it and failed", async () => {
+    const { pace, clock } = fakePace();
+    const { transport, sent } = fakeTransport(clock, (_, index) =>
+      index === 0 ? new Error("socket hang up") : reply(200, {}),
+    );
+    await failure(send(pace, transport, input()));
+    await send(pace, transport, input());
+    expect(sent[1]!.at - sent[0]!.at).toBeGreaterThanOrEqual(500);
+  });
+
   it("refuses a User-Agent that is empty, that is not ASCII, or that has a control character", () => {
     for (const userAgent of ["", " app/1.0", "app/1.0 ", "app\r\nx: y", "äpp/1.0", "a".repeat(513)])
       expect(() => fetchTransport({ userAgent })).toThrow(ApiError);

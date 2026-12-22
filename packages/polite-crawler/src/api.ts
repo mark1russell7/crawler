@@ -298,7 +298,8 @@ export function statusLine(reply: Reply): string {
  * - An error 5xx and an exchange with no answer are failures. After 5 failures in sequence, the host stops.
  * - A `QuotaError` of the transport (`withQuota`) does not change the host.
  * - An `ApiError` of the transport is a refusal of the client, for example a `FetchLike` with no
- *   `arrayBuffer` for an exchange that reads bytes. The host gets only its rest, and its counts do not change.
+ *   `arrayBuffer` for an exchange that reads bytes. The request never reached the host, so the host
+ *   gets no rest and its counts do not change. The next request to the host goes at once.
  * - A `BodyLimitError` of the transport is a failure of the host: the server sent a body that is too large.
  *
  * The function gives each answer, with each status. The caller reads the status.
@@ -374,7 +375,9 @@ export async function send<S extends Signal = AbortSignal>(
             status: 0,
             ...(neutral ? { result: "neutral" as const } : {}),
           };
-          return { value: { error }, delayMs: settle(facts, pace.now() - started) };
+          const rest = settle(facts, pace.now() - started);
+          // a request that never reached the host leaves it no rest: the next request goes at once
+          return { value: { error }, delayMs: refusal ? 0 : rest };
         }
         const classified = classify(
           reply.status,

@@ -5984,9 +5984,9 @@ snapshots:
 
   '@mark1russell7/ste-lint@0.12.1':
     dependencies:
-      '@babel/parser': 7.29.15
+      '@babel/parser': 7.29.21
       '@mark1russell7/files': 0.0.13
-      js-tokens: 10.0.2
+      js-tokens: 10.0.3
 
   '@mark1russell7/template-cli@0.1.18':
     dependencies:

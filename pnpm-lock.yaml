@@ -205,7 +205,7 @@ importers:
         version: 2.1.5
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
-        version: 0.12.0
+        version: 0.12.1
       '@mark1russell7/template-cli':
         specifier: ^0.1.2
         version: 0.1.18
@@ -1610,8 +1610,8 @@ packages:
     resolution: {integrity: sha512-LANgtuaGCvL1VGbU61F51sgd3ytmqrgMN3pSihPs5EdD1xq93te7rPllmyPV9mH7QetUabHlcVVUZsf+Ju98cA==}
     engines: {node: '>=22.13'}
 
-  '@mark1russell7/ste-lint@0.12.0':
-    resolution: {integrity: sha512-zeD3SmwOtjOyM3BEfL2h1ltyU4BkYcZ4YoFgciHf/CgChaoCO74uUIjho3YKBC4agWrqiuQwrv91AvL3LeKu3g==}
+  '@mark1russell7/ste-lint@0.12.1':
+    resolution: {integrity: sha512-wu4/cj7h8QAHn7LjdPxe5LbYubAfjlundRz5YCkqFmrMNWS8nShjaK0gPuqnlZoRUF9TRBXCduDUzljLfrPYrw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -6001,10 +6001,11 @@ snapshots:
 
   '@mark1russell7/sqlite@0.3.12': {}
 
-  '@mark1russell7/ste-lint@0.12.0':
+  '@mark1russell7/ste-lint@0.12.1':
     dependencies:
+      '@babel/parser': 7.29.15
       '@mark1russell7/files': 0.0.13
-      typescript: 6.0.3
+      js-tokens: 10.0.2
 
   '@mark1russell7/template-cli@0.1.18':
     dependencies:

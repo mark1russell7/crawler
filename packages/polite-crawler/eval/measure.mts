@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { median as homeMedian } from "@mark1russell7/rigor-statistics";
+import { median } from "@mark1russell7/rigor-statistics";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { countTokens } from "gpt-tokenizer/encoding/cl100k_base";
@@ -205,13 +205,13 @@ const plus = (...counts: readonly Count[]): Count => ({
 });
 
 /** The median, or 0 for a page set with no page. The home refuses an empty list. */
-const median = (values: readonly number[]): number =>
-  values.length === 0 ? 0 : homeMedian(values);
+const medianOrZero = (values: readonly number[]): number =>
+  values.length === 0 ? 0 : median(values);
 
 const pathOf = (counts: readonly Count[]): PathSummary => ({
   median: {
-    chars: median(counts.map((count) => count.chars)),
-    tokens: median(counts.map((count) => count.tokens)),
+    chars: medianOrZero(counts.map((count) => count.chars)),
+    tokens: medianOrZero(counts.map((count) => count.tokens)),
   },
   total: plus(...counts),
 });
@@ -554,7 +554,7 @@ export const measure = async (options: MeasureOptions): Promise<Measurement> => 
             good.length === 0
               ? null
               : ratioOf(
-                  median(
+                  medianOrZero(
                     good.map(
                       (claim) =>
                         claim.webfetch.markdown.tokens / Math.max(1, claim.polite.total.tokens),

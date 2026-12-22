@@ -22,6 +22,7 @@
  *
  * The site is made up, and the simulation sends no request.
  */
+import { mulberry32 } from "@mark1russell7/rigor-generators";
 import { classify } from "polite-crawler/classify";
 import type { Outcome } from "polite-crawler/classify";
 import type { Rest } from "polite-crawler/politeness";
@@ -167,18 +168,6 @@ export const durationText = (ms: number): string => {
   return `${Number.isInteger(hours) ? String(hours) : hours.toFixed(1)} h`;
 };
 
-/** A small random generator with a seed, so that each replay has the same jitter. */
-const seeded = (seed: number): (() => number) => {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
-  };
-};
-
 /** The links of each page of the made-up site, for the crawl. */
 const LINKS: Readonly<Record<string, readonly string[]>> = {
   "/": ["/menu", "/hours", "/about", "/blog/", "/account/login", "/search?q=bread"],
@@ -239,7 +228,8 @@ export const simulateVisit = async (input: VisitInput, seed = 11): Promise<Visit
   const policy = DEFAULT_POLICY;
   const scheduler = new HostScheduler(clock, 4);
   const store = scheduler.store;
-  const random = seeded(seed);
+  // the seed gives each replay the same jitter
+  const random = mulberry32(seed);
   const rows: VisitRow[] = [];
   const kept = new Map<string, number>();
   // a fetch for an assistant obeys the rules for Claude-User too, as the MCP server does

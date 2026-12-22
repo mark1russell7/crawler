@@ -32,6 +32,9 @@ import { cpus, tmpdir } from "node:os";
 import { join } from "node:path";
 import type { DatabaseSync, StatementSync } from "node:sqlite";
 import { parseArgs } from "node:util";
+// the seeded source gives the same corpus and the same questions in each run
+import { mulberry32 as random } from "@mark1russell7/rigor-generators";
+import { median } from "@mark1russell7/rigor-statistics";
 import { DocIndex, parseQuery } from "../src/docs.ts";
 import type { DocInput } from "../src/docs.ts";
 import { snippetOf } from "../src/fold.ts";
@@ -60,18 +63,6 @@ const WORDS = Number(args.words) || 900;
 const RUNS = Math.max(1, Number(args.runs) || 5);
 const LIMIT = 10;
 const CORPUS = args.corpus === "dense" ? "dense" : "zipf";
-
-// ── a seeded random source, so each run builds the same corpus and asks the same questions ──
-const random = (seed: number): (() => number) => {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-};
 
 // ── the vocabulary ──
 const STOP = [
@@ -598,11 +589,6 @@ const modes = MODES.filter(
 );
 
 // ── the measurement ──
-const median = (values: readonly number[]): number => {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = sorted.length >> 1;
-  return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
-};
 const quantile = (values: readonly number[], q: number): number => {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]!;

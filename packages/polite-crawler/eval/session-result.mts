@@ -4,6 +4,7 @@
  * of `claude -p`, and the summary of the two arms. `sessions.mts` is the command, and
  * eval/README.md tells the method.
  */
+import { median as homeMedian } from "@mark1russell7/rigor-statistics";
 import type { Claim } from "./measure.mts";
 
 /**
@@ -236,14 +237,9 @@ export const skippedRecord = (claim: Claim, arm: Arm, note: string, rep = 1): Se
   note,
 });
 
-const median = (values: readonly number[]): number | null => {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1
-    ? (sorted[middle] ?? 0)
-    : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
-};
+/** The median, or null when no session is done. The home refuses an empty list. */
+const median = (values: readonly number[]): number | null =>
+  values.length === 0 ? null : homeMedian(values);
 
 /** The summary of one arm. Each number counts only the sessions with a result. */
 export interface ArmSummary {

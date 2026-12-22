@@ -3,7 +3,12 @@
 //   node --test scripts/bundle-inputs.test.ts
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
-import { QUANTITY_TIME_FILES, filesOfPackage, keptInputs, unexpectedFiles } from "./bundle-inputs.ts";
+import {
+  QUANTITY_TIME_FILES,
+  filesOfPackage,
+  keptInputs,
+  unexpectedFiles,
+} from "./bundle-inputs.ts";
 
 const QUANTITY = "@mark1russell7/quantity";
 const at = (file: string): string =>
@@ -64,7 +69,10 @@ void describe("keptInputs", () => {
   void it("leaves out a file that the bundler read and then dropped", () => {
     const outputs = {
       "out.js": {
-        inputs: { [at("system.js")]: { bytesInOutput: 12 }, [at("units.js")]: { bytesInOutput: 0 } },
+        inputs: {
+          [at("system.js")]: { bytesInOutput: 12 },
+          [at("units.js")]: { bytesInOutput: 0 },
+        },
       },
     };
     assert.deepEqual(filesOfPackage(keptInputs(outputs), QUANTITY), ["system"]);

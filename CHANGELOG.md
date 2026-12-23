@@ -15,6 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.7 - 2026-12-23
+
+- The PDF reader uses `unpdf` 2.
+
 ## 0.8.6 - 2026-12-23
 
 - `send` of `polite-crawler/api` gives the host no rest after a refusal of the client, because the request did not reach the host. The next request to that host goes at once.

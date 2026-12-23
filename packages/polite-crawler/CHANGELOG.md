@@ -1,5 +1,11 @@
 # polite-crawler
 
+## 0.8.7
+
+### Patch Changes
+
+- c63998b: The PDF reader uses `unpdf` 2.
+
 ## 0.8.6
 
 ### Patch Changes

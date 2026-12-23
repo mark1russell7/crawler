@@ -7,6 +7,9 @@
 #   test-os      windows-latest and macos-latest, Node.js 24: the tests, the build and the smoke test
 #   api-and-site the API report of polite-crawler, the site build and the site check. The site build
 #                reads a run of eval.yml, so this job needs actions: read, which the shared CI does not give.
+#   model-copy   the pinned copy of the embedding model, from the cache of CI (scripts/test-model.ts)
+#   real-model   the one test with the real model. It reads that copy and makes no request. The other jobs skip
+#                that test, and they test transformers.js with a tiny model that the test writes.
 #   ci-ok        the one check of the ruleset (CI OK). It needs each other job of this file.
 # release.yml calls this workflow before it builds a release.
 name: CI
@@ -207,6 +210,74 @@ jobs:
     permissions:
       contents: read
 
+  # The files of the embedding model, by commit and SHA-256 (packages/polite-crawler/test/model/). The cache has
+  # them, so the Hugging Face Hub gets a request only for a new pin or a lost cache. When the Hub does not answer, the
+  # script writes a warning and ready=false. The job real-model is then skipped, which GitHub does not show as a pass.
+  model-copy:
+    name: The model copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ready: ${{ steps.copy.outputs.ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: mark1russell7/template/.github/actions/pnpm-install@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - name: Restore the copy
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/test-model
+          key: test-model-${{ hashFiles('packages/polite-crawler/test/model/*.json') }}
+      - name: Examine the copy, and download a missing file
+        id: copy
+        run: node scripts/test-model.ts .cache/test-model
+      # Only a full copy goes into the cache, because an entry of the cache does not change.
+      - name: Save the copy
+        if: steps.copy.outputs.ready == 'true' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/test-model
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+
+  real-model:
+    name: The real model
+    needs: model-copy
+    if: needs.model-copy.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: mark1russell7/template/.github/actions/pnpm-install@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - name: Restore the copy
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/test-model
+          key: test-model-${{ hashFiles('packages/polite-crawler/test/model/*.json') }}
+          fail-on-cache-miss: true
+      # With this variable, the test does not skip: it examines the SHA-256 of each file, and then it loads the model.
+      - name: Test the embedder with the real model
+        run: pnpm --filter polite-crawler exec vitest run --reporter=verbose src/transformers.test.ts
+        env:
+          POLITE_CRAWLER_MODEL_DIR: ${{ github.workspace }}/.cache/test-model
+
   # The one check of the ruleset (CI.md of mark1russell7/template, "The check of the ruleset").
   # It passes only when each job of needs passed, or was skipped by its own if and ALLOW_SKIP names it.
   # A new job of this file goes in needs, so the ruleset never has to change, and gh pr merge --auto
@@ -214,7 +285,7 @@ jobs:
   ci-ok:
     name: CI OK
     if: ${{ !cancelled() }}
-    needs: [ci, test-node, test-os, api-and-site, site]
+    needs: [ci, test-node, test-os, api-and-site, site, model-copy, real-model]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {}
@@ -223,7 +294,8 @@ jobs:
         env:
           NEEDS: ${{ toJSON(needs) }}
           # The jobs that their own if may skip, separated by spaces. Each other job must pass.
-          ALLOW_SKIP: ""
+          # real-model: the Hugging Face Hub gave no copy of the model, and the job model-copy has a warning.
+          ALLOW_SKIP: "real-model"
         run: |
           echo "$NEEDS" | jq -r 'to_entries[] | "\(.key) \(.value.result)"' > results
           cat results

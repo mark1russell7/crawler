@@ -7,6 +7,7 @@
  * other tools can send more requests at the same time, so the models show the lowest load of their
  * defaults, not the highest.
  */
+import { mulberry32 } from "@mark1russell7/rigor-generators";
 import { DEFAULT_POLICY, restAfter } from "polite-crawler/politeness";
 
 const SECOND = 1000;
@@ -103,18 +104,6 @@ export interface PaceLane {
   readonly perMinute: number;
 }
 
-/** A small random generator with a seed, so that each replay is the same. */
-const seeded = (seed: number): (() => number) => {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
-  };
-};
-
 const between = (random: () => number, low: number, high: number): number =>
   low + random() * (high - low);
 
@@ -145,7 +134,8 @@ const nextOf = (tool: ToolId, latencyMs: number, random: () => number): Next => 
 /** This function gives the requests of each tool to one site, with a server that answers in `latencyMs`. */
 export const simulatePace = (latencyMs: number, seed = 5): PaceLane[] =>
   PACE_TOOLS.map((tool) => {
-    const random = seeded(seed + tool.id.length);
+    // the seed gives the same times in each replay
+    const random = mulberry32(seed + tool.id.length);
     const next = nextOf(tool.id, latencyMs, random);
     const requests: PaceRequest[] = [];
     for (let start = 0; start < PACE_SPAN;) {

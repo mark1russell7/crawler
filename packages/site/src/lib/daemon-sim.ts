@@ -12,6 +12,7 @@
  *
  * Its pages are made up, and it sends no request.
  */
+import { mulberry32 } from "@mark1russell7/rigor-generators";
 import type {
   DaemonTick,
   WatchEntry,
@@ -189,18 +190,6 @@ export interface DaemonView {
   readonly done: boolean;
 }
 
-/** A small random generator with a seed, so that each replay has the same jitter. */
-const seeded = (seed: number): (() => number) => {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
-  };
-};
-
 /** This function gives a short hash of a text in hex (FNV-1a), for the made-up capture ids. */
 const hashOf = (text: string): string => {
   let hash = 0x811c9dc5;
@@ -270,7 +259,8 @@ export class DaemonSim {
       pending: undefined,
     }));
     for (const page of SIM_PAGES) this.dueMarks.push({ url: page.url, at: DAEMON_START });
-    const random = seeded(seed);
+    // the seed gives each replay the same jitter
+    const random = mulberry32(seed);
     this.random = () => {
       const value = random();
       this.jitters.push(Math.min(DAEMON_MS.jitter, Math.floor(value * DAEMON_MS.jitter)));

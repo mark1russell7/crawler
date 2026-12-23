@@ -4,6 +4,7 @@
  * of `claude -p`, and the summary of the two arms. `sessions.mts` is the command, and
  * eval/README.md tells the method.
  */
+import { median } from "@mark1russell7/rigor-statistics";
 import type { Claim } from "./measure.mts";
 
 /**
@@ -236,14 +237,9 @@ export const skippedRecord = (claim: Claim, arm: Arm, note: string, rep = 1): Se
   note,
 });
 
-const median = (values: readonly number[]): number | null => {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1
-    ? (sorted[middle] ?? 0)
-    : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
-};
+/** The median, or null when no session is done. The home refuses an empty list. */
+const medianOrNull = (values: readonly number[]): number | null =>
+  values.length === 0 ? null : median(values);
 
 /** The summary of one arm. Each number counts only the sessions with a result. */
 export interface ArmSummary {
@@ -289,13 +285,13 @@ export const summarize = (records: readonly SessionRecord[], claims: number): Ar
         checks,
         onPage,
         costUsd,
-        medianCostUsd: median(done.map((entry) => entry.costUsd)),
+        medianCostUsd: medianOrNull(done.map((entry) => entry.costUsd)),
         costPerVerifiedUsd: checks.verified === 0 ? null : costUsd / checks.verified,
         costPerOnPageUsd: onPage === 0 ? null : costUsd / onPage,
         usage: done.reduce((sum, entry) => add(sum, entry.usage), ZERO),
-        medianReadTokens: median(done.map((entry) => readTokens(entry.usage))),
-        medianOutputTokens: median(done.map((entry) => entry.usage.output)),
-        medianTurns: median(done.map((entry) => entry.turns)),
+        medianReadTokens: medianOrNull(done.map((entry) => readTokens(entry.usage))),
+        medianOutputTokens: medianOrNull(done.map((entry) => entry.usage.output)),
+        medianTurns: medianOrNull(done.map((entry) => entry.turns)),
         toolCalls: done.reduce(
           (sum, entry) => sum + Object.values(entry.tools).reduce((a, b) => a + b, 0),
           0,

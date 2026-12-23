@@ -5,6 +5,7 @@
     "CLAUDE.md",
     "RELEASING.md",
     "CHANGELOG.md",
+    ".changeset/*.md",
     "CONTRIBUTING.md",
     "SECURITY.md",
     "docs/API-REVIEW.md",

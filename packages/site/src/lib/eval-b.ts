@@ -4,6 +4,7 @@
  * file gives the median cost of each claim and the claims on which polite-crawler costs less. It also
  * gives the order of the claims and the linear scale of the figure.
  */
+import { median as homeMedian } from "@mark1russell7/rigor-statistics";
 
 /** The arms of part B. Each arm of a run gives the same prompt to the same model. */
 export const ARMS = [
@@ -139,12 +140,12 @@ export interface EvalBData {
   readonly claims: readonly SessionClaim[];
 }
 
-/** This function gives the median of the values, or NaN when there is no value. */
+/**
+ * This function gives the median of the values, or NaN when there is no value. The home refuses an
+ * empty list.
+ */
 export function median(values: readonly number[]): number {
-  if (values.length === 0) return Number.NaN;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
+  return values.length === 0 ? Number.NaN : homeMedian(values);
 }
 
 /** One series of the figure: the sessions of one arm, from one run. */

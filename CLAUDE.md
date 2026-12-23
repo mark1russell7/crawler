@@ -57,6 +57,7 @@ Do not edit these places by hand. The script `scripts/version.ts` writes them:
 - It reads the version of the two `package.json` files, and writes the higher version to each place.
 - In `CHANGELOG.md` and in `packages/polite-crawler-mcp/CHANGELOG.md`, it adds `## <version> - <date>` directly below `## Unreleased`. The notes of `Unreleased` go into that section.
 - A second run of the script changes nothing.
+- `changeset version` starts it at its end, through `scripts/changeset-changelog.ts`. Thus the version pull request has each place. The notes of the changesets go into the two changelogs.
 - The `version` script of each `package.json` starts it. Thus `npm version` and `pnpm version` start it after they change the version.
 
 To make a release:

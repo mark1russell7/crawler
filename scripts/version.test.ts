@@ -2,20 +2,32 @@
 //
 //   node --test scripts/version.test.ts
 import { strict as assert } from "node:assert";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   CHANGELOGS,
+  LIBRARY_CHANGELOG,
   NO_NOTES,
   PACKAGES,
   SERVER_CHANGELOG,
+  addNotes,
   addSection,
   compareVersions,
   serverNotes,
   syncVersion,
+  takeSection,
 } from "./version.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -116,6 +128,107 @@ void describe("addSection", () => {
 
   void it("refuses a changelog with no Unreleased section", () => {
     assert.throws(() => addSection("# Changelog\n", "0.3.0", "2026-11-02"), /no "## Unreleased"/);
+  });
+});
+
+void describe("takeSection", () => {
+  void it("takes the section that Changesets wrote, and its notes with no hash and no title", () => {
+    const text =
+      "# polite-crawler\n\n## 0.3.0\n\n### Minor Changes\n\n- 1a2b3c4: A feature.\n  Its second line.\n\n### Patch Changes\n\n- 5d6e7f8: A fix.\n- Updated dependencies [1a2b3c4]\n  - polite-crawler@0.3.0\n\n## 0.2.0\n\n- Old.\n";
+    assert.deepEqual(takeSection(text, "0.3.0"), {
+      text: "# polite-crawler\n\n## 0.2.0\n\n- Old.\n",
+      notes: "- A feature.\n  Its second line.\n- A fix.",
+    });
+  });
+
+  void it("keeps the introduction that follows the section", () => {
+    const text =
+      "# Changelog\n\n## 0.3.0\n\n### Patch Changes\n\n- 5d6e7f8: A fix.\n\nThe introduction.\n\n## Unreleased\n";
+    assert.deepEqual(takeSection(text, "0.3.0"), {
+      text: "# Changelog\n\nThe introduction.\n\n## Unreleased\n",
+      notes: "- A fix.",
+    });
+  });
+
+  void it("does not take a section with a date, which a person or this script wrote", () => {
+    const text = "## Unreleased\n\n## 0.3.0 - 2026-11-02\n\n- A fix.\n";
+    assert.deepEqual(takeSection(text, "0.3.0"), { text, notes: "" });
+  });
+});
+
+void describe("addNotes", () => {
+  void it("adds the notes after the notes of Unreleased", () => {
+    const text = "## Unreleased\n\n- Old.\n\n## 0.2.0\n";
+    assert.equal(addNotes(text, "- New."), "## Unreleased\n\n- Old.\n- New.\n\n## 0.2.0\n");
+    assert.equal(addNotes(text, ""), text);
+  });
+});
+
+void describe("changeset version", () => {
+  // The version job of the release starts only this command, so it must write each place of the version.
+  void it("writes the version to each place, and the notes to the two changelogs", () => {
+    // Only links to the two packages that the scripts import, never a link to node_modules itself.
+    for (const name of ["@changesets/cli", "@mark1russell7/text"]) {
+      mkdirSync(dirname(join(dir, "node_modules", name)), { recursive: true });
+      symlinkSync(join(ROOT, "node_modules", name), join(dir, "node_modules", name), "junction");
+    }
+    for (const file of [
+      "package.json",
+      "pnpm-workspace.yaml",
+      "packages/site/package.json",
+      ".changeset/config.json",
+      "scripts/version.ts",
+      "scripts/changeset-changelog.ts",
+    ]) {
+      mkdirSync(dirname(join(dir, file)), { recursive: true });
+      cpSync(join(ROOT, file), join(dir, file));
+    }
+    // The formatter step of Changesets starts pnpm, and pnpm can start an install.
+    const config = JSON.parse(read(".changeset/config.json")) as Record<string, unknown>;
+    write(".changeset/config.json", JSON.stringify({ ...config, format: false }));
+    write(".changeset/a-fix.md", '---\n"polite-crawler": patch\n---\n\nA fix of the library.\n');
+    const git = (...args: string[]): void => {
+      const done = spawnSync(
+        "git",
+        ["-c", "user.name=t", "-c", "user.email=t@localhost", ...args],
+        {
+          cwd: dir,
+          encoding: "utf8",
+        },
+      );
+      assert.equal(done.status, 0, done.stderr);
+    };
+    git("init", "--quiet", "--initial-branch=main");
+    git("add", ".changeset", "package.json");
+    git("commit", "--quiet", "--no-gpg-sign", "--message", "The start");
+
+    const old = String(versionOf("polite-crawler"));
+    const next = old.replace(/\d+$/, (patch) => String(Number(patch) + 1));
+    const run = spawnSync(
+      process.execPath,
+      [join(ROOT, "node_modules/@changesets/cli/bin.js"), "version"],
+      { cwd: dir, encoding: "utf8" },
+    );
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+
+    for (const name of PACKAGES) {
+      assert.equal(versionOf(name), next);
+      assert.ok(read(`packages/${name}/src/version.ts`).includes(`VERSION = "${next}";`));
+      assert.ok(read(`packages/${name}/api/index.api.md`).includes(`VERSION = "${next}";`));
+      assert.ok(read(`packages/${name}/test/api/public-api.txt`).includes(`VERSION = "${next}";`));
+    }
+    assert.equal(read("server.json").split(`"version": "${next}"`).length, 3);
+    // The action of the version pull request reads this file.
+    assert.ok(read(LIBRARY_CHANGELOG).includes(`## ${next}\n`));
+    const section = (file: string): string =>
+      (read(file).split(`\n## ${next} - `)[1] ?? "").split("\n## ")[0] ?? "";
+    assert.match(
+      section("CHANGELOG.md"),
+      /^\d{4}-\d\d-\d\d\n\n(?:- .*\n)*- A fix of the library\.\n$/,
+    );
+    assert.ok(section(SERVER_CHANGELOG).includes(serverNotes(next)));
+    assert.ok(!read(SERVER_CHANGELOG).includes(`## ${next}\n`));
+    assert.ok(read(SERVER_CHANGELOG).startsWith("# Changelog\n\nThis file records"));
   });
 });
 

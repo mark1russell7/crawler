@@ -51,6 +51,7 @@ CI does the tests on Ubuntu with Node.js 22.19, 24 and 26, and on Windows and ma
 
 - Put a test next to its module: `src/robots.ts` has `src/robots.test.ts`.
 - A test does not use the network. Use a `MockAgent` of undici, or a local `node:http` server on `127.0.0.1`.
+- One test uses the real embedding model. It reads a pinned copy in the folder of `POLITE_CRAWLER_MODEL_DIR`. With no copy, the test skips and proves nothing. `node scripts/test-model.ts <folder>` downloads the copy, and CI keeps it in its cache.
 - A test that paces requests uses a fake clock, not the real clock.
 - A test that writes files makes its own folder with `mkdtemp`, and removes it in `afterEach`. On Windows, give `rm` the options `maxRetries` and `retryDelay`, because a file can stay locked for a short time.
 - A change to `record.ts` must not change a capture id. Old citations name these ids.

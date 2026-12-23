@@ -1,5 +1,10 @@
+import { rm } from "node:fs/promises";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import type { Embedder } from "./embed.ts";
 import { removeDir, tempDir } from "./test-helpers.ts";
+import { MODEL_DIR_VARIABLE, MODEL_PINS, modelFaults } from "./test-model.ts";
+import { tinyVector, writeTinyModel } from "./test-tiny-model.ts";
 import type { FeatureExtractor, TransformersModule } from "./transformers.ts";
 import { NO_TRANSFORMERS, TRANSFORMERS_MODELS, transformersEmbedder } from "./transformers.ts";
 
@@ -160,33 +165,100 @@ describe("transformersEmbedder with a mock of transformers.js", () => {
   });
 });
 
-// The one test with a real model. It runs only in CI, because the first use downloads the model
-// (about 23 MB) from the Hugging Face Hub.
-describe("transformersEmbedder with a real model (CI)", () => {
-  it.skipIf(process.env["CI"] === undefined)(
-    "loads Xenova/all-MiniLM-L6-v2, and similar sentences are closer",
-    async () => {
-      const cacheDir = await tempDir("models");
-      cleanups.push(() => removeDir(cacheDir));
-      const embedder = transformersEmbedder({ model: "Xenova/all-MiniLM-L6-v2", cacheDir });
-      cleanups.push(() => embedder.close?.());
-      const [cat, kitten, market] = await embedder.embed(
-        [
-          "The cat sits on the mat.",
-          "A kitten is resting on a rug.",
-          "The stock market fell sharply today.",
-        ],
-        {},
-      );
-      expect(embedder.dimensions).toBe(384);
-      for (const vector of [cat, kitten, market]) {
-        expect(vector).toHaveLength(384);
-        expect(Math.hypot(...vector!)).toBeCloseTo(1, 3);
-      }
-      const cosine = (a: Float32Array, b: Float32Array): number =>
-        a.reduce((sum, value, at) => sum + value * b[at]!, 0);
-      expect(cosine(cat!, kitten!)).toBeGreaterThan(cosine(cat!, market!) + 0.1);
+const SENTENCES = [
+  "The cat sits on the mat.",
+  "A kitten is resting on a rug.",
+  "The stock market fell sharply today.",
+];
+
+/** This function examines the vectors of the sentences: the length, the norm, and that similar sentences are closer. */
+const expectSimilarSentences = async (embedder: Embedder): Promise<Float32Array[]> => {
+  const vectors = await embedder.embed(SENTENCES, {});
+  const [cat, kitten, market] = vectors;
+  expect(embedder.dimensions).toBe(384);
+  for (const vector of [cat, kitten, market]) {
+    expect(vector).toHaveLength(384);
+    expect(Math.hypot(...vector!)).toBeCloseTo(1, 3);
+  }
+  const cosine = (a: Float32Array, b: Float32Array): number =>
+    a.reduce((sum, value, at) => sum + value * b[at]!, 0);
+  expect(cosine(cat!, kitten!)).toBeGreaterThan(cosine(cat!, market!) + 0.1);
+  return vectors;
+};
+
+/**
+ * This function gives a load of the real transformers.js that reads only one folder. The option `localOnly` is not
+ * sufficient: `pipeline` of transformers.js 4.3 lists its files with no `cache_dir` and no `local_files_only`, so it
+ * asks the Hub. Thus the load also sets `env`, and a request that it does not stop fails here.
+ */
+const localTransformers = (
+  cacheDir: string,
+): { readonly load: () => Promise<TransformersModule>; readonly requests: string[] } => {
+  const requests: string[] = [];
+  return {
+    requests,
+    load: async () => {
+      const module = await import("@huggingface/transformers");
+      module.env.cacheDir = cacheDir;
+      module.env.allowRemoteModels = false;
+      module.env.fetch = (input: string | URL) => {
+        requests.push(String(input));
+        return Promise.reject(new Error(`a test makes no request: ${String(input)}`));
+      };
+      return module as unknown as TransformersModule;
     },
-    180_000,
-  );
+  };
+};
+
+// transformers.js, its tokenizer and its runtime are real here. The model is tiny, and the test writes it.
+describe("transformersEmbedder with transformers.js and a tiny local model", () => {
+  // transformers.js keeps the list of files of each model name, so each test has its own name
+  const tiny = async (
+    model: string,
+  ): Promise<{ folder: string; embedder: Embedder; requests: string[] }> => {
+    const cacheDir = await tempDir("tiny-model");
+    cleanups.push(() => removeDir(cacheDir));
+    await writeTinyModel(cacheDir, model);
+    const { load, requests } = localTransformers(cacheDir);
+    const embedder = transformersEmbedder({ model, cacheDir, localOnly: true }, load);
+    cleanups.push(() => embedder.close?.());
+    return { folder: join(cacheDir, model), embedder, requests };
+  };
+
+  it("gives the mean of the tokens with no request, and similar sentences are closer", async () => {
+    const { embedder, requests } = await tiny("example/tiny");
+    const vectors = await expectSimilarSentences(embedder);
+    // the sentences have different lengths, so the shorter ones have pads, which do not count
+    vectors.forEach((vector, row) => {
+      const wanted = tinyVector(SENTENCES[row]!);
+      vector.forEach((value, at) => expect(value).toBeCloseTo(wanted[at]!, 5));
+    });
+    expect(requests).toEqual([]);
+  });
+
+  it("rejects when a file of the model is not in the folder, and makes no request", async () => {
+    const { folder, embedder, requests } = await tiny("example/tiny-with-no-weights");
+    await rm(join(folder, "onnx", "model_quantized.onnx"));
+    await expect(embedder.embed(["x"], {})).rejects.toThrow(/model_quantized\.onnx/);
+    expect(requests).toEqual([]);
+  });
+});
+
+// The one test with the real model (about 23 MB). It makes no request: it reads a copy with a pinned revision, and it
+// examines the SHA-256 of each file first. The job "The real model" of ci.yml gives it the copy from the cache of CI.
+describe("transformersEmbedder with the real model", () => {
+  it("loads Xenova/all-MiniLM-L6-v2, and similar sentences are closer", async ({ skip }) => {
+    const cacheDir = process.env[MODEL_DIR_VARIABLE];
+    if (cacheDir === undefined || cacheDir === "")
+      return skip(`the real model did not run: ${MODEL_DIR_VARIABLE} names no copy of the model`);
+    expect(modelFaults(cacheDir)).toEqual([]);
+    const { load, requests } = localTransformers(cacheDir);
+    const embedder = transformersEmbedder(
+      { model: MODEL_PINS.model, cacheDir, localOnly: true },
+      load,
+    );
+    cleanups.push(() => embedder.close?.());
+    await expectSimilarSentences(embedder);
+    expect(requests).toEqual([]);
+  }, 180_000);
 });

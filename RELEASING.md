@@ -42,6 +42,8 @@ The owner (Mark) and one Claude session that the owner names are responsible for
 4. Change `version` in one `package.json`. Then start `pnpm --filter polite-crawler run version`. The script `scripts/version.ts` writes the version to each place that `CLAUDE.md` names, and adds the sections of the version to the two changelogs. In the pull request, give the SemVer reason.
 5. Get the approval of the owner, and merge the change to `main`.
 
+A change with a file in `.changeset/` needs no step 4: the version pull request changes the same places. `changeset version` starts `scripts/version.ts` at its end.
+
 The push to `main` starts `release.yml`. The workflow starts the CI gates, builds and packs each published package, and publishes each version that is not on npm. Then it makes a git tag and a GitHub release for each new version. A version with a hyphen, for example `1.2.0-rc.1`, gets the dist-tag `next`. The other versions get `latest`.
 
 `scripts/release/pack.mjs` stops the release when a version is not SemVer. It also stops when a version is not greater than the `latest` version on npm. The registry does not accept a version two times, also after a removal. Thus a bad release gets a new PATCH, and `npm deprecate` marks the bad version.

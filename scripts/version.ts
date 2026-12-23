@@ -11,11 +11,12 @@
 //     (scripts/api.ts) and test/api/public-api.txt (api-report)
 //   - the two "version" fields of server.json
 // Then CHANGELOG.md and packages/polite-crawler-mcp/CHANGELOG.md get "## <version> - <date>" directly
-// below "## Unreleased", with the notes of Unreleased. A second run changes nothing.
+// below "## Unreleased", with the notes of Unreleased and the notes that Changesets wrote for the version.
+// A second run changes nothing.
 //
-// The "version" script of each package.json starts this script. npm and pnpm start it in the folder of
+// `changeset version` starts this work at its end (scripts/changeset-changelog.ts). The "version" script of each package.json starts this script. npm and pnpm start it in the folder of
 // the package after `npm version` or `pnpm version`, so a change of one package.json is sufficient.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { escapeRegExp } from "@mark1russell7/text";
@@ -25,6 +26,9 @@ export const PACKAGES = ["polite-crawler", "polite-crawler-mcp"] as const;
 
 /** The changelogs that get a section for each version, from the root of the repository. */
 export const CHANGELOGS = ["CHANGELOG.md", "packages/polite-crawler-mcp/CHANGELOG.md"] as const;
+
+/** The changelog that Changesets writes for the library. CHANGELOG.md of the root gets its notes. */
+export const LIBRARY_CHANGELOG = "packages/polite-crawler/CHANGELOG.md";
 
 /** The line of a changelog section when Unreleased has no notes. */
 export const NO_NOTES = "- New versions of the dependencies (the release train).";
@@ -129,6 +133,68 @@ export const addSection = (
   );
 };
 
+/** A changelog with no section of Changesets for a version, and the notes of that section. */
+export interface TakenSection {
+  readonly text: string;
+  readonly notes: string;
+}
+
+/**
+ * This function takes the section that Changesets wrote for a version out of the text of a changelog. The heading of
+ * that section is `## <version>` with no date. The notes have no title of the SemVer part, no commit hash and no
+ * line of an updated dependency, so they agree with the notes that a person writes. A text with no such section does
+ * not change, and its notes are empty.
+ */
+export const takeSection = (text: string, version: string): TakenSection => {
+  const lines = text.split("\n");
+  const start = lines.findIndex((line) => line.trimEnd() === `## ${version}`);
+  if (start === -1) return { text, notes: "" };
+  // The section ends at the next heading. In a changelog with an introduction, Changesets writes the section between
+  // the title and the introduction, so the end is the last line of a list.
+  const heading = lines.slice(start + 1).findIndex((line) => line.startsWith("## "));
+  const limit = heading === -1 ? lines.length : start + 1 + heading;
+  let end = start + 1;
+  for (let index = start + 1; index < limit; index += 1) {
+    const line = lines[index] ?? "";
+    if (/^(?:### |- |\s+\S)/.test(line)) end = index + 1;
+    else if (line.trim() !== "") break;
+  }
+  const notes = lines
+    .slice(start + 1, end)
+    .filter(
+      (line) => !/^### |^- Updated dependencies|^\s+- (?:@[\w-]+\/)?[\w.-]+@\d\S*$/.test(line),
+    )
+    .join("\n")
+    .replace(/^- [0-9a-f]{7,40}: /gm, "- ")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+  const before = lines.slice(0, start).join("\n").trimEnd();
+  const after = lines.slice(end).join("\n").trimStart();
+  return { text: `${before}\n${after === "" ? "" : `\n${after}`}`, notes };
+};
+
+/** This function adds notes at the end of the notes of "## Unreleased". */
+export const addNotes = (text: string, notes: string): string => {
+  if (notes === "") return text;
+  const lines = text.split("\n");
+  const start = lines.findIndex((line) => /^## Unreleased\s*$/.test(line));
+  if (start === -1) throw new Error('the changelog has no "## Unreleased" section');
+  const length = lines.slice(start + 1).findIndex((line) => line.startsWith("## "));
+  const end = length === -1 ? lines.length : start + 1 + length;
+  const old = lines
+    .slice(start + 1, end)
+    .join("\n")
+    .trim();
+  const rest = lines.slice(end);
+  return [
+    ...lines.slice(0, start + 1),
+    "",
+    old === "" ? notes : `${old}\n${notes}`,
+    "",
+    ...rest,
+  ].join("\n");
+};
+
 /** The result of a run: the version, and the files that the run changed. */
 export interface SyncResult {
   readonly version: string;
@@ -184,9 +250,22 @@ export const syncVersion = (root: string, date: string): SyncResult => {
     if (count !== 2) throw new Error(`server.json has ${String(count)} version fields, not 2`);
     return next;
   });
+  const library = join(root, LIBRARY_CHANGELOG);
+  const libraryNotes = existsSync(library)
+    ? takeSection(readFileSync(library, "utf8"), version).notes
+    : "";
   for (const file of CHANGELOGS) {
-    const empty = file === SERVER_CHANGELOG ? serverNotes(version) : NO_NOTES;
-    edit(file, (text) => addSection(text, version, date, empty));
+    if (file === SERVER_CHANGELOG) {
+      edit(file, (text) => {
+        const taken = takeSection(text, version);
+        return addSection(addNotes(taken.text, taken.notes), version, date, serverNotes(version));
+      });
+    } else {
+      edit(file, (text) => {
+        const has = addSection(text, version, date) === text;
+        return has ? text : addSection(addNotes(text, libraryNotes), version, date);
+      });
+    }
   }
   return { version, changed };
 };

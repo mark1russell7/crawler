@@ -104,7 +104,7 @@
   },
   "devDependencies": {
     "@huggingface/transformers": "^4.3.1",
-    "@mark1russell7/cue": "^5.0.0",
+    "@mark1russell7/cue": "^6.0.0",
     "@mark1russell7/otel-ts": "^0.16.9",
     "@mark1russell7/rigor-generators": "^0.1.16",
     "@mark1russell7/rigor-statistics": "^0.2.2",

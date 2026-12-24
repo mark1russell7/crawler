@@ -201,8 +201,8 @@ importers:
         specifier: ^0.70.0
         version: 0.70.1
       '@mark1russell7/cue':
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
         version: 0.12.2
@@ -268,8 +268,8 @@ importers:
         specifier: ^4.3.1
         version: 4.3.2(@types/node@22.20.8)
       '@mark1russell7/cue':
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@mark1russell7/otel-ts':
         specifier: ^0.16.9
         version: 0.16.9(@opentelemetry/context-async-hooks@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/instrumentation@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-node@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)
@@ -365,8 +365,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@procedures/mcp-dev-tools':
         specifier: ^0.71.4
         version: 0.71.5(4b2f4621cfa60e13212642c84649e8de)
@@ -432,8 +432,8 @@ importers:
         version: 11.3.0(preact-render-to-string@6.8.4)
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^6.0.0
+        version: 6.0.0
       '@types/node':
         specifier: ^26.6.4
         version: 26.6.12
@@ -1356,8 +1356,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@5.0.0':
-    resolution: {integrity: sha512-H5yYxFoO3xeJRwdk80hjD10oE9h8X+vIok5jhIdf4pMeHCVinPEq/Z7FGMsBZw7u/94YW8SvG8PsD1ZnhXsmVQ==}
+  '@mark1russell7/cue@6.0.0':
+    resolution: {integrity: sha512-9G9pzTlK+FQNNrMU+PTS3exkVLnd+VBPyXKgYzRYzmJrn1+RMlaqthfqgFF3TYcZJEs/ITXObP84QV+aEGMzLw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1640,8 +1640,8 @@ packages:
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.48':
-    resolution: {integrity: sha512-8A2/FNmIfL2QEYJOAiwbJMM/TOG45ZLBfMzY9qD2vrAar1BYfxu2AEYtKyIWllHiYP/VLG2FzZwPWJCzVK49Pw==}
+  '@mark1russell7/text@0.0.49':
+    resolution: {integrity: sha512-bSJUWM2fm7aY2WY00yisaV1zHezZCTqlHJG6tNooBeQ4AEroqbcrj6nBckpNkTwjCvyKC82pE9iOzb+LBioQDg==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/text@0.0.5':
@@ -5873,9 +5873,9 @@ snapshots:
 
   '@mark1russell7/cue@2.1.8': {}
 
-  '@mark1russell7/cue@5.0.0':
+  '@mark1russell7/cue@6.0.0':
     dependencies:
-      '@mark1russell7/text': 0.0.48
+      '@mark1russell7/text': 0.0.49
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -6005,7 +6005,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.40': {}
 
-  '@mark1russell7/text@0.0.48': {}
+  '@mark1russell7/text@0.0.49': {}
 
   '@mark1russell7/text@0.0.5': {}
 

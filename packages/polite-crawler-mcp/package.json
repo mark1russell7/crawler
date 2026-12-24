@@ -64,7 +64,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^2.1.5",
+    "@mark1russell7/cue": "^4.0.0",
     "@procedures/mcp-dev-tools": "^0.71.4",
     "@types/node": "^22.19.0",
     "@vitest/coverage-v8": "^5.0.3",

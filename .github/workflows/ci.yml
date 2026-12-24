@@ -48,7 +48,7 @@ defaults:
 
 jobs:
   ci:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
     with:
       # check:conventions reads each commit of a pull request back to its merge base (the rules release-files
       # and unreleased-change). The whole history is about 2 MB.
@@ -109,7 +109,7 @@ jobs:
 
   # 22.19.0 is the floor of "engines": its SQLite has FTS5, and undici 8 needs it.
   test-node:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
     with:
       node-versions: '["22.19.0", "26"]'
       timeout-minutes: 30
@@ -120,7 +120,7 @@ jobs:
       coverage-on-main: false
 
   test-os:
-    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-ci.yml@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
     with:
       os: '["windows-latest", "macos-latest"]'
       node-versions: '["24"]'
@@ -144,12 +144,12 @@ jobs:
         with:
           persist-credentials: false
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       # The public API: the build of the package against the reports in packages/polite-crawler/api/
       - run: pnpm build
       - run: pnpm api --check
@@ -206,7 +206,7 @@ jobs:
   # The site of .github/site.json: the build, the site check and the probe, with no deploy (CI.md of the
   # template, "The site config"). The Pages workflow deploys the same site from main.
   site:
-    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+    uses: mark1russell7/template/.github/workflows/reusable-pages-check.yml@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
     permissions:
       contents: read
 
@@ -225,12 +225,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       - name: Restore the copy
         id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -260,12 +260,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@7f9cc26fd0c61c13c0ab4d70aedb963a176d8d41 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@8bbc0b200d4b11936f795e6bd9a972eeac422fd2 # main
       - name: Restore the copy
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

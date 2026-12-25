@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@mark1russell7/cue": "^7.0.0",
-    "@procedures/mcp-dev-tools": "^0.71.4",
+    "@procedures/mcp-dev-tools": "^0.76.4",
     "@types/node": "^22.19.0",
     "@vitest/coverage-v8": "^5.0.3",
     "tsdown": "^0.23.1",

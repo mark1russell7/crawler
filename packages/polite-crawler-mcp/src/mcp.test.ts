@@ -196,6 +196,20 @@ describe("the MCP tools", () => {
     expect(called.structured?.["pages"]).toEqual(pages);
   });
 
+  it("fetch takes a limit of bytes, and tells that a page was cut, also from the store", async () => {
+    const { crawler, hits } = await crawlerWith();
+    const { call } = await connect(crawler);
+    const urls = ["https://bakery.example/"];
+    const ask = async (args: Record<string, unknown>) =>
+      pagesOf(await call("crawl_fetch", { urls, ...args }))[0];
+    expect(await ask({ max_bytes: 200 })).toMatchObject({ truncated: true, from_cache: false });
+    expect(await ask({ max_bytes: 200 })).toMatchObject({ truncated: true, from_cache: true });
+    expect(await ask({})).toMatchObject({ truncated: false, from_cache: false });
+    expect(hits.filter((hit) => hit === urls[0])).toHaveLength(2);
+    // a limit that is too large for the memory of the server is an error of the arguments
+    expect((await call("crawl_fetch", { urls, max_bytes: 2 ** 40 })).isError).toBe(true);
+  });
+
   it("fetch sends one request for a URL given twice, or with another fragment", async () => {
     const { crawler, hits } = await crawlerWith();
     const { call } = await connect(crawler);

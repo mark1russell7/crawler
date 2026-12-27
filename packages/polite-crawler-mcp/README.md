@@ -58,7 +58,7 @@ When a new version of `playwright-core` comes out, install its browser again wit
 
 | Tool | What it does |
 | --- | --- |
-| `crawl_fetch` | It fetches pages into the store, and a page in the store answers with no request. It gives the age of each copy. With `archive_fallback`, a page that the site refuses gets an archived copy, marked `archived`. |
+| `crawl_fetch` | It fetches pages into the store, and a page in the store answers with no request. It gives the age of each copy. With `archive_fallback`, a page that the site refuses gets an archived copy, marked `archived`. `truncated` tells that a page is cut, and a larger `max_bytes` gives more of it. |
 | `crawl_find` | It searches the stored pages and gives ranked passages. When the server has an embedder (`--embedder`), it also takes `rank: "hybrid"`, and each hit gives its `passage`. |
 | `crawl_read` | It gives a range of a stored document, with the capture ids to cite and the position of the next range. With `at`, it reads the version that was current at that time. |
 | `crawl_verify` | It finds a quote in a stored document and gives the exact span. It takes `at` too. |

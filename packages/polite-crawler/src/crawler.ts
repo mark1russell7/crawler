@@ -118,6 +118,10 @@ export interface FetchRequest {
    * percent of the age of `Last-Modified`.
    */
   readonly maxAgeMs?: number | "auto" | undefined;
+  /**
+   * The crawler keeps this number of bytes of the body at most. The default is `maxBytes` of the
+   * politeness policy. A stored copy that an earlier limit cut does not answer a larger limit.
+   */
   readonly maxBytes?: number | undefined;
   /**
    * These are the product tokens of an agent that the fetch acts for, for example `Claude-User`.
@@ -869,6 +873,17 @@ const invalidNumber = (
     : `invalid option: ${name} is ${String(value)}`;
 };
 
+/**
+ * This function tells if a larger limit of bytes can give more of a body that the crawler cut. Such a
+ * body usually has the length of its limit, so the same limit gives nothing more. A compressed body
+ * that stopped at the raw limit can be shorter, and then the same limit sends a request.
+ */
+const cutBelow = (
+  truncated: boolean | undefined,
+  body: Uint8Array,
+  maxBytes: number | undefined,
+): boolean => truncated === true && maxBytes !== undefined && body.length < Math.floor(maxBytes);
+
 const closedResult = (url: string): Fetched => ({
   url,
   status: 0,
@@ -957,8 +972,8 @@ interface AdmitSpec {
   readonly onBehalfOf: readonly string[] | undefined;
   readonly scope: string | undefined;
   readonly labels: Readonly<Record<string, string>> | undefined;
-  /** This function answers from the cache, when the stored copy is young enough. */
-  readonly cached: (url: string) => Promise<Step | undefined>;
+  /** This function answers from the cache, when the stored copy is young enough. The policy gives the limit of the body. */
+  readonly cached: (url: string, policy: PolitenessPolicy) => Promise<Step | undefined>;
 }
 
 /** A request that the admission let through: the facts that the transport needs. */
@@ -1267,13 +1282,17 @@ export class Crawler {
     }
   }
 
-  /** This method answers from the cache, when the stored entry is young or fresh enough. */
+  /**
+   * This method answers from the cache, when the stored entry is young or fresh enough. A copy that
+   * the crawler cut answers only when `maxBytes` is not larger than the copy.
+   */
   private async fromCache(
     url: string,
     variant: Variant,
     maxAge: number | "auto" | undefined,
     sent: Readonly<Record<string, string>>,
     secretParams: readonly string[],
+    maxBytes?: number,
   ): Promise<Step | undefined> {
     if (maxAge === undefined) return undefined;
     const entry = this.lookup(url, variant);
@@ -1318,7 +1337,7 @@ export class Crawler {
     }
     if (entry.blob === null || entry.status < 200 || entry.status >= 300) return undefined;
     const body = await this.options.blobs.get(entry.blob);
-    if (body === undefined) return undefined;
+    if (body === undefined || cutBelow(entry.truncated, body, maxBytes)) return undefined;
     return {
       fetched: {
         url,
@@ -1494,7 +1513,7 @@ export class Crawler {
         }
       }
     }
-    const cached = await spec.cached(url);
+    const cached = await spec.cached(url, policy);
     if (cached !== undefined) return { answer: cached };
 
     const stop = this.scheduler.stopOf(host);
@@ -1771,7 +1790,8 @@ export class Crawler {
         return undefined;
       if (this.clock.now() - Date.parse(row.fetched_at) > policy.robotsStaleMs) return undefined;
       const body = await this.options.blobs.get(row.blob);
-      if (body === undefined) return undefined;
+      // a copy that a fetch with a small limit cut can have lost a rule
+      if (body === undefined || cutBelow(row.truncated, body, ROBOTS_BYTES)) return undefined;
       const robots = robotsFromResponse(200, row.content_type, body);
       return robots.unreachable === undefined ? { robots, capture: row.capture } : undefined;
     } catch {
@@ -1894,6 +1914,8 @@ export class Crawler {
         ? undefined
         : `invalid option: range is ${JSON.stringify(range)}`;
     // ── end of archived fallback ──
+    const limitOf = (policy_: PolitenessPolicy): number =>
+      Math.min(request_.maxBytes ?? policy_.maxBytes, range?.length ?? Infinity);
     const admission = await this.admit({
       transport: "http",
       url: request_.url,
@@ -1908,15 +1930,15 @@ export class Crawler {
       onBehalfOf: request_.onBehalfOf,
       scope: request_.scope,
       labels: request_.labels,
-      cached: (url) =>
+      cached: (url, policy_) =>
         range !== undefined
           ? Promise.resolve(undefined)
-          : this.fromCache(url, "plain", request_.maxAgeMs, sent, secretParams),
+          : this.fromCache(url, "plain", request_.maxAgeMs, sent, secretParams, limitOf(policy_)),
     });
     if ("answer" in admission) return admission.answer;
     const { target, url, host, policy, check, robotsLines, crawlDelaySeconds, skip } =
       admission.admitted;
-    const maxBytes = Math.min(request_.maxBytes ?? policy.maxBytes, range?.length ?? Infinity);
+    const maxBytes = limitOf(policy);
     const rest = (elapsedMs: number): RestInput => ({
       kind: request_.mode,
       elapsedMs,
@@ -1938,7 +1960,7 @@ export class Crawler {
           // an equal request that waited in the queue can find a fresh copy now
           const again =
             range === undefined
-              ? await this.fromCache(url, "plain", request_.maxAgeMs, sent, secretParams)
+              ? await this.fromCache(url, "plain", request_.maxAgeMs, sent, secretParams, maxBytes)
               : undefined;
           if (again !== undefined) return { value: again, delayMs: 0 };
           // no request starts at or after its deadline

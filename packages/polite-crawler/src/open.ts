@@ -348,6 +348,13 @@ export interface FetchOptions {
    * `24h`. The value `auto` uses the freshness that the server gave. The value `0s` asks again.
    */
   readonly maxAge?: Duration | undefined;
+  /**
+   * The crawler keeps this number of bytes of the page at most, after decompression. The default is
+   * `maxBytes` of the politeness policy, 5 MiB. A longer page keeps its first part, and the result
+   * has `truncated`. The crawler asks again for a stored page that a smaller limit cut. A complete
+   * stored page answers with all its bytes. The limit does not apply to a render.
+   */
+  readonly maxBytes?: number | undefined;
   /** These agents get their robots.txt rules applied to this fetch, in addition to the defaults. */
   readonly onBehalfOf?: readonly string[] | undefined;
   /** When this signal aborts, the crawler stops the fetch and the render. */
@@ -618,6 +625,7 @@ export const openCrawler = (options: OpenOptions): HybridCrawler => {
       return fetchPage(runtime, url, {
         render: fetchOptions.render ?? "auto",
         maxAgeMs: maxAge === "auto" ? "auto" : durationMs(maxAge),
+        maxBytes: fetchOptions.maxBytes,
         onBehalfOf: [...(options.onBehalfOf ?? []), ...(fetchOptions.onBehalfOf ?? [])],
         signal: fetchOptions.signal,
         scope: fetchOptions.scope,

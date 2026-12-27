@@ -234,6 +234,29 @@ const archiveHits = (hosts: World): string[] =>
   hosts.hits.filter((hit) => /archive\.org|commoncrawl\.org/.test(hit));
 
 describe("the archived fallback", () => {
+  it("applies the limit of bytes to the archived copy, and asks again for a cut copy with a larger limit", async () => {
+    const page = "https://site.test/hours";
+    const hosts = world(
+      {
+        "https://site.test": (path) =>
+          path === "/hours" ? { status: 403, body: "no" } : undefined,
+      },
+      { wayback: { [page]: {} } },
+    );
+    const raw = `https://web.archive.org/web/${WAYBACK_TIME}id_/${page}`;
+    const copies = () => hosts.hits.filter((hit) => hit === raw).length;
+    const { crawler } = await open(hosts);
+    const ask = (maxBytes?: number) => crawler.fetch(page, { fallback: "archive", maxBytes });
+    // the answer of the archive index is longer than the limit, and the limit does not cut it
+    expect(await ask(150)).toMatchObject({ truncated: true, from_cache: false });
+    expect(await ask(150)).toMatchObject({ truncated: true, from_cache: true });
+    expect(copies()).toBe(1);
+    const whole = await ask();
+    expect(whole).toMatchObject({ truncated: false, from_cache: false });
+    expect(await ask(150)).toMatchObject({ truncated: false, from_cache: true });
+    expect(copies()).toBe(2);
+  });
+
   it("gives a Wayback Machine copy after a 403, marked archived, never as a fresh fetch", async () => {
     const page = "https://site.test/hours";
     const hosts = world(

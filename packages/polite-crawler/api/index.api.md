@@ -1269,6 +1269,7 @@ export interface FetchOptions {
     readonly fallback?: "archive" | "none" | undefined;
     readonly labels?: Readonly<Record<string, string>> | undefined;
     readonly maxAge?: Duration | undefined;
+    readonly maxBytes?: number | undefined;
     readonly onBehalfOf?: readonly string[] | undefined;
     readonly render?: "auto" | "never" | "always" | undefined;
     readonly scope?: string | undefined;
@@ -1290,7 +1291,6 @@ export interface FetchRequest {
     readonly job?: string | undefined;
     readonly labels?: Readonly<Record<string, string>> | undefined;
     readonly maxAgeMs?: number | "auto" | undefined;
-    // (undocumented)
     readonly maxBytes?: number | undefined;
     readonly minIntervalMs?: number | undefined;
     readonly mode: "api" | "page";
@@ -1828,6 +1828,7 @@ export interface PageOptions {
     readonly labels?: Readonly<Record<string, string>> | undefined;
     // (undocumented)
     readonly maxAgeMs?: number | "auto" | undefined;
+    readonly maxBytes?: number | undefined;
     // (undocumented)
     readonly onBehalfOf?: readonly string[] | undefined;
     // (undocumented)
@@ -1863,6 +1864,7 @@ export interface PageResult {
     readonly status: number;
     readonly structured: readonly string[];
     readonly title: string | null;
+    readonly truncated?: boolean | undefined;
     readonly unchanged?: boolean | undefined;
     // (undocumented)
     readonly url: string;

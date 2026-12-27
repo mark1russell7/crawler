@@ -1261,6 +1261,7 @@ Each request of `fetch` and of `polite-crawler/api` is a span of kind CLIENT. Th
 
 - **The attributes.** A span has `http.request.method`, `server.address`, `server.port`, `url.full` and `http.response.status_code`. A status of 400 or more, and a request with no answer, set `error.type` and the error status.
 - **No secret.** `url.full` has no query, no fragment and no user information, because a query can hold a key. A span holds no header and no body. `error.type` is the code or the name of an error, not its message.
+- **A cut page.** `polite_crawler.truncated` is true when the crawler kept only the first part of the body.
 - **The wait of the host.** The event `polite_crawler.host_wait` marks the end of the wait of the host schedule. Its attribute `polite_crawler.wait_ms` is the wait. Thus a slow call shows the polite wait and the time of the server.
 - **A new try.** A new try of an earlier request has the event `polite_crawler.retry` and the attribute `http.request.resend_count`. `sendWithToken` marks its send after a 401. `checkLink` marks its GET after a HEAD. `downloadPinned` marks each new try. Give `resend` in a `Send` to mark a new try of your own.
 - **The token.** Each call of the grant of `tokenStore` is a span `polite_crawler.token` of kind INTERNAL. The requests of the grant are its children. The span holds no token and no secret.
@@ -1568,6 +1569,23 @@ if (!page.unchanged && page.capture !== null) {
 }
 ```
 
+### A long page, and its limit of bytes
+
+A fetch keeps 5 MiB of a page after decompression. For a longer page, give the call its own limit with `maxBytes`. The option `maxBytes` of `politeness` changes the limit of each call.
+
+The result has `truncated`. It is true when the crawler cut the page, also for a page from the store. A cut copy in the store answers a call with the same limit or a smaller one. A call with a larger limit reads the page again, and the new text replaces the cut text.
+
+```ts
+let page = await crawler.fetch("https://example.com/book");
+if (page.truncated) {
+  page = await crawler.fetch("https://example.com/book", { maxBytes: 32 * 1024 * 1024 });
+}
+```
+
+A complete copy in the store answers each limit with all its text. The limit applies to a plain fetch and to a copy from the Wayback Machine. A page that a browser rendered, and a copy from Common Crawl, have limits of their own.
+
+### The memo of a host
+
 The memo is in the host state store. `openCrawler` keeps it in `hosts.sqlite`, so the processes on one store share it, and it stays after a restart. `MemoryHostStateStore` keeps it in memory. A `HostStateStore` of your own gets a memo when it has the optional methods `validators` and `noteValidators`. `nextValidatorMemo` and `VALIDATOR_MEMO` give the rules and the limits.
 
 ## The store
@@ -1590,7 +1608,7 @@ The package publishes the JSON Schema of a line of the log: `polite-crawler/reco
 - Two or more processes can use one store. The index waits for the lock of a different process.
 
 - A capture does not hold the secrets of a URL. The crawler writes `REDACTED` in place of a user name and a password. It does the same for the values of the usual secret query parameters (`DEFAULT_SECRET_PARAMS`) and of each name in `secretParams`.
-- The crawler keeps no more than `maxBytes` of a body (5 MiB by default) after decompression. A longer body keeps its first part, and the capture says `truncated`. A body that does not download or decode gives the outcome `error`.
+- The crawler keeps no more than `maxBytes` of a body (5 MiB by default) after decompression. A longer body keeps its first part, and the capture and the result of `fetch` say `truncated`. `maxBytes` of `fetch` sets the limit of one call. A body that does not download or decode gives the outcome `error`.
 
 ## Export to a web archive
 

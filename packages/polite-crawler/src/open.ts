@@ -352,7 +352,10 @@ export interface FetchOptions {
    * The crawler keeps this number of bytes of the page at most, after decompression. The default is
    * `maxBytes` of the politeness policy, 5 MiB. A longer page keeps its first part, and the result
    * has `truncated`. The crawler asks again for a stored page that a smaller limit cut. A complete
-   * stored page answers with all its bytes. The limit does not apply to a render.
+   * stored page answers with all its bytes.
+   *
+   * The limit does not apply to a render. The value must be a finite number of 0 or more. A body
+   * can use this quantity of memory.
    */
   readonly maxBytes?: number | undefined;
   /** These agents get their robots.txt rules applied to this fetch, in addition to the defaults. */

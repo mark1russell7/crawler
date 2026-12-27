@@ -2234,6 +2234,7 @@ interface FeatureExtractor {
 interface FetchOptions {
   readonly render?: "auto" | "never" | "always" | undefined;
   readonly maxAge?: Duration | undefined;
+  readonly maxBytes?: number | undefined;
   readonly onBehalfOf?: readonly string[] | undefined;
   readonly signal?: AbortSignal | undefined;
   readonly scope?: string | undefined;
@@ -2580,6 +2581,7 @@ export declare const PRODUCT_LIMITS: {
 interface PageOptions {
   readonly render: "auto" | "never" | "always";
   readonly maxAgeMs?: number | "auto" | undefined;
+  readonly maxBytes?: number | undefined;
   readonly onBehalfOf?: readonly string[] | undefined;
   readonly job?: string | undefined;
   readonly signal?: AbortSignal | undefined;
@@ -2609,6 +2611,7 @@ interface PageResult {
   readonly held_back: boolean;
   readonly blob?: string | null | undefined;
   readonly unchanged?: boolean | undefined;
+  readonly truncated?: boolean | undefined;
   readonly note: string | null;
   readonly archived?: Archived | undefined;
 }

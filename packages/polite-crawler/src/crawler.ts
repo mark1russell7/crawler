@@ -121,6 +121,7 @@ export interface FetchRequest {
   /**
    * The crawler keeps this number of bytes of the body at most. The default is `maxBytes` of the
    * politeness policy. A stored copy that an earlier limit cut does not answer a larger limit.
+   * The value must be a finite number of 0 or more.
    */
   readonly maxBytes?: number | undefined;
   /**
@@ -872,6 +873,15 @@ const invalidNumber = (
     ? undefined
     : `invalid option: ${name} is ${String(value)}`;
 };
+
+/**
+ * This function examines the limit of bytes of one request. A limit with no end is not valid, because
+ * it is the guard against a decompression bomb.
+ */
+const invalidMaxBytes = (value: number | undefined): string | undefined =>
+  value === Number.POSITIVE_INFINITY
+    ? "invalid option: maxBytes is Infinity, and the limit must be a finite number"
+    : invalidNumber("maxBytes", value, false);
 
 /**
  * This function tells if a larger limit of bytes can give more of a body that the crawler cut. Such a
@@ -1924,7 +1934,7 @@ export class Crawler {
       secretParams,
       invalid:
         invalidNumber("minIntervalMs", request_.minIntervalMs, false) ??
-        invalidNumber("maxBytes", request_.maxBytes, false) ??
+        invalidMaxBytes(request_.maxBytes) ??
         invalidNumber("maxAgeMs", request_.maxAgeMs, true) ??
         badRange,
       onBehalfOf: request_.onBehalfOf,

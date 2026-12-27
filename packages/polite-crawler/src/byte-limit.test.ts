@@ -100,9 +100,12 @@ describe("the limit of bytes of one fetch", () => {
   it("sends no request for a limit that is not valid", async () => {
     const { agent, pageHits } = site(longPage(5000));
     const crawler = open(await newStore(), agent);
-    const refused = await crawler.fetch(PAGE, { maxBytes: -1 });
-    expect(refused).toMatchObject({ outcome: "skipped", truncated: false });
-    expect(refused.note).toContain("invalid option: maxBytes is -1");
+    // a limit with no end takes away the guard against a decompression bomb
+    for (const maxBytes of [-1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      const refused = await crawler.fetch(PAGE, { maxBytes });
+      expect(refused).toMatchObject({ outcome: "skipped", truncated: false });
+      expect(refused.note).toContain(`invalid option: maxBytes is ${String(maxBytes)}`);
+    }
     expect(pageHits()).toBe(0);
   });
 });

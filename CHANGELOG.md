@@ -15,6 +15,10 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.8 - 2026-12-27
+
+- The range of `@mark1russell7/service` is `^0.13.9`. The old range `^0.8.20` stayed below 0.13, the first version with the shared context of telemetry.
+
 ## 0.8.7 - 2026-12-23
 
 - The PDF reader uses `unpdf` 2.

@@ -5,7 +5,7 @@ import type { Doc, ExtractedDoc } from "./docs.ts";
 import type { CrawlRuntime, Extractor, Indexed, PageOptions, PageResult } from "./runtime.ts";
 import { HELD_BACK, fetchAndIndex, isHeldBack, pageExtractor } from "./runtime.ts";
 import { readSignals } from "./signals.ts";
-import { canonicalUrl } from "./urls.ts";
+import { cacheKeyOf, canonicalUrl } from "./urls.ts";
 
 /**
  * The archived fallback. When a site refuses a page, or is down, the crawler can give a copy from a
@@ -386,6 +386,8 @@ export interface ArchiveAnswer {
   readonly archived?: Archived | undefined;
   /** This value is true when the store answered, with no request. */
   readonly fromCache: boolean;
+  /** This value is true when the crawler cut the body of the copy. */
+  readonly truncated?: boolean | undefined;
   /** These notes tell what each archive answered, and why no copy came. */
   readonly notes: readonly string[];
 }
@@ -442,7 +444,12 @@ const fromWayback = async (
   signalLines: readonly string[],
   options: PageOptions,
 ): Promise<
-  | { readonly doc: Doc; readonly archived: Archived; readonly fromCache: boolean }
+  | {
+      readonly doc: Doc;
+      readonly archived: Archived;
+      readonly fromCache: boolean;
+      readonly truncated: boolean;
+    }
   | { readonly note: string }
 > => {
   const name = ARCHIVE_NAMES.wayback;
@@ -476,11 +483,17 @@ const fromWayback = async (
     originalHeaderPrefix: "x-archive-orig-",
     signalLines,
     ...common(options),
+    // the limit is for the page, so the lookups and the WARC records of an archive do not have it
+    maxBytes: options.maxBytes,
   });
   const found = copyOf(copy, name);
   return "note" in found
     ? found
-    : { ...found, fromCache: lookup.fromCache && copy.fetched.fromCache };
+    : {
+        ...found,
+        fromCache: lookup.fromCache && copy.fetched.fromCache,
+        truncated: copy.fetched.truncated === true,
+      };
 };
 
 interface CdxEntry {
@@ -533,7 +546,12 @@ const fromCommonCrawl = async (
   signalLines: readonly string[],
   options: PageOptions,
 ): Promise<
-  | { readonly doc: Doc; readonly archived: Archived; readonly fromCache: boolean }
+  | {
+      readonly doc: Doc;
+      readonly archived: Archived;
+      readonly fromCache: boolean;
+      readonly truncated: boolean;
+    }
   | { readonly note: string }
 > => {
   const name = ARCHIVE_NAMES.commoncrawl;
@@ -590,7 +608,17 @@ const fromCommonCrawl = async (
       note: `${name}: the server sent the status ${String(copy.fetched.status)}, not the part of the file`,
     };
   const found = copyOf(copy, name);
-  return "note" in found ? found : { ...found, fromCache: false };
+  // a range has its own length, so a record that the crawler cut has no readable end and gives no text
+  return "note" in found ? found : { ...found, fromCache: false, truncated: false };
+};
+
+/** This function tells if the crawler cut the stored body of an archived document. */
+const isCut = (runtime: CrawlRuntime, doc: Doc, archived: Archived): boolean => {
+  // only a raw copy of the Wayback Machine has a cache entry: a WARC record is a part of a file
+  if (archived.source !== "wayback") return false;
+  const raw = archived.url.replace(/(\/web\/\d{14})\//, "$1id_/");
+  const entry = runtime.index.latest(cacheKeyOf(raw));
+  return entry?.capture === doc.capture && entry.truncated === true;
 };
 
 /**
@@ -645,7 +673,9 @@ export const archivedCopy = async (
     known !== undefined &&
     archivedKnown !== undefined &&
     typeof options.maxAgeMs === "number" &&
-    Date.parse(runtime.now()) - Date.parse(known.fetched_at) < options.maxAgeMs
+    Date.parse(runtime.now()) - Date.parse(known.fetched_at) < options.maxAgeMs &&
+    // a cut copy goes through its fetch, which compares it with the limit of this call
+    !isCut(runtime, known, archivedKnown)
   )
     return { doc: known, archived: archivedKnown, fromCache: true, notes: [] };
   const notes: string[] = [];
@@ -653,7 +683,7 @@ export const archivedCopy = async (
     if (options.signal?.aborted === true) break;
     const answer = await ask(runtime, target.href, signalLines, options);
     if ("note" in answer) notes.push(answer.note);
-    else return { doc: answer.doc, archived: answer.archived, fromCache: answer.fromCache, notes };
+    else return { ...answer, notes };
   }
   return { fromCache: false, notes: [`no archived copy: ${notes.join("; ")}`] };
 };
@@ -704,6 +734,7 @@ export const archivedPage = async (
       held_back: held,
       blob: doc.blob,
       unchanged: answer.fromCache,
+      truncated: answer.truncated === true,
       archived,
       note: note.join("; "),
     },

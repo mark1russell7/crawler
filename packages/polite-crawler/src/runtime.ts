@@ -487,6 +487,11 @@ export interface PageResult {
    * new body is the same as the body of the previous capture. A caller can then skip the page.
    */
   readonly unchanged?: boolean | undefined;
+  /**
+   * This value is true when the crawler cut the body that the document shows, so the text is only
+   * the first part of the page. A stored copy keeps the value. A larger `maxBytes` of `fetch` gives more.
+   */
+  readonly truncated?: boolean | undefined;
   readonly note: string | null;
   /**
    * This value tells that the document is an archived copy, not a fresh fetch: the archive, the date
@@ -503,6 +508,8 @@ export interface PageResult {
 export interface PageOptions {
   readonly render: "auto" | "never" | "always";
   readonly maxAgeMs?: number | "auto" | undefined;
+  /** The crawler keeps this number of bytes of the page at most (`FetchRequest.maxBytes`). The limit applies to a copy of the Wayback Machine too. */
+  readonly maxBytes?: number | undefined;
   readonly onBehalfOf?: readonly string[] | undefined;
   readonly job?: string | undefined;
   /** When this signal aborts, the crawler stops the fetch and the render. */
@@ -540,6 +547,7 @@ export const fetchPage = async (
     recipe: "page",
     accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
     maxAgeMs: options.maxAgeMs,
+    maxBytes: options.maxBytes,
     onBehalfOf: options.onBehalfOf,
     job: options.job,
     signal: options.signal,
@@ -613,6 +621,7 @@ export const fetchPage = async (
   const note = [plain.fetched.note, ...notes].filter(
     (part): part is string => part !== undefined && part.length > 0,
   );
+  const fromBrowser = doc?.rendered ?? rendered;
   const unchanged =
     plain.fetched.outcome === "not-modified" ||
     fromCache ||
@@ -624,7 +633,7 @@ export const fetchPage = async (
     status: plain.fetched.status,
     title: doc === undefined || held ? null : doc.title,
     chars: doc?.text.length ?? 0,
-    rendered: doc?.rendered ?? rendered,
+    rendered: fromBrowser,
     structured: Array.isArray(types) ? (types as string[]) : [],
     links: Array.isArray(links) ? links.length : 0,
     captures: doc === undefined ? [] : [...doc.captures],
@@ -635,6 +644,8 @@ export const fetchPage = async (
     held_back: held,
     blob: doc?.blob ?? null,
     unchanged,
+    // the text of a render does not come from the body of the plain fetch
+    truncated: !fromBrowser && plain.fetched.truncated === true,
     note: note.length > 0 ? note.join("; ") : null,
   };
 };

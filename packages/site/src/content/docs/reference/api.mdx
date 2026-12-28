@@ -48,6 +48,7 @@ The method fetches a page, reads it and adds it to the index. It gives a `PageRe
 | --- | --- | --- |
 | `render` | `"auto" \| "never" \| "always"` | `"auto"` |
 | `maxAge` | a count of milliseconds, or a text, for example `"30m"`, `"24h"` or `"7d"` | `"24h"` |
+| `maxBytes` | a count of bytes of the body, after decompression | 5 MiB, or `maxBytes` of `politeness` |
 | `onBehalfOf` | `string[]` | `[]` |
 | `signal` | `AbortSignal` | none |
 | `scope`, `labels` | a text, and a record of texts | none |
@@ -55,6 +56,8 @@ The method fetches a page, reads it and adds it to the index. It gives a `PageRe
 | `archiveDespiteRobots` | `boolean` | `false` |
 
 The value `"0"` of `maxAge` asks the site again, and `"auto"` uses the freshness that the server gave.
+
+A page that is longer than `maxBytes` keeps its first part, and the result has `truncated: true`. For the full page, use `fetch` again with a larger `maxBytes`. The cut copy in the store does not answer that call. The crawler reads the page again.
 
 With `fallback: "archive"`, a page that the site refuses, or a site that is down, gets a copy from the Wayback Machine or Common Crawl. The result then has `archived`: the archive, the date of the copy and its URL there. Its `outcome` stays the outcome of the live fetch. By default, a page that the current robots.txt disallows gets no copy, and `archiveDespiteRobots` changes that.
 
@@ -74,6 +77,7 @@ interface PageResult {
   capture_count: number;
   fetched_at: string | null; // when the crawler fetched this text
   from_cache: boolean; // true when the store answered with no request
+  truncated?: boolean; // true when the crawler cut the page at maxBytes, also for a page from the store
   held_back: boolean; // true when the page asked not to be AI input
   note: string | null; // for example "robots.txt disallows it for PoliteCrawler"
   archived?: { source: "wayback" | "commoncrawl"; timestamp: string; url: string; original: string }; // an archived copy, not a fresh fetch

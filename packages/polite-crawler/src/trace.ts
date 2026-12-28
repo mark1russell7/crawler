@@ -132,13 +132,17 @@ export interface FetchFacts {
   readonly status: number;
   readonly outcome: string;
   readonly fromCache: boolean;
+  /** This value is true when the crawler kept only the first part of the body. */
+  readonly truncated?: boolean | undefined;
 }
 
 /**
  * This function ends the span of a fetch of the page path. A stored copy has no status code, because
- * no request went to the server. A request with no answer has the type of its error.
+ * no request went to the server. A request with no answer has the type of its error. A body that
+ * the crawler cut has `polite_crawler.truncated`.
  */
 export const endFetchSpan = (span: Span, fetched: FetchFacts, failure: unknown): void => {
+  if (fetched.truncated === true) span.setAttribute("polite_crawler.truncated", true);
   if (fetched.fromCache) {
     span.setAttribute("polite_crawler.from_cache", true);
     span.setAttribute("polite_crawler.outcome", fetched.outcome);

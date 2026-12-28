@@ -333,6 +333,39 @@ describe("the spans of the page path", () => {
     expect(server.requests[0]!.fields["traceparent"]).toBeUndefined();
   });
 
+  it("marks the span of a body that the crawler cut, and no other span", async () => {
+    const replies = [{ status: 200, body: "0123456789" }];
+    const server = await serve([
+      { path: "/cut", replies },
+      { path: "/whole", replies },
+    ]);
+    const crawler = await crawlerOf();
+    await inParent(async () => {
+      for (const [path, maxBytes] of [
+        ["cut", 9],
+        ["whole", 10],
+      ] as const) {
+        await crawler.fetch({
+          url: `${server.url}/${path}`,
+          mode: "api",
+          recipe: "test.limit",
+          maxBytes,
+        });
+      }
+    });
+    await crawler.close();
+    const spans = clientSpans(await capture.spans());
+    expect(
+      spans.map((span) => [
+        String(span.attributes["url.full"]).split("/").at(-1),
+        span.attributes["polite_crawler.truncated"],
+      ]),
+    ).toEqual([
+      ["cut", true],
+      ["whole", undefined],
+    ]);
+  });
+
   it("sends traceparent to a host of the allow-list, and it names the span", async () => {
     const server = await serve([{ path: "/works", replies: [{ status: 200, body: "{}" }] }]);
     const crawler = await crawlerOf({ traceparentHosts: [new URL(server.url).host] });

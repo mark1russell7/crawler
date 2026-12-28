@@ -9,7 +9,8 @@ import { createMcpServer } from "./server.ts";
 
 // The tool list of polite-crawler 0.1.4: its MCP server (src/mcp.ts of that version) with a task store,
 // as an MCP client lists it. The tools of 0.2.0 are procedures on the shared MCP host, and the host
-// makes their JSON Schemas with its own converter. The list must not change for a client.
+// makes their JSON Schemas with its own converter. The list must not change for a client. Only a field that
+// an old client can ignore can come in addition, and ADDED names each one.
 //
 // The text of the descriptions is not part of the contract: a model reads it, and a program does not.
 // A session reads the tool list at each turn, so the descriptions are shorter than in 0.1.4
@@ -66,6 +67,68 @@ const same = (tool: Tool): Tool => {
   };
 };
 
+type Properties = Record<string, unknown>;
+
+/**
+ * These fields came after 0.1.4. Each input is optional, so an old call stays correct. Each output is one
+ * more field, so an old reader of the result stays correct.
+ */
+const ADDED: Readonly<
+  Record<string, { readonly input?: Properties; readonly page?: Properties } | undefined>
+> = {
+  crawl_fetch: {
+    input: { max_bytes: { type: "integer", minimum: 1, maximum: 64 * 1024 * 1024 } },
+    page: { truncated: { type: "boolean" } },
+  },
+  crawl_site: { page: { truncated: { type: "boolean" } } },
+};
+
+interface ObjectSchema {
+  readonly properties: Record<string, unknown>;
+  readonly required?: readonly string[];
+}
+
+/** This function adds the fields that came after 0.1.4 to a tool of 0.1.4. */
+const withAdded = (tool: Tool): Tool => {
+  const added = ADDED[tool.name];
+  if (added === undefined) return tool;
+  const input = tool.inputSchema as unknown as ObjectSchema;
+  const output = tool.outputSchema as unknown as ObjectSchema;
+  const pages = output.properties["pages"] as { readonly items: ObjectSchema };
+  return {
+    ...tool,
+    inputSchema: { ...input, properties: { ...input.properties, ...added.input } },
+    outputSchema: {
+      ...output,
+      properties: {
+        ...output.properties,
+        pages: {
+          ...pages,
+          items: {
+            ...pages.items,
+            properties: { ...pages.items.properties, ...added.page },
+            required: [...(pages.items.required ?? []), ...Object.keys(added.page ?? {})],
+          },
+        },
+      },
+    },
+  };
+};
+
+/** This function sorts each `required` list of a schema, because its order has no meaning. */
+const sortRequired = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(sortRequired);
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, inner]) => [
+      key,
+      key === "required" && Array.isArray(inner)
+        ? inner.map(String).toSorted((a, b) => a.localeCompare(b))
+        : sortRequired(inner),
+    ]),
+  );
+};
+
 /** This function gives the paths of the input properties that have a description. */
 const described = (tool: Tool): string[] =>
   Object.entries(
@@ -82,7 +145,7 @@ afterEach(async () => {
 });
 
 describe("the tool list of polite-crawler-mcp", () => {
-  it("is the tool list of polite-crawler 0.1.4: names, titles, schemas, hints and tasks", async () => {
+  it("is the tool list of polite-crawler 0.1.4 with the added fields: names, titles, schemas, hints and tasks", async () => {
     const dir = await tempDir("tools-list");
     cleanups.push(() => removeDir(dir));
     const crawler = openCrawler({ dir, renderer: false, contact: "ops@example.com" });
@@ -97,8 +160,15 @@ describe("the tool list of polite-crawler-mcp", () => {
 
     const { tools } = await client.listTools();
     expect(before).toHaveLength(9);
-    expect((tools as Tool[]).map(same).sort(byName)).toEqual(before.map(same).sort(byName));
-    // each parameter that had a description in 0.1.4 still has one
-    expect((tools as Tool[]).flatMap(described).sort()).toEqual(before.flatMap(described).sort());
+    expect(sortRequired((tools as Tool[]).map(same).sort(byName))).toEqual(
+      sortRequired(before.map(same).map(withAdded).sort(byName)),
+    );
+    // each parameter that had a description in 0.1.4 still has one, and each added parameter has one
+    const added = Object.entries(ADDED).flatMap(([tool, fields]) =>
+      Object.keys(fields?.input ?? {}).map((name) => `${tool}.${name}`),
+    );
+    expect((tools as Tool[]).flatMap(described).sort()).toEqual(
+      [...before.flatMap(described), ...added].sort(),
+    );
   });
 });

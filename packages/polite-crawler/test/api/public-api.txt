@@ -6,630 +6,630 @@
 
 ## . (build/index.d.mts): names
 
-ALLOW_ALL: build/robots.d.mts#ALLOW_ALL
-type AiInput: build/signals.d.mts#AiInput
-type ArchiveCounts: build/index.d.mts#ArchiveCounts
-type ArchiveFilter: build/index.d.mts#ArchiveFilter
-type ArchiveOptions: build/index.d.mts#ArchiveOptions
-type ArchiveSource: build/index.d.mts#ArchiveSource
-type Archived: build/index.d.mts#Archived
-BOT_PAGE: build/index.d.mts#BOT_PAGE
-type BlobStore: build/index.d.mts#BlobStore
-CAPTURE_SCHEMA: build/index.d.mts#CAPTURE_SCHEMA
-CHUNK_LIMITS: build/index.d.mts#CHUNK_LIMITS
-CRAWL_LIMITS: build/index.d.mts#CRAWL_LIMITS
-type CacheEntry: build/index.d.mts#CacheEntry
-type CacheIndex: build/index.d.mts#CacheIndex
-type CaptureFilter: build/index.d.mts#CaptureFilter
-CaptureLog: build/index.d.mts#CaptureLog
-type CaptureLogOptions: build/index.d.mts#CaptureLogOptions
-type CapturePayload: build/index.d.mts#CapturePayload
-type CaptureReader: build/index.d.mts#CaptureReader
-type CaptureRecord: build/index.d.mts#CaptureRecord
-type CaptureWriter: build/index.d.mts#CaptureWriter
-type CatchUpResult: build/index.d.mts#CatchUpResult
-type ChangeCommandOptions: build/index.d.mts#ChangeCommandOptions
-type Changefreq: build/index.d.mts#Changefreq
-type ChunkOptions: build/index.d.mts#ChunkOptions
-type Clock: build/politeness.d.mts#Clock
-type CrawlEvent: build/index.d.mts#CrawlEvent
-type CrawlOptions: build/index.d.mts#CrawlOptions
-type CrawlPage: build/index.d.mts#CrawlPage
-type CrawlRun: build/index.d.mts#CrawlRun
-type CrawlRunOptions: build/index.d.mts#CrawlRunOptions
-type CrawlRuntime: build/index.d.mts#CrawlRuntime
-type CrawlStop: build/index.d.mts#CrawlStop
-type CrawlSummary: build/index.d.mts#CrawlSummary
-Crawler: build/index.d.mts#Crawler
-type CrawlerOptions: build/index.d.mts#CrawlerOptions
-DAEMON_DEFAULTS: build/index.d.mts#DAEMON_DEFAULTS
-DAEMON_STATE_SCHEMA: build/index.d.mts#DAEMON_STATE_SCHEMA
-DAYS: build/hours.d.mts#DAYS
-DEADLINE_NOTE: build/index.d.mts#DEADLINE_NOTE
-DEFAULT_POLICY: build/politeness.d.mts#DEFAULT_POLICY
-DEFAULT_SECRET_PARAMS: build/index.d.mts#DEFAULT_SECRET_PARAMS
-DEFAULT_TOKEN: build/index.d.mts#DEFAULT_TOKEN
-DIFF_LIMITS: build/index.d.mts#DIFF_LIMITS
-DISCOVER_LIMITS: build/index.d.mts#DISCOVER_LIMITS
-type Daemon: build/index.d.mts#Daemon
-type DaemonDue: build/index.d.mts#DaemonDue
-type DaemonMcpHooks: build/index.d.mts#DaemonMcpHooks
-type DaemonMcpHost: build/index.d.mts#DaemonMcpHost
-type DaemonMcpOptions: build/index.d.mts#DaemonMcpOptions
-type DaemonMcpService: build/index.d.mts#DaemonMcpService
-type DaemonOptions: build/index.d.mts#DaemonOptions
-type DaemonState: build/index.d.mts#DaemonState
-type DaemonStatus: build/index.d.mts#DaemonStatus
-type DaemonTask: build/index.d.mts#DaemonTask
-type DaemonTick: build/index.d.mts#DaemonTick
-type DamagedLine: build/index.d.mts#DamagedLine
-type Day: build/hours.d.mts#Day
-type DiffHunk: build/index.d.mts#DiffHunk
-type DiffInput: build/index.d.mts#DiffInput
-type DiffLimits: build/index.d.mts#DiffLimits
-type DiffLine: build/index.d.mts#DiffLine
-type DiffOptions: build/index.d.mts#DiffOptions
-type DiffResult: build/index.d.mts#DiffResult
-type DiffSide: build/index.d.mts#DiffSide
-type DiffSummary: build/index.d.mts#DiffSummary
-type DigestOptions: build/index.d.mts#DigestOptions
-type DirectoryKey: build/index.d.mts#DirectoryKey
-type DiscoverOptions: build/index.d.mts#DiscoverOptions
-type DiscoverResult: build/index.d.mts#DiscoverResult
-type DiscoverRunOptions: build/index.d.mts#DiscoverRunOptions
-type DiscoverSource: build/index.d.mts#DiscoverSource
-type DiscoverStop: build/index.d.mts#DiscoverStop
-type DiscoveredUrl: build/index.d.mts#DiscoveredUrl
-type Doc: build/index.d.mts#Doc
-type DocDigest: build/index.d.mts#DocDigest
-DocIndex: build/index.d.mts#DocIndex
-type DocIndexOptions: build/index.d.mts#DocIndexOptions
-type DocInput: build/index.d.mts#DocInput
-type DocVersion: build/index.d.mts#DocVersion
-type Duration: build/index.d.mts#Duration
-type EgressOptions: build/index.d.mts#EgressOptions
-EgressRefused: build/index.d.mts#EgressRefused
-type EgressResolve: build/index.d.mts#EgressResolve
-type EmbedCallOptions: build/index.d.mts#EmbedCallOptions
-type EmbedOptions: build/index.d.mts#EmbedOptions
-type EmbedResult: build/index.d.mts#EmbedResult
-type EmbedStop: build/index.d.mts#EmbedStop
-type Embedder: build/index.d.mts#Embedder
-type EmbeddingModel: build/index.d.mts#EmbeddingModel
-type ExtractOptions: build/index.d.mts#ExtractOptions
-type ExtractResult: build/index.d.mts#ExtractResult
-type ExtractSource: build/index.d.mts#ExtractSource
-type ExtractSummary: build/index.d.mts#ExtractSummary
-type ExtractedDoc: build/index.d.mts#ExtractedDoc
-type Extractor: build/index.d.mts#Extractor
-Extractors: build/index.d.mts#Extractors
-FAST_RANK_SHARE: build/index.d.mts#FAST_RANK_SHARE
-FIELD_KINDS: build/index.d.mts#FIELD_KINDS
-type FeatureExtractor: build/index.d.mts#FeatureExtractor
-type FetchOptions: build/index.d.mts#FetchOptions
-type FetchOutcome: build/index.d.mts#FetchOutcome
-type FetchRequest: build/index.d.mts#FetchRequest
-type Fetched: build/index.d.mts#Fetched
-type FieldCandidate: build/index.d.mts#FieldCandidate
-type FieldCheck: build/index.d.mts#FieldCheck
-type FieldClaim: build/index.d.mts#FieldClaim
-type FieldKind: build/index.d.mts#FieldKind
-type FieldResult: build/index.d.mts#FieldResult
-type FieldSpan: build/index.d.mts#FieldSpan
-type FieldStatus: build/index.d.mts#FieldStatus
-type FieldsChecked: build/index.d.mts#FieldsChecked
-FileBlobStore: build/index.d.mts#FileBlobStore
-type FileBlobStoreOptions: build/index.d.mts#FileBlobStoreOptions
-type FindIndexOptions: build/index.d.mts#FindIndexOptions
-type FindOptions: build/index.d.mts#FindOptions
-type Found: build/index.d.mts#Found
-type FusedRank: build/index.d.mts#FusedRank
-HELD_BACK: build/index.d.mts#HELD_BACK
-HYBRID_DEFAULTS: build/index.d.mts#HYBRID_DEFAULTS
-type HostCounts: build/politeness.d.mts#HostCounts
-type HostResult: build/politeness.d.mts#HostResult
-type HostStateStore: build/politeness.d.mts#HostStateStore
-type HostStop: build/politeness.d.mts#HostStop
-type Hours: build/hours.d.mts#Hours
-type HoursComparison: build/hours.d.mts#HoursComparison
-type HybridCrawler: build/index.d.mts#HybridCrawler
-type HybridFindOptions: build/index.d.mts#HybridFindOptions
-type HybridOptions: build/index.d.mts#HybridOptions
-type HybridSearch: build/index.d.mts#HybridSearch
-type HybridSearchOptions: build/index.d.mts#HybridSearchOptions
-type IndexBuild: build/index.d.mts#IndexBuild
-type IndexCounts: build/index.d.mts#IndexCounts
-type Indexed: build/index.d.mts#Indexed
-type Interval: build/hours.d.mts#Interval
-type JsonRecord: build/index.d.mts#JsonRecord
-type JwkInput: build/index.d.mts#JwkInput
-KEY_DIRECTORY_PATH: build/index.d.mts#KEY_DIRECTORY_PATH
-KEY_DIRECTORY_TYPE: build/index.d.mts#KEY_DIRECTORY_TYPE
-type KeyDirectory: build/index.d.mts#KeyDirectory
-type KeyInput: build/index.d.mts#KeyInput
-type Latest: build/index.d.mts#Latest
-MemoryHostStateStore: build/politeness.d.mts#MemoryHostStateStore
-type MetaChange: build/index.d.mts#MetaChange
-type Money: build/index.d.mts#Money
-NO_EMBEDDER: build/index.d.mts#NO_EMBEDDER
-NO_OLLAMA: build/index.d.mts#NO_OLLAMA
-NO_PLAYWRIGHT: build/index.d.mts#NO_PLAYWRIGHT
-NO_TRANSFORMERS: build/index.d.mts#NO_TRANSFORMERS
-OLLAMA_MODELS: build/index.d.mts#OLLAMA_MODELS
-type OllamaEmbedderOptions: build/index.d.mts#OllamaEmbedderOptions
-type OpenOptions: build/index.d.mts#OpenOptions
-type OpenedCrawler: build/index.d.mts#OpenedCrawler
-type Outcome: build/classify.d.mts#Outcome
-PRODUCT_LIMITS: build/index.d.mts#PRODUCT_LIMITS
-type PageExtract: build/html.d.mts#PageExtract
-type PageLink: build/html.d.mts#PageLink
-type PageOptions: build/index.d.mts#PageOptions
-type PageResult: build/index.d.mts#PageResult
-type Passage: build/index.d.mts#Passage
-type PdfOptions: build/index.d.mts#PdfOptions
-type PdfText: build/index.d.mts#PdfText
-type PlaywrightRenderer: build/index.d.mts#PlaywrightRenderer
-type PolicyOptions: build/politeness.d.mts#PolicyOptions
-type PoliteCrawler: build/index.d.mts#PoliteCrawler
-type PolitenessPolicy: build/politeness.d.mts#PolitenessPolicy
-type Pooling: build/index.d.mts#Pooling
-type ProductOptions: build/index.d.mts#ProductOptions
-type ProductRead: build/index.d.mts#ProductRead
-type ProductResult: build/index.d.mts#ProductResult
-type ProductVariant: build/index.d.mts#ProductVariant
-type QuotaRecord: build/politeness.d.mts#QuotaRecord
-type QuotaStore: build/politeness.d.mts#QuotaStore
-RECIPE_LIMITS: build/index.d.mts#RECIPE_LIMITS
-RESERVED_RECIPES: build/index.d.mts#RESERVED_RECIPES
-type RankMode: build/index.d.mts#RankMode
-type RankOptions: build/index.d.mts#RankOptions
-type Ranked: build/index.d.mts#Ranked
-type ReadOptions: build/index.d.mts#ReadOptions
-type ReadResult: build/index.d.mts#ReadResult
-type ReadingIndex: build/index.d.mts#ReadingIndex
-type Recipe: build/index.d.mts#Recipe
-type RecipeCapture: build/index.d.mts#RecipeCapture
-type RecipeDefinition: build/index.d.mts#RecipeDefinition
-type RecipeDoc: build/index.d.mts#RecipeDoc
-type RecipeExtract: build/index.d.mts#RecipeExtract
-type RecipeRequest: build/index.d.mts#RecipeRequest
-type RecipeRequestOptions: build/index.d.mts#RecipeRequestOptions
-type RecipeResult: build/index.d.mts#RecipeResult
-type RecipeRunOptions: build/index.d.mts#RecipeRunOptions
-type RecipeTarget: build/index.d.mts#RecipeTarget
-type RecordInput: build/index.d.mts#RecordInput
-type RefusedReason: build/index.d.mts#RefusedReason
-type ReindexResult: build/index.d.mts#ReindexResult
-type RenderOptions: build/index.d.mts#RenderOptions
-RenderRefused: build/index.d.mts#RenderRefused
-type RenderRequest: build/index.d.mts#RenderRequest
-type Rendered: build/index.d.mts#Rendered
-type Renderer: build/index.d.mts#Renderer
-type RequestSigner: build/index.d.mts#RequestSigner
-type Robots: build/robots.d.mts#Robots
-type RobotsDecision: build/robots.d.mts#RobotsDecision
-type RobotsGroup: build/robots.d.mts#RobotsGroup
-type RobotsRule: build/robots.d.mts#RobotsRule
-type RobotsSignal: build/robots.d.mts#RobotsSignal
-type RuntimeOptions: build/index.d.mts#RuntimeOptions
-SITEMAP_LIMITS: build/index.d.mts#SITEMAP_LIMITS
-type ScanOptions: build/index.d.mts#ScanOptions
-type ScheduleOptions: build/index.d.mts#ScheduleOptions
-type ScheduleResult: build/index.d.mts#ScheduleResult
-type ScopeOptions: build/urls.d.mts#ScopeOptions
-type SearchOptions: build/index.d.mts#SearchOptions
-type SearchRank: build/index.d.mts#SearchRank
-type Signals: build/signals.d.mts#Signals
-type SignatureAgentType: build/index.d.mts#SignatureAgentType
-type SignatureCheck: build/index.d.mts#SignatureCheck
-type SignedRequest: build/index.d.mts#SignedRequest
-type SitemapEntry: build/index.d.mts#SitemapEntry
-type SitemapKind: build/index.d.mts#SitemapKind
-type SitemapLimits: build/index.d.mts#SitemapLimits
-type SitemapRead: build/index.d.mts#SitemapRead
-type SqliteHostStateOptions: build/index.d.mts#SqliteHostStateOptions
-SqliteHostStateStore: build/index.d.mts#SqliteHostStateStore
-type StoreRuntime: build/index.d.mts#StoreRuntime
-type StoredChunk: build/index.d.mts#StoredChunk
-TRANSFORMERS_MODELS: build/index.d.mts#TRANSFORMERS_MODELS
-type TextChunk: build/index.d.mts#TextChunk
-type TextDiff: build/index.d.mts#TextDiff
-type TransformersEmbedderOptions: build/index.d.mts#TransformersEmbedderOptions
-type TransformersModule: build/index.d.mts#TransformersModule
-type UrlPattern: build/index.d.mts#UrlPattern
-VALIDATOR_MEMO: build/politeness.d.mts#VALIDATOR_MEMO
-VECTORS_SCHEMA: build/index.d.mts#VECTORS_SCHEMA
-VENUE_LIMITS: build/index.d.mts#VENUE_LIMITS
-VERSION: build/index.d.mts#VERSION
-type ValidatorAnswer: build/politeness.d.mts#ValidatorAnswer
-type ValidatorLimits: build/politeness.d.mts#ValidatorLimits
-type ValidatorMemo: build/politeness.d.mts#ValidatorMemo
-type ValidatorReport: build/politeness.d.mts#ValidatorReport
-type ValidatorVerdict: build/politeness.d.mts#ValidatorVerdict
-type Variant: build/index.d.mts#Variant
-type VectorCounts: build/index.d.mts#VectorCounts
-type VectorHit: build/index.d.mts#VectorHit
-VectorStore: build/index.d.mts#VectorStore
-type VectorStoreOptions: build/index.d.mts#VectorStoreOptions
-type VectorWrite: build/index.d.mts#VectorWrite
-type VenueChoice: build/index.d.mts#VenueChoice
-type VenueLink: build/index.d.mts#VenueLink
-type VenueLocation: build/index.d.mts#VenueLocation
-type VenueOptions: build/index.d.mts#VenueOptions
-type VenueOsm: build/index.d.mts#VenueOsm
-type VenuePage: build/index.d.mts#VenuePage
-type VenueRead: build/index.d.mts#VenueRead
-type VenueReading: build/index.d.mts#VenueReading
-type VenueResult: build/index.d.mts#VenueResult
-type VenueSource: build/index.d.mts#VenueSource
-type Verified: build/index.d.mts#Verified
-type VerifyOptions: build/index.d.mts#VerifyOptions
-type VerifyResult: build/index.d.mts#VerifyResult
-type VersionAt: build/index.d.mts#VersionAt
-type VersionChoice: build/index.d.mts#VersionChoice
-type VersionText: build/index.d.mts#VersionText
-WATCH_LIMITS: build/index.d.mts#WATCH_LIMITS
-WATCH_SCHEMA: build/index.d.mts#WATCH_SCHEMA
-type WaczResult: build/index.d.mts#WaczResult
-type WarcResult: build/index.d.mts#WarcResult
-type WatchEntry: build/index.d.mts#WatchEntry
-type WatchEvent: build/index.d.mts#WatchEvent
-type WatchKind: build/index.d.mts#WatchKind
-type WatchList: build/index.d.mts#WatchList
-type WatchOptions: build/index.d.mts#WatchOptions
-type WatchPending: build/index.d.mts#WatchPending
-type WatchRescheduleOptions: build/index.d.mts#WatchRescheduleOptions
-type WatchRow: build/index.d.mts#WatchRow
-type WatchRun: build/index.d.mts#WatchRun
-type WatchRunOptions: build/index.d.mts#WatchRunOptions
-type WatchRunnerOptions: build/index.d.mts#WatchRunnerOptions
-type WatchSchedule: build/index.d.mts#WatchSchedule
-type WatchState: build/index.d.mts#WatchState
-type WatchStop: build/index.d.mts#WatchStop
-WatchStore: build/index.d.mts#WatchStore
-type WatchStoreOptions: build/index.d.mts#WatchStoreOptions
-type WatchSummary: build/index.d.mts#WatchSummary
-type WatchUpdate: build/index.d.mts#WatchUpdate
-type WebArchive: build/index.d.mts#WebArchive
-type WebBotAuthOptions: build/index.d.mts#WebBotAuthOptions
-type WebBotAuthSigner: build/index.d.mts#WebBotAuthSigner
-type Week: build/hours.d.mts#Week
-type WordPart: build/index.d.mts#WordPart
-archiveExtractor: build/index.d.mts#archiveExtractor
-archivedDocId: build/index.d.mts#archivedDocId
-bodyEncoding: build/text.d.mts#bodyEncoding
-browserMissing: build/index.d.mts#browserMissing
-cacheKeyOf: build/urls.d.mts#cacheKeyOf
-canonicalUrl: build/urls.d.mts#canonicalUrl
-captureBody: build/index.d.mts#captureBody
-catchUpIndex: build/index.d.mts#catchUpIndex
-changeCommand: build/index.d.mts#changeCommand
-checkFields: build/index.d.mts#checkFields
-chooseVenueReadings: build/index.d.mts#chooseVenueReadings
-chunkText: build/index.d.mts#chunkText
-chunkTokensOf: build/index.d.mts#chunkTokensOf
-compareHours: build/hours.d.mts#compareHours
-crawlSite: build/index.d.mts#crawlSite
-createHybridSearch: build/index.d.mts#createHybridSearch
-createRuntime: build/index.d.mts#createRuntime
-createWebBotAuthSigner: build/index.d.mts#createWebBotAuthSigner
-daemonStateFile: build/index.d.mts#daemonStateFile
-decide: build/robots.d.mts#decide
-decodeBody: build/text.d.mts#decodeBody
-defaultUserAgent: build/index.d.mts#defaultUserAgent
-defineRecipe: build/index.d.mts#defineRecipe
-describeWeek: build/hours.d.mts#describeWeek
-diffDocument: build/index.d.mts#diffDocument
-diffTexts: build/index.d.mts#diffTexts
-disagreements: build/hours.d.mts#disagreements
-discoverSite: build/index.d.mts#discoverSite
-durationMs: build/index.d.mts#durationMs
-egressLookup: build/index.d.mts#egressLookup
-estimateTokens: build/index.d.mts#estimateTokens
-exportWacz: build/index.d.mts#exportWacz
-exportWarc: build/index.d.mts#exportWarc
-extractDocument: build/index.d.mts#extractDocument
-extractPage: build/html.d.mts#extractPage
-feedDate: build/index.d.mts#feedDate
-fetchAndIndex: build/index.d.mts#fetchAndIndex
-fetchPage: build/index.d.mts#fetchPage
-findDocuments: build/index.d.mts#findDocuments
-formatDiff: build/index.d.mts#formatDiff
-fromCompact: build/hours.d.mts#fromCompact
-fromSchemaOrg: build/hours.d.mts#fromSchemaOrg
-fromText: build/hours.d.mts#fromText
-fuseRanks: build/index.d.mts#fuseRanks
-heldBackMeta: build/index.d.mts#heldBackMeta
-isHeldBack: build/index.d.mts#isHeldBack
-isLoopback: build/index.d.mts#isLoopback
-isMailbox: build/index.d.mts#isMailbox
-isPdf: build/index.d.mts#isPdf
-isoTime: build/index.d.mts#isoTime
-keyDirectory: build/index.d.mts#keyDirectory
-locate: build/index.d.mts#locate
-locationMatches: build/index.d.mts#locationMatches
-makeRecord: build/index.d.mts#makeRecord
-namesVenue: build/index.d.mts#namesVenue
-nextValidatorMemo: build/politeness.d.mts#nextValidatorMemo
-ollamaEmbedder: build/index.d.mts#ollamaEmbedder
-openCrawler: build/index.d.mts#openCrawler
-parseRobots: build/robots.d.mts#parseRobots
-pickProduct: build/index.d.mts#pickProduct
-pickVariant: build/index.d.mts#pickVariant
-playwrightRenderer: build/index.d.mts#playwrightRenderer
-productOf: build/index.d.mts#productOf
-rankHoursLinks: build/index.d.mts#rankHoursLinks
-readAmount: build/index.d.mts#readAmount
-readDaemonState: build/index.d.mts#readDaemonState
-readDocument: build/index.d.mts#readDocument
-readJson: build/index.d.mts#readJson
-readPdf: build/index.d.mts#readPdf
-readProduct: build/index.d.mts#readProduct
-readSitemap: build/index.d.mts#readSitemap
-readVenue: build/index.d.mts#readVenue
-realClock: build/politeness.d.mts#realClock
-recordOverride: build/index.d.mts#recordOverride
-registerRecipe: build/index.d.mts#registerRecipe
-reindex: build/index.d.mts#reindex
-runRecipe: build/index.d.mts#runRecipe
-runWatch: build/index.d.mts#runWatch
-scheduleWatches: build/index.d.mts#scheduleWatches
-siteOf: build/urls.d.mts#siteOf
-startDaemon: build/index.d.mts#startDaemon
-toHoursWeek: build/hours.d.mts#toHoursWeek
-transformersEmbedder: build/index.d.mts#transformersEmbedder
-typesOf: build/html.d.mts#typesOf
-unitVector: build/index.d.mts#unitVector
-venueReadingsOf: build/index.d.mts#venueReadingsOf
-verifyQuote: build/index.d.mts#verifyQuote
-verifySignature: build/index.d.mts#verifySignature
-versionAtTime: build/index.d.mts#versionAtTime
+ALLOW_ALL: .#ALLOW_ALL
+type AiInput: .#AiInput
+type ArchiveCounts: .#ArchiveCounts
+type ArchiveFilter: .#ArchiveFilter
+type ArchiveOptions: .#ArchiveOptions
+type ArchiveSource: .#ArchiveSource
+type Archived: .#Archived
+BOT_PAGE: .#BOT_PAGE
+type BlobStore: .#BlobStore
+CAPTURE_SCHEMA: .#CAPTURE_SCHEMA
+CHUNK_LIMITS: .#CHUNK_LIMITS
+CRAWL_LIMITS: .#CRAWL_LIMITS
+type CacheEntry: .#CacheEntry
+type CacheIndex: .#CacheIndex
+type CaptureFilter: .#CaptureFilter
+CaptureLog: .#CaptureLog
+type CaptureLogOptions: .#CaptureLogOptions
+type CapturePayload: .#CapturePayload
+type CaptureReader: .#CaptureReader
+type CaptureRecord: .#CaptureRecord
+type CaptureWriter: .#CaptureWriter
+type CatchUpResult: .#CatchUpResult
+type ChangeCommandOptions: .#ChangeCommandOptions
+type Changefreq: .#Changefreq
+type ChunkOptions: .#ChunkOptions
+type Clock: .#Clock
+type CrawlEvent: .#CrawlEvent
+type CrawlOptions: .#CrawlOptions
+type CrawlPage: .#CrawlPage
+type CrawlRun: .#CrawlRun
+type CrawlRunOptions: .#CrawlRunOptions
+type CrawlRuntime: .#CrawlRuntime
+type CrawlStop: .#CrawlStop
+type CrawlSummary: .#CrawlSummary
+Crawler: .#Crawler
+type CrawlerOptions: .#CrawlerOptions
+DAEMON_DEFAULTS: .#DAEMON_DEFAULTS
+DAEMON_STATE_SCHEMA: .#DAEMON_STATE_SCHEMA
+DAYS: .#DAYS
+DEADLINE_NOTE: .#DEADLINE_NOTE
+DEFAULT_POLICY: .#DEFAULT_POLICY
+DEFAULT_SECRET_PARAMS: .#DEFAULT_SECRET_PARAMS
+DEFAULT_TOKEN: .#DEFAULT_TOKEN
+DIFF_LIMITS: .#DIFF_LIMITS
+DISCOVER_LIMITS: .#DISCOVER_LIMITS
+type Daemon: .#Daemon
+type DaemonDue: .#DaemonDue
+type DaemonMcpHooks: .#DaemonMcpHooks
+type DaemonMcpHost: .#DaemonMcpHost
+type DaemonMcpOptions: .#DaemonMcpOptions
+type DaemonMcpService: .#DaemonMcpService
+type DaemonOptions: .#DaemonOptions
+type DaemonState: .#DaemonState
+type DaemonStatus: .#DaemonStatus
+type DaemonTask: .#DaemonTask
+type DaemonTick: .#DaemonTick
+type DamagedLine: .#DamagedLine
+type Day: .#Day
+type DiffHunk: .#DiffHunk
+type DiffInput: .#DiffInput
+type DiffLimits: .#DiffLimits
+type DiffLine: .#DiffLine
+type DiffOptions: .#DiffOptions
+type DiffResult: .#DiffResult
+type DiffSide: .#DiffSide
+type DiffSummary: .#DiffSummary
+type DigestOptions: .#DigestOptions
+type DirectoryKey: .#DirectoryKey
+type DiscoverOptions: .#DiscoverOptions
+type DiscoverResult: .#DiscoverResult
+type DiscoverRunOptions: .#DiscoverRunOptions
+type DiscoverSource: .#DiscoverSource
+type DiscoverStop: .#DiscoverStop
+type DiscoveredUrl: .#DiscoveredUrl
+type Doc: .#Doc
+type DocDigest: .#DocDigest
+DocIndex: .#DocIndex
+type DocIndexOptions: .#DocIndexOptions
+type DocInput: .#DocInput
+type DocVersion: .#DocVersion
+type Duration: .#Duration
+type EgressOptions: .#EgressOptions
+EgressRefused: .#EgressRefused
+type EgressResolve: .#EgressResolve
+type EmbedCallOptions: .#EmbedCallOptions
+type EmbedOptions: .#EmbedOptions
+type EmbedResult: .#EmbedResult
+type EmbedStop: .#EmbedStop
+type Embedder: .#Embedder
+type EmbeddingModel: .#EmbeddingModel
+type ExtractOptions: .#ExtractOptions
+type ExtractResult: .#ExtractResult
+type ExtractSource: .#ExtractSource
+type ExtractSummary: .#ExtractSummary
+type ExtractedDoc: .#ExtractedDoc
+type Extractor: .#Extractor
+Extractors: .#Extractors
+FAST_RANK_SHARE: .#FAST_RANK_SHARE
+FIELD_KINDS: .#FIELD_KINDS
+type FeatureExtractor: .#FeatureExtractor
+type FetchOptions: .#FetchOptions
+type FetchOutcome: .#FetchOutcome
+type FetchRequest: .#FetchRequest
+type Fetched: .#Fetched
+type FieldCandidate: .#FieldCandidate
+type FieldCheck: .#FieldCheck
+type FieldClaim: .#FieldClaim
+type FieldKind: .#FieldKind
+type FieldResult: .#FieldResult
+type FieldSpan: .#FieldSpan
+type FieldStatus: .#FieldStatus
+type FieldsChecked: .#FieldsChecked
+FileBlobStore: .#FileBlobStore
+type FileBlobStoreOptions: .#FileBlobStoreOptions
+type FindIndexOptions: .#FindIndexOptions
+type FindOptions: .#FindOptions
+type Found: .#Found
+type FusedRank: .#FusedRank
+HELD_BACK: .#HELD_BACK
+HYBRID_DEFAULTS: .#HYBRID_DEFAULTS
+type HostCounts: .#HostCounts
+type HostResult: .#HostResult
+type HostStateStore: .#HostStateStore
+type HostStop: .#HostStop
+type Hours: .#Hours
+type HoursComparison: .#HoursComparison
+type HybridCrawler: .#HybridCrawler
+type HybridFindOptions: .#HybridFindOptions
+type HybridOptions: .#HybridOptions
+type HybridSearch: .#HybridSearch
+type HybridSearchOptions: .#HybridSearchOptions
+type IndexBuild: .#IndexBuild
+type IndexCounts: .#IndexCounts
+type Indexed: .#Indexed
+type Interval: .#Interval
+type JsonRecord: .#JsonRecord
+type JwkInput: .#JwkInput
+KEY_DIRECTORY_PATH: .#KEY_DIRECTORY_PATH
+KEY_DIRECTORY_TYPE: .#KEY_DIRECTORY_TYPE
+type KeyDirectory: .#KeyDirectory
+type KeyInput: .#KeyInput
+type Latest: .#Latest
+MemoryHostStateStore: .#MemoryHostStateStore
+type MetaChange: .#MetaChange
+type Money: .#Money
+NO_EMBEDDER: .#NO_EMBEDDER
+NO_OLLAMA: .#NO_OLLAMA
+NO_PLAYWRIGHT: .#NO_PLAYWRIGHT
+NO_TRANSFORMERS: .#NO_TRANSFORMERS
+OLLAMA_MODELS: .#OLLAMA_MODELS
+type OllamaEmbedderOptions: .#OllamaEmbedderOptions
+type OpenOptions: .#OpenOptions
+type OpenedCrawler: .#OpenedCrawler
+type Outcome: .#Outcome
+PRODUCT_LIMITS: .#PRODUCT_LIMITS
+type PageExtract: .#PageExtract
+type PageLink: .#PageLink
+type PageOptions: .#PageOptions
+type PageResult: .#PageResult
+type Passage: .#Passage
+type PdfOptions: .#PdfOptions
+type PdfText: .#PdfText
+type PlaywrightRenderer: .#PlaywrightRenderer
+type PolicyOptions: .#PolicyOptions
+type PoliteCrawler: .#PoliteCrawler
+type PolitenessPolicy: .#PolitenessPolicy
+type Pooling: .#Pooling
+type ProductOptions: .#ProductOptions
+type ProductRead: .#ProductRead
+type ProductResult: .#ProductResult
+type ProductVariant: .#ProductVariant
+type QuotaRecord: .#QuotaRecord
+type QuotaStore: .#QuotaStore
+RECIPE_LIMITS: .#RECIPE_LIMITS
+RESERVED_RECIPES: .#RESERVED_RECIPES
+type RankMode: .#RankMode
+type RankOptions: .#RankOptions
+type Ranked: .#Ranked
+type ReadOptions: .#ReadOptions
+type ReadResult: .#ReadResult
+type ReadingIndex: .#ReadingIndex
+type Recipe: .#Recipe
+type RecipeCapture: .#RecipeCapture
+type RecipeDefinition: .#RecipeDefinition
+type RecipeDoc: .#RecipeDoc
+type RecipeExtract: .#RecipeExtract
+type RecipeRequest: .#RecipeRequest
+type RecipeRequestOptions: .#RecipeRequestOptions
+type RecipeResult: .#RecipeResult
+type RecipeRunOptions: .#RecipeRunOptions
+type RecipeTarget: .#RecipeTarget
+type RecordInput: .#RecordInput
+type RefusedReason: .#RefusedReason
+type ReindexResult: .#ReindexResult
+type RenderOptions: .#RenderOptions
+RenderRefused: .#RenderRefused
+type RenderRequest: .#RenderRequest
+type Rendered: .#Rendered
+type Renderer: .#Renderer
+type RequestSigner: .#RequestSigner
+type Robots: .#Robots
+type RobotsDecision: .#RobotsDecision
+type RobotsGroup: .#RobotsGroup
+type RobotsRule: .#RobotsRule
+type RobotsSignal: .#RobotsSignal
+type RuntimeOptions: .#RuntimeOptions
+SITEMAP_LIMITS: .#SITEMAP_LIMITS
+type ScanOptions: .#ScanOptions
+type ScheduleOptions: .#ScheduleOptions
+type ScheduleResult: .#ScheduleResult
+type ScopeOptions: .#ScopeOptions
+type SearchOptions: .#SearchOptions
+type SearchRank: .#SearchRank
+type Signals: .#Signals
+type SignatureAgentType: .#SignatureAgentType
+type SignatureCheck: .#SignatureCheck
+type SignedRequest: .#SignedRequest
+type SitemapEntry: .#SitemapEntry
+type SitemapKind: .#SitemapKind
+type SitemapLimits: .#SitemapLimits
+type SitemapRead: .#SitemapRead
+type SqliteHostStateOptions: .#SqliteHostStateOptions
+SqliteHostStateStore: .#SqliteHostStateStore
+type StoreRuntime: .#StoreRuntime
+type StoredChunk: .#StoredChunk
+TRANSFORMERS_MODELS: .#TRANSFORMERS_MODELS
+type TextChunk: .#TextChunk
+type TextDiff: .#TextDiff
+type TransformersEmbedderOptions: .#TransformersEmbedderOptions
+type TransformersModule: .#TransformersModule
+type UrlPattern: .#UrlPattern
+VALIDATOR_MEMO: .#VALIDATOR_MEMO
+VECTORS_SCHEMA: .#VECTORS_SCHEMA
+VENUE_LIMITS: .#VENUE_LIMITS
+VERSION: .#VERSION
+type ValidatorAnswer: .#ValidatorAnswer
+type ValidatorLimits: .#ValidatorLimits
+type ValidatorMemo: .#ValidatorMemo
+type ValidatorReport: .#ValidatorReport
+type ValidatorVerdict: .#ValidatorVerdict
+type Variant: .#Variant
+type VectorCounts: .#VectorCounts
+type VectorHit: .#VectorHit
+VectorStore: .#VectorStore
+type VectorStoreOptions: .#VectorStoreOptions
+type VectorWrite: .#VectorWrite
+type VenueChoice: .#VenueChoice
+type VenueLink: .#VenueLink
+type VenueLocation: .#VenueLocation
+type VenueOptions: .#VenueOptions
+type VenueOsm: .#VenueOsm
+type VenuePage: .#VenuePage
+type VenueRead: .#VenueRead
+type VenueReading: .#VenueReading
+type VenueResult: .#VenueResult
+type VenueSource: .#VenueSource
+type Verified: .#Verified
+type VerifyOptions: .#VerifyOptions
+type VerifyResult: .#VerifyResult
+type VersionAt: .#VersionAt
+type VersionChoice: .#VersionChoice
+type VersionText: .#VersionText
+WATCH_LIMITS: .#WATCH_LIMITS
+WATCH_SCHEMA: .#WATCH_SCHEMA
+type WaczResult: .#WaczResult
+type WarcResult: .#WarcResult
+type WatchEntry: .#WatchEntry
+type WatchEvent: .#WatchEvent
+type WatchKind: .#WatchKind
+type WatchList: .#WatchList
+type WatchOptions: .#WatchOptions
+type WatchPending: .#WatchPending
+type WatchRescheduleOptions: .#WatchRescheduleOptions
+type WatchRow: .#WatchRow
+type WatchRun: .#WatchRun
+type WatchRunOptions: .#WatchRunOptions
+type WatchRunnerOptions: .#WatchRunnerOptions
+type WatchSchedule: .#WatchSchedule
+type WatchState: .#WatchState
+type WatchStop: .#WatchStop
+WatchStore: .#WatchStore
+type WatchStoreOptions: .#WatchStoreOptions
+type WatchSummary: .#WatchSummary
+type WatchUpdate: .#WatchUpdate
+type WebArchive: .#WebArchive
+type WebBotAuthOptions: .#WebBotAuthOptions
+type WebBotAuthSigner: .#WebBotAuthSigner
+type Week: .#Week
+type WordPart: .#WordPart
+archiveExtractor: .#archiveExtractor
+archivedDocId: .#archivedDocId
+bodyEncoding: .#bodyEncoding
+browserMissing: .#browserMissing
+cacheKeyOf: .#cacheKeyOf
+canonicalUrl: .#canonicalUrl
+captureBody: .#captureBody
+catchUpIndex: .#catchUpIndex
+changeCommand: .#changeCommand
+checkFields: .#checkFields
+chooseVenueReadings: .#chooseVenueReadings
+chunkText: .#chunkText
+chunkTokensOf: .#chunkTokensOf
+compareHours: .#compareHours
+crawlSite: .#crawlSite
+createHybridSearch: .#createHybridSearch
+createRuntime: .#createRuntime
+createWebBotAuthSigner: .#createWebBotAuthSigner
+daemonStateFile: .#daemonStateFile
+decide: .#decide
+decodeBody: .#decodeBody
+defaultUserAgent: .#defaultUserAgent
+defineRecipe: .#defineRecipe
+describeWeek: .#describeWeek
+diffDocument: .#diffDocument
+diffTexts: .#diffTexts
+disagreements: .#disagreements
+discoverSite: .#discoverSite
+durationMs: .#durationMs
+egressLookup: .#egressLookup
+estimateTokens: .#estimateTokens
+exportWacz: .#exportWacz
+exportWarc: .#exportWarc
+extractDocument: .#extractDocument
+extractPage: .#extractPage
+feedDate: .#feedDate
+fetchAndIndex: .#fetchAndIndex
+fetchPage: .#fetchPage
+findDocuments: .#findDocuments
+formatDiff: .#formatDiff
+fromCompact: .#fromCompact
+fromSchemaOrg: .#fromSchemaOrg
+fromText: .#fromText
+fuseRanks: .#fuseRanks
+heldBackMeta: .#heldBackMeta
+isHeldBack: .#isHeldBack
+isLoopback: .#isLoopback
+isMailbox: .#isMailbox
+isPdf: .#isPdf
+isoTime: .#isoTime
+keyDirectory: .#keyDirectory
+locate: .#locate
+locationMatches: .#locationMatches
+makeRecord: .#makeRecord
+namesVenue: .#namesVenue
+nextValidatorMemo: .#nextValidatorMemo
+ollamaEmbedder: .#ollamaEmbedder
+openCrawler: .#openCrawler
+parseRobots: .#parseRobots
+pickProduct: .#pickProduct
+pickVariant: .#pickVariant
+playwrightRenderer: .#playwrightRenderer
+productOf: .#productOf
+rankHoursLinks: .#rankHoursLinks
+readAmount: .#readAmount
+readDaemonState: .#readDaemonState
+readDocument: .#readDocument
+readJson: .#readJson
+readPdf: .#readPdf
+readProduct: .#readProduct
+readSitemap: .#readSitemap
+readVenue: .#readVenue
+realClock: .#realClock
+recordOverride: .#recordOverride
+registerRecipe: .#registerRecipe
+reindex: .#reindex
+runRecipe: .#runRecipe
+runWatch: .#runWatch
+scheduleWatches: .#scheduleWatches
+siteOf: .#siteOf
+startDaemon: .#startDaemon
+toHoursWeek: .#toHoursWeek
+transformersEmbedder: .#transformersEmbedder
+typesOf: .#typesOf
+unitVector: .#unitVector
+venueReadingsOf: .#venueReadingsOf
+verifyQuote: .#verifyQuote
+verifySignature: .#verifySignature
+versionAtTime: .#versionAtTime
 
 ## ./robots (build/robots.d.mts): names
 
-ALLOW_ALL: build/robots.d.mts#ALLOW_ALL
-DISALLOW_ALL: build/robots.d.mts#DISALLOW_ALL
-HTML_ROBOTS: build/robots.d.mts#HTML_ROBOTS
-ROBOTS_MAX_BYTES: build/robots.d.mts#ROBOTS_MAX_BYTES
-Robots: build/robots.d.mts#Robots
-RobotsDecision: build/robots.d.mts#RobotsDecision
-RobotsGroup: build/robots.d.mts#RobotsGroup
-RobotsRule: build/robots.d.mts#RobotsRule
-RobotsSignal: build/robots.d.mts#RobotsSignal
-decide: build/robots.d.mts#decide
-isHtmlRobots: build/robots.d.mts#isHtmlRobots
-isProductToken: build/robots.d.mts#isProductToken
-matchesPattern: build/robots.d.mts#matchesPattern
-normalizePath: build/robots.d.mts#normalizePath
-parseRobots: build/robots.d.mts#parseRobots
-productToken: build/robots.d.mts#productToken
-robotsFromResponse: build/robots.d.mts#robotsFromResponse
-robotsFromStatus: build/robots.d.mts#robotsFromStatus
-signalsFor: build/robots.d.mts#signalsFor
-unreachableRobots: build/robots.d.mts#unreachableRobots
+ALLOW_ALL: .#ALLOW_ALL
+DISALLOW_ALL: ./robots#DISALLOW_ALL
+HTML_ROBOTS: ./robots#HTML_ROBOTS
+ROBOTS_MAX_BYTES: ./robots#ROBOTS_MAX_BYTES
+Robots: .#Robots
+RobotsDecision: .#RobotsDecision
+RobotsGroup: .#RobotsGroup
+RobotsRule: .#RobotsRule
+RobotsSignal: .#RobotsSignal
+decide: .#decide
+isHtmlRobots: ./robots#isHtmlRobots
+isProductToken: ./robots#isProductToken
+matchesPattern: ./robots#matchesPattern
+normalizePath: ./robots#normalizePath
+parseRobots: .#parseRobots
+productToken: ./robots#productToken
+robotsFromResponse: ./robots#robotsFromResponse
+robotsFromStatus: ./robots#robotsFromStatus
+signalsFor: ./robots#signalsFor
+unreachableRobots: ./robots#unreachableRobots
 
 ## ./hours (build/hours.d.mts): names
 
-DAYS: build/hours.d.mts#DAYS
-Day: build/hours.d.mts#Day
-Hours: build/hours.d.mts#Hours
-HoursComparison: build/hours.d.mts#HoursComparison
-Interval: build/hours.d.mts#Interval
-Week: build/hours.d.mts#Week
-compareHours: build/hours.d.mts#compareHours
-dayRange: build/hours.d.mts#dayRange
-describeWeek: build/hours.d.mts#describeWeek
-disagreements: build/hours.d.mts#disagreements
-fromCompact: build/hours.d.mts#fromCompact
-fromSchemaOrg: build/hours.d.mts#fromSchemaOrg
-fromText: build/hours.d.mts#fromText
-readRange: build/hours.d.mts#readRange
-toHoursWeek: build/hours.d.mts#toHoursWeek
+DAYS: .#DAYS
+Day: .#Day
+Hours: .#Hours
+HoursComparison: .#HoursComparison
+Interval: .#Interval
+Week: .#Week
+compareHours: .#compareHours
+dayRange: ./hours#dayRange
+describeWeek: .#describeWeek
+disagreements: .#disagreements
+fromCompact: .#fromCompact
+fromSchemaOrg: .#fromSchemaOrg
+fromText: .#fromText
+readRange: ./hours#readRange
+toHoursWeek: .#toHoursWeek
 
 ## ./html (build/html.d.mts): names
 
-DomNode: build/html.d.mts#DomNode
-PageExtract: build/html.d.mts#PageExtract
-PageLink: build/html.d.mts#PageLink
-bodyEncoding: build/text.d.mts#bodyEncoding
-canonicalUrl: build/urls.d.mts#canonicalUrl
-decodeBody: build/text.d.mts#decodeBody
-extractPage: build/html.d.mts#extractPage
-readJsonLd: build/html.d.mts#readJsonLd
-typesOf: build/html.d.mts#typesOf
-visibleText: build/html.d.mts#visibleText
+DomNode: ./html#DomNode
+PageExtract: .#PageExtract
+PageLink: .#PageLink
+bodyEncoding: .#bodyEncoding
+canonicalUrl: .#canonicalUrl
+decodeBody: .#decodeBody
+extractPage: .#extractPage
+readJsonLd: ./html#readJsonLd
+typesOf: .#typesOf
+visibleText: ./html#visibleText
 
 ## ./classify (build/classify.d.mts): names
 
-Classified: build/classify.d.mts#Classified
-Outcome: build/classify.d.mts#Outcome
-STOPS_HOST: build/classify.d.mts#STOPS_HOST
-classify: build/classify.d.mts#classify
-isClientError: build/classify.d.mts#isClientError
-parseHttpDate: build/classify.d.mts#parseHttpDate
-parseRetryAfter: build/classify.d.mts#parseRetryAfter
+Classified: ./classify#Classified
+Outcome: .#Outcome
+STOPS_HOST: ./classify#STOPS_HOST
+classify: ./classify#classify
+isClientError: ./classify#isClientError
+parseHttpDate: ./classify#parseHttpDate
+parseRetryAfter: ./classify#parseRetryAfter
 
 ## ./politeness (build/politeness.d.mts): names
 
-Clock: build/politeness.d.mts#Clock
-DEFAULT_POLICY: build/politeness.d.mts#DEFAULT_POLICY
-HostCounts: build/politeness.d.mts#HostCounts
-HostResult: build/politeness.d.mts#HostResult
-HostScheduler: build/politeness.d.mts#HostScheduler
-HostStateStore: build/politeness.d.mts#HostStateStore
-HostStop: build/politeness.d.mts#HostStop
-HostStopped: build/politeness.d.mts#HostStopped
-MAX_STOP_MS: build/politeness.d.mts#MAX_STOP_MS
-MemoryHostStateStore: build/politeness.d.mts#MemoryHostStateStore
-Paced: build/politeness.d.mts#Paced
-PolicyOptions: build/politeness.d.mts#PolicyOptions
-PolitenessPolicy: build/politeness.d.mts#PolitenessPolicy
-QuotaRecord: build/politeness.d.mts#QuotaRecord
-QuotaStore: build/politeness.d.mts#QuotaStore
-Rest: build/politeness.d.mts#Rest
-RestInput: build/politeness.d.mts#RestInput
-SchedulerOptions: build/politeness.d.mts#SchedulerOptions
-VALIDATOR_MEMO: build/politeness.d.mts#VALIDATOR_MEMO
-ValidatorAnswer: build/politeness.d.mts#ValidatorAnswer
-ValidatorLimits: build/politeness.d.mts#ValidatorLimits
-ValidatorMemo: build/politeness.d.mts#ValidatorMemo
-ValidatorReport: build/politeness.d.mts#ValidatorReport
-ValidatorVerdict: build/politeness.d.mts#ValidatorVerdict
-backoffMs: build/politeness.d.mts#backoffMs
-checkPolicy: build/politeness.d.mts#checkPolicy
-equalJitterMs: build/politeness.d.mts#equalJitterMs
-nextValidatorMemo: build/politeness.d.mts#nextValidatorMemo
-policyFor: build/politeness.d.mts#policyFor
-realClock: build/politeness.d.mts#realClock
-restAfter: build/politeness.d.mts#restAfter
-validatorsToSend: build/politeness.d.mts#validatorsToSend
+Clock: .#Clock
+DEFAULT_POLICY: .#DEFAULT_POLICY
+HostCounts: .#HostCounts
+HostResult: .#HostResult
+HostScheduler: ./politeness#HostScheduler
+HostStateStore: .#HostStateStore
+HostStop: .#HostStop
+HostStopped: ./politeness#HostStopped
+MAX_STOP_MS: ./politeness#MAX_STOP_MS
+MemoryHostStateStore: .#MemoryHostStateStore
+Paced: ./politeness#Paced
+PolicyOptions: .#PolicyOptions
+PolitenessPolicy: .#PolitenessPolicy
+QuotaRecord: .#QuotaRecord
+QuotaStore: .#QuotaStore
+Rest: ./politeness#Rest
+RestInput: ./politeness#RestInput
+SchedulerOptions: ./politeness#SchedulerOptions
+VALIDATOR_MEMO: .#VALIDATOR_MEMO
+ValidatorAnswer: .#ValidatorAnswer
+ValidatorLimits: .#ValidatorLimits
+ValidatorMemo: .#ValidatorMemo
+ValidatorReport: .#ValidatorReport
+ValidatorVerdict: .#ValidatorVerdict
+backoffMs: ./politeness#backoffMs
+checkPolicy: ./politeness#checkPolicy
+equalJitterMs: ./politeness#equalJitterMs
+nextValidatorMemo: .#nextValidatorMemo
+policyFor: ./politeness#policyFor
+realClock: .#realClock
+restAfter: ./politeness#restAfter
+validatorsToSend: ./politeness#validatorsToSend
 
 ## ./signals (build/signals.d.mts): names
 
-AiInput: build/signals.d.mts#AiInput
-NO_SIGNALS: build/signals.d.mts#NO_SIGNALS
-Signals: build/signals.d.mts#Signals
-metaSignals: build/signals.d.mts#metaSignals
-readSignals: build/signals.d.mts#readSignals
+AiInput: .#AiInput
+NO_SIGNALS: ./signals#NO_SIGNALS
+Signals: .#Signals
+metaSignals: ./signals#metaSignals
+readSignals: ./signals#readSignals
 
 ## ./urls (build/urls.d.mts): names
 
-ScopeOptions: build/urls.d.mts#ScopeOptions
-cacheKeyOf: build/urls.d.mts#cacheKeyOf
-canonicalUrl: build/urls.d.mts#canonicalUrl
-scopeTest: build/urls.d.mts#scopeTest
-siteOf: build/urls.d.mts#siteOf
+ScopeOptions: .#ScopeOptions
+cacheKeyOf: .#cacheKeyOf
+canonicalUrl: .#canonicalUrl
+scopeTest: ./urls#scopeTest
+siteOf: .#siteOf
 
 ## ./text (build/text.d.mts): names
 
-bodyEncoding: build/text.d.mts#bodyEncoding
-decodeBody: build/text.d.mts#decodeBody
+bodyEncoding: .#bodyEncoding
+decodeBody: .#decodeBody
 
 ## ./api (build/api.d.mts): names
 
-API_MAX_BYTES: build/api.d.mts#API_MAX_BYTES
-API_TIMEOUT_MS: build/api.d.mts#API_TIMEOUT_MS
-Answer: build/api.d.mts#Answer
-ApiError: build/api.d.mts#ApiError
-ApiScheduler: build/api.d.mts#ApiScheduler
-BodyLimitError: build/api.d.mts#BodyLimitError
-type Classified: build/classify.d.mts#Classified
-Condition: build/api.d.mts#Condition
-Conditions: build/api.d.mts#Conditions
-Exchange: build/api.d.mts#Exchange
-FetchLike: build/api.d.mts#FetchLike
-FetchTransportOptions: build/api.d.mts#FetchTransportOptions
-Grant: build/api.d.mts#Grant
-type HostCounts: build/politeness.d.mts#HostCounts
-type HostReaction: build/api.d.mts#HostReaction
-type HostResult: build/politeness.d.mts#HostResult
-type HostStateStore: build/politeness.d.mts#HostStateStore
-type HostStop: build/politeness.d.mts#HostStop
-KEPT_BODY_MAX: build/api.d.mts#KEPT_BODY_MAX
-KEPT_HEADERS: build/api.d.mts#KEPT_HEADERS
-KEPT_SEAL_FORMAT: build/api.d.mts#KEPT_SEAL_FORMAT
-KEPT_SEAL_SECRET_MIN: build/api.d.mts#KEPT_SEAL_SECRET_MIN
-KEPT_STATUSES: build/api.d.mts#KEPT_STATUSES
-type KeepOptions: build/api.d.mts#KeepOptions
-type Kept: build/api.d.mts#Kept
-type KeptAnswer: build/api.d.mts#KeptAnswer
-type KeptMemory: build/api.d.mts#KeptMemory
-type KeptReplies: build/api.d.mts#KeptReplies
-type KeptReply: build/api.d.mts#KeptReply
-type KeptStore: build/api.d.mts#KeptStore
-LINK_MAX_HOPS: build/api.d.mts#LINK_MAX_HOPS
-type LinkCheck: build/api.d.mts#LinkCheck
-type LinkResult: build/api.d.mts#LinkResult
-type LinkVerdict: build/api.d.mts#LinkVerdict
-type OpenedKept: build/api.d.mts#OpenedKept
-type Outcome: build/classify.d.mts#Outcome
-type OutcomeFacts: build/api.d.mts#OutcomeFacts
-Pace: build/api.d.mts#Pace
-type Paced: build/politeness.d.mts#Paced
-type PolicyOptions: build/politeness.d.mts#PolicyOptions
-type PolitenessPolicy: build/politeness.d.mts#PolitenessPolicy
-Polled: build/api.d.mts#Polled
-type Quota: build/api.d.mts#Quota
-QuotaError: build/api.d.mts#QuotaError
-type QuotaGate: build/api.d.mts#QuotaGate
-type QuotaGateOptions: build/api.d.mts#QuotaGateOptions
-type QuotaHeaders: build/api.d.mts#QuotaHeaders
-type QuotaReading: build/api.d.mts#QuotaReading
-type QuotaRecord: build/politeness.d.mts#QuotaRecord
-type QuotaState: build/api.d.mts#QuotaState
-type QuotaStore: build/politeness.d.mts#QuotaStore
-type QuotaWindow: build/api.d.mts#QuotaWindow
-type ReactionContext: build/api.d.mts#ReactionContext
-Redact: build/api.d.mts#Redact
-Reply: build/api.d.mts#Reply
-Resend: build/api.d.mts#Resend
-type SealOptions: build/api.d.mts#SealOptions
-Send: build/api.d.mts#Send
-type SigV4Credentials: build/api.d.mts#SigV4Credentials
-type SigV4Request: build/api.d.mts#SigV4Request
-type SigV4Signed: build/api.d.mts#SigV4Signed
-Signal: build/api.d.mts#Signal
-type SignedFetchOptions: build/api.d.mts#SignedFetchOptions
-TOKEN_MARGIN_MS: build/api.d.mts#TOKEN_MARGIN_MS
-Tokens: build/api.d.mts#Tokens
-Transport: build/api.d.mts#Transport
-UNSIGNED_PAYLOAD: build/api.d.mts#UNSIGNED_PAYLOAD
-type ValidatorAnswer: build/politeness.d.mts#ValidatorAnswer
-type ValidatorMemo: build/politeness.d.mts#ValidatorMemo
-type ValidatorReport: build/politeness.d.mts#ValidatorReport
-type ValidatorVerdict: build/politeness.d.mts#ValidatorVerdict
-type WithQuotaOptions: build/api.d.mts#WithQuotaOptions
-checkLink: build/api.d.mts#checkLink
-fetchTransport: build/api.d.mts#fetchTransport
-freshUntil: build/api.d.mts#freshUntil
-hasValidator: build/api.d.mts#hasValidator
-isApiError: build/api.d.mts#isApiError
-isQuotaError: build/api.d.mts#isQuotaError
-isTextType: build/api.d.mts#isTextType
-keepAnswer: build/api.d.mts#keepAnswer
-keptFetch: build/api.d.mts#keptFetch
-keptKey: build/api.d.mts#keptKey
-keptReplies: build/api.d.mts#keptReplies
-keptRequestHeaders: build/api.d.mts#keptRequestHeaders
-keptStore: build/api.d.mts#keptStore
-memoryQuotaStore: build/api.d.mts#memoryQuotaStore
-openKept: build/api.d.mts#openKept
-outcomeResult: build/api.d.mts#outcomeResult
-payloadHash: build/api.d.mts#payloadHash
-poll: build/api.d.mts#poll
-quotaGate: build/api.d.mts#quotaGate
-reactToOutcome: build/api.d.mts#reactToOutcome
-readGrant: build/api.d.mts#readGrant
-readKept: build/api.d.mts#readKept
-readQuotaHeaders: build/api.d.mts#readQuotaHeaders
-sealKept: build/api.d.mts#sealKept
-send: build/api.d.mts#send
-sendWithToken: build/api.d.mts#sendWithToken
-sigV4Encode: build/api.d.mts#sigV4Encode
-signSigV4: build/api.d.mts#signSigV4
-signedFetch: build/api.d.mts#signedFetch
-statusLine: build/api.d.mts#statusLine
-tokenStore: build/api.d.mts#tokenStore
-withQuota: build/api.d.mts#withQuota
+API_MAX_BYTES: ./api#API_MAX_BYTES
+API_TIMEOUT_MS: ./api#API_TIMEOUT_MS
+Answer: ./api#Answer
+ApiError: ./api#ApiError
+ApiScheduler: ./api#ApiScheduler
+BodyLimitError: ./api#BodyLimitError
+type Classified: ./classify#Classified
+Condition: ./api#Condition
+Conditions: ./api#Conditions
+Exchange: ./api#Exchange
+FetchLike: ./api#FetchLike
+FetchTransportOptions: ./api#FetchTransportOptions
+Grant: ./api#Grant
+type HostCounts: .#HostCounts
+type HostReaction: ./api#HostReaction
+type HostResult: .#HostResult
+type HostStateStore: .#HostStateStore
+type HostStop: .#HostStop
+KEPT_BODY_MAX: ./api#KEPT_BODY_MAX
+KEPT_HEADERS: ./api#KEPT_HEADERS
+KEPT_SEAL_FORMAT: ./api#KEPT_SEAL_FORMAT
+KEPT_SEAL_SECRET_MIN: ./api#KEPT_SEAL_SECRET_MIN
+KEPT_STATUSES: ./api#KEPT_STATUSES
+type KeepOptions: ./api#KeepOptions
+type Kept: ./api#Kept
+type KeptAnswer: ./api#KeptAnswer
+type KeptMemory: ./api#KeptMemory
+type KeptReplies: ./api#KeptReplies
+type KeptReply: ./api#KeptReply
+type KeptStore: ./api#KeptStore
+LINK_MAX_HOPS: ./api#LINK_MAX_HOPS
+type LinkCheck: ./api#LinkCheck
+type LinkResult: ./api#LinkResult
+type LinkVerdict: ./api#LinkVerdict
+type OpenedKept: ./api#OpenedKept
+type Outcome: .#Outcome
+type OutcomeFacts: ./api#OutcomeFacts
+Pace: ./api#Pace
+type Paced: ./politeness#Paced
+type PolicyOptions: .#PolicyOptions
+type PolitenessPolicy: .#PolitenessPolicy
+Polled: ./api#Polled
+type Quota: ./api#Quota
+QuotaError: ./api#QuotaError
+type QuotaGate: ./api#QuotaGate
+type QuotaGateOptions: ./api#QuotaGateOptions
+type QuotaHeaders: ./api#QuotaHeaders
+type QuotaReading: ./api#QuotaReading
+type QuotaRecord: .#QuotaRecord
+type QuotaState: ./api#QuotaState
+type QuotaStore: .#QuotaStore
+type QuotaWindow: ./api#QuotaWindow
+type ReactionContext: ./api#ReactionContext
+Redact: ./api#Redact
+Reply: ./api#Reply
+Resend: ./api#Resend
+type SealOptions: ./api#SealOptions
+Send: ./api#Send
+type SigV4Credentials: ./api#SigV4Credentials
+type SigV4Request: ./api#SigV4Request
+type SigV4Signed: ./api#SigV4Signed
+Signal: ./api#Signal
+type SignedFetchOptions: ./api#SignedFetchOptions
+TOKEN_MARGIN_MS: ./api#TOKEN_MARGIN_MS
+Tokens: ./api#Tokens
+Transport: ./api#Transport
+UNSIGNED_PAYLOAD: ./api#UNSIGNED_PAYLOAD
+type ValidatorAnswer: .#ValidatorAnswer
+type ValidatorMemo: .#ValidatorMemo
+type ValidatorReport: .#ValidatorReport
+type ValidatorVerdict: .#ValidatorVerdict
+type WithQuotaOptions: ./api#WithQuotaOptions
+checkLink: ./api#checkLink
+fetchTransport: ./api#fetchTransport
+freshUntil: ./api#freshUntil
+hasValidator: ./api#hasValidator
+isApiError: ./api#isApiError
+isQuotaError: ./api#isQuotaError
+isTextType: ./api#isTextType
+keepAnswer: ./api#keepAnswer
+keptFetch: ./api#keptFetch
+keptKey: ./api#keptKey
+keptReplies: ./api#keptReplies
+keptRequestHeaders: ./api#keptRequestHeaders
+keptStore: ./api#keptStore
+memoryQuotaStore: ./api#memoryQuotaStore
+openKept: ./api#openKept
+outcomeResult: ./api#outcomeResult
+payloadHash: ./api#payloadHash
+poll: ./api#poll
+quotaGate: ./api#quotaGate
+reactToOutcome: ./api#reactToOutcome
+readGrant: ./api#readGrant
+readKept: ./api#readKept
+readQuotaHeaders: ./api#readQuotaHeaders
+sealKept: ./api#sealKept
+send: ./api#send
+sendWithToken: ./api#sendWithToken
+sigV4Encode: ./api#sigV4Encode
+signSigV4: ./api#signSigV4
+signedFetch: ./api#signedFetch
+statusLine: ./api#statusLine
+tokenStore: ./api#tokenStore
+withQuota: ./api#withQuota
 
 ## ./pinned (build/pinned.d.mts): names
 
 type ApiScheduler: polite-crawler/api#ApiScheduler (external)
 type Clock: polite-crawler/politeness#Clock (external)
-DownloadOptions: build/pinned.d.mts#DownloadOptions
+DownloadOptions: ./pinned#DownloadOptions
 type Exchange: polite-crawler/api#Exchange (external)
 type HostCounts: polite-crawler/politeness#HostCounts (external)
 type HostResult: polite-crawler/politeness#HostResult (external)
 type HostStateStore: polite-crawler/politeness#HostStateStore (external)
 type HostStop: polite-crawler/politeness#HostStop (external)
-NoRead: build/pinned.d.mts#NoRead
-PINNED_TIMEOUT_MS: build/pinned.d.mts#PINNED_TIMEOUT_MS
+NoRead: ./pinned#NoRead
+PINNED_TIMEOUT_MS: ./pinned#PINNED_TIMEOUT_MS
 type Pace: polite-crawler/api#Pace (external)
 type Paced: polite-crawler/politeness#Paced (external)
-PinnedClient: build/pinned.d.mts#PinnedClient
-PinnedClientOptions: build/pinned.d.mts#PinnedClientOptions
-PinnedSource: build/pinned.d.mts#PinnedSource
-PinnedTry: build/pinned.d.mts#PinnedTry
+PinnedClient: ./pinned#PinnedClient
+PinnedClientOptions: ./pinned#PinnedClientOptions
+PinnedSource: ./pinned#PinnedSource
+PinnedTry: ./pinned#PinnedTry
 type PolicyOptions: polite-crawler/politeness#PolicyOptions (external)
 type PolitenessPolicy: polite-crawler/politeness#PolitenessPolicy (external)
 type QuotaRecord: polite-crawler/politeness#QuotaRecord (external)
@@ -641,11 +641,11 @@ type ValidatorAnswer: polite-crawler/politeness#ValidatorAnswer (external)
 type ValidatorMemo: polite-crawler/politeness#ValidatorMemo (external)
 type ValidatorReport: polite-crawler/politeness#ValidatorReport (external)
 type ValidatorVerdict: polite-crawler/politeness#ValidatorVerdict (external)
-downloadPinned: build/pinned.d.mts#downloadPinned
-isNoRead: build/pinned.d.mts#isNoRead
-pinnedClient: build/pinned.d.mts#pinnedClient
-pinnedFile: build/pinned.d.mts#pinnedFile
-sha256Of: build/pinned.d.mts#sha256Of
+downloadPinned: ./pinned#downloadPinned
+isNoRead: ./pinned#isNoRead
+pinnedClient: ./pinned#pinnedClient
+pinnedFile: ./pinned#pinnedFile
+sha256Of: ./pinned#sha256Of
 
 ## ./record.schema.json: no declaration file for ./record.schema.json
 
@@ -657,646 +657,13 @@ polite-crawler: ./build/cli.mjs
 
 ## Declarations
 
-### build/api.d.mts#API_MAX_BYTES
-export declare const API_MAX_BYTES: number;
+### .#ALLOW_ALL
+export declare const ALLOW_ALL: Robots;
 
-### build/api.d.mts#API_TIMEOUT_MS
-export declare const API_TIMEOUT_MS: number;
+### .#AiInput
+export type AiInput = "yes" | "no" | "unset";
 
-### build/api.d.mts#Answer
-export interface Answer {
-  readonly reply: Reply;
-  readonly classified: Classified;
-}
-
-### build/api.d.mts#ApiError
-export declare class ApiError extends Error {
-  override readonly name: string;
-}
-
-### build/api.d.mts#ApiScheduler
-export interface ApiScheduler<S extends Signal = AbortSignal> {
-  run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
-  readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
-}
-
-### build/api.d.mts#BodyLimitError
-export declare class BodyLimitError extends ApiError {
-  override readonly name: string;
-  readonly limit: number;
-  constructor(message: string, limit: number);
-}
-
-### build/api.d.mts#Condition
-export interface Condition {
-  readonly etag?: string | undefined;
-  readonly lastModified?: string | undefined;
-  readonly digest: string;
-}
-
-### build/api.d.mts#Conditions
-export interface Conditions {
-  get(url: string): Condition | undefined;
-  set(url: string, condition: Condition): void;
-}
-
-### build/api.d.mts#Exchange
-export interface Exchange {
-  readonly method: string;
-  readonly url: string;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly body: string | null;
-  readonly read?: "text" | "bytes" | "none" | undefined;
-  readonly maxBytes?: number | undefined;
-}
-
-### build/api.d.mts#FetchLike
-export type FetchLike = (url: string, init: {
-  readonly method: string;
-  readonly headers: Record<string, string>;
-  readonly body?: string;
-  readonly redirect: "manual";
-  readonly signal: AbortSignal;
-}) => Promise<{
-  readonly status: number;
-  readonly statusText: string;
-  readonly headers: {
-    forEach(callback: (value: string, name: string) => void): void;
-  };
-  text(): Promise<string>;
-  arrayBuffer?(): Promise<ArrayBuffer>;
-  readonly body?: {
-    getReader(): {
-      read(): Promise<{
-        readonly done: boolean;
-        readonly value?: Uint8Array | undefined;
-      }>;
-      cancel(reason?: unknown): Promise<void>;
-    };
-  } | null;
-}>;
-
-### build/api.d.mts#FetchTransportOptions
-export interface FetchTransportOptions {
-  readonly userAgent: string;
-  readonly timeoutMs?: number | undefined;
-  readonly fetch?: FetchLike | undefined;
-  readonly maxBytes?: number | undefined;
-}
-
-### build/api.d.mts#Grant
-export interface Grant {
-  readonly token: string;
-  readonly until: number;
-}
-
-### build/api.d.mts#HostReaction
-interface HostReaction {
-  readonly restMs: number;
-  readonly longer: "backoff" | "retry-after" | undefined;
-  readonly stop: HostStop | undefined;
-}
-
-### build/api.d.mts#KEPT_BODY_MAX
-export declare const KEPT_BODY_MAX: number;
-
-### build/api.d.mts#KEPT_HEADERS
-export declare const KEPT_HEADERS: readonly string[];
-
-### build/api.d.mts#KEPT_SEAL_FORMAT
-export declare const KEPT_SEAL_FORMAT = "polite-crawler-kept-sealed/1";
-
-### build/api.d.mts#KEPT_SEAL_SECRET_MIN
-export declare const KEPT_SEAL_SECRET_MIN = 16;
-
-### build/api.d.mts#KEPT_STATUSES
-export declare const KEPT_STATUSES: readonly number[];
-
-### build/api.d.mts#KeepOptions
-interface KeepOptions {
-  readonly headers?: readonly string[] | undefined;
-  readonly maxBody?: number | undefined;
-}
-
-### build/api.d.mts#Kept
-interface Kept {
-  readonly etag?: string | undefined;
-  readonly lastModified?: string | undefined;
-  readonly status: number;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly body: string;
-}
-
-### build/api.d.mts#KeptAnswer
-interface KeptAnswer {
-  readonly status: number;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly body: string;
-  readonly notModified: boolean;
-}
-
-### build/api.d.mts#KeptMemory
-interface KeptMemory extends KeptStore {
-  used(): [string, Kept][];
-}
-
-### build/api.d.mts#KeptReplies
-interface KeptReplies<Extra> {
-  keep(url: string, reply: Reply, extra: Extra): void;
-  get(url: string): Promise<KeptReply<Extra> | undefined>;
-  delete(url: string): void;
-}
-
-### build/api.d.mts#KeptReply
-interface KeptReply<Extra> {
-  readonly reply: Reply;
-  readonly extra: Extra;
-}
-
-### build/api.d.mts#KeptStore
-interface KeptStore {
-  get(key: string): Kept | undefined;
-  set(key: string, kept: Kept): void;
-}
-
-### build/api.d.mts#LINK_MAX_HOPS
-export declare const LINK_MAX_HOPS: number;
-
-### build/api.d.mts#LinkCheck
-interface LinkCheck {
-  readonly url: string;
-  readonly source?: string | undefined;
-  readonly headers?: Readonly<Record<string, string>> | undefined;
-  readonly maxHops?: number | undefined;
-  readonly redact?: Redact | undefined;
-}
-
-### build/api.d.mts#LinkResult
-interface LinkResult {
-  readonly url: string;
-  readonly verdict: LinkVerdict;
-  readonly status: number | null;
-  readonly finalUrl: string;
-  readonly hops: readonly string[];
-  readonly reason: string;
-}
-
-### build/api.d.mts#LinkVerdict
-type LinkVerdict = "live" | "broken" | "unknown";
-
-### build/api.d.mts#OpenedKept
-interface OpenedKept {
-  readonly entries: [string, Kept][];
-  readonly note?: string | undefined;
-}
-
-### build/api.d.mts#OutcomeFacts
-interface OutcomeFacts {
-  readonly outcome: Outcome;
-  readonly status: number;
-  readonly retryAfterMs?: number | undefined;
-  readonly spare?: readonly number[] | undefined;
-  readonly result?: HostResult | undefined;
-}
-
-### build/api.d.mts#Pace
-export interface Pace<S extends Signal = AbortSignal> {
-  readonly scheduler: ApiScheduler<S>;
-  readonly now: () => number;
-  readonly policy?: PolicyOptions | undefined;
-  readonly random?: (() => number) | undefined;
-  readonly traceparentHosts?: readonly string[] | undefined;
-}
-
-### build/api.d.mts#Polled
-export interface Polled extends Answer {
-  readonly changed: boolean;
-}
-
-### build/api.d.mts#Quota
-interface Quota {
-  readonly name: string;
-  readonly limit: number;
-  readonly reserve?: number | undefined;
-  readonly window: QuotaWindow;
-}
-
-### build/api.d.mts#QuotaError
-export declare class QuotaError extends ApiError {
-  override readonly name: string;
-  readonly key: string;
-  readonly resetAt: number;
-  constructor(message: string, key: string, resetAt: number);
-}
-
-### build/api.d.mts#QuotaGate
-interface QuotaGate {
-  readonly quota: Quota;
-  readonly key: string;
-  take(cost?: number): QuotaState;
-  note(reading: QuotaReading): QuotaState;
-  state(): QuotaState;
-  giveBack?(cost: number, at: number): QuotaState;
-}
-
-### build/api.d.mts#QuotaGateOptions
-interface QuotaGateOptions {
-  readonly key: string;
-  readonly store?: QuotaStore | undefined;
-  readonly now?: (() => number) | undefined;
-  readonly maxBlockMs?: number | undefined;
-}
-
-### build/api.d.mts#QuotaHeaders
-interface QuotaHeaders {
-  readonly remaining?: string | undefined;
-  readonly resetAt?: string | undefined;
-  readonly resetAfter?: string | undefined;
-}
-
-### build/api.d.mts#QuotaReading
-interface QuotaReading {
-  readonly remaining?: number | undefined;
-  readonly resetAt?: number | undefined;
-}
-
-### build/api.d.mts#QuotaState
-interface QuotaState {
-  readonly used: number;
-  readonly left: number;
-  readonly resetAt?: number | undefined;
-  readonly blockedUntil?: number | undefined;
-  readonly at?: number | undefined;
-}
-
-### build/api.d.mts#QuotaWindow
-type QuotaWindow = {
-  readonly kind: "rolling";
-  readonly ms: number;
-  readonly buckets?: number | undefined;
-} | {
-  readonly kind: "calendar";
-  readonly unit: "day" | "month";
-  readonly timeZone: string;
-  readonly hour?: number | undefined;
-};
-
-### build/api.d.mts#ReactionContext
-interface ReactionContext {
-  readonly policy: PolitenessPolicy;
-  readonly now: number;
-  readonly restMs: number;
-  readonly random: () => number;
-}
-
-### build/api.d.mts#Redact
-export type Redact = (text: string, secrets: readonly string[]) => string;
-
-### build/api.d.mts#Reply
-export interface Reply {
-  readonly status: number;
-  readonly statusText: string;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly body: string;
-  readonly bytes?: Uint8Array | undefined;
-}
-
-### build/api.d.mts#Resend
-export interface Resend {
-  readonly count: number;
-  readonly reason: string;
-}
-
-### build/api.d.mts#SealOptions
-interface SealOptions {
-  readonly label?: string | undefined;
-}
-
-### build/api.d.mts#Send
-export interface Send {
-  readonly source: string;
-  readonly host: string;
-  readonly minIntervalMs?: number | undefined;
-  readonly what: string;
-  readonly exchange: Exchange;
-  readonly secrets?: readonly string[] | undefined;
-  readonly redact?: Redact | undefined;
-  readonly tokenRetry?: boolean | undefined;
-  readonly resend?: Resend | undefined;
-}
-
-### build/api.d.mts#SigV4Credentials
-interface SigV4Credentials {
-  readonly accessKeyId: string;
-  readonly secretAccessKey: string;
-  readonly sessionToken?: string | undefined;
-}
-
-### build/api.d.mts#SigV4Request
-interface SigV4Request {
-  readonly method: string;
-  readonly url: string;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly payloadHash: string;
-  readonly credentials: SigV4Credentials;
-  readonly region: string;
-  readonly service?: string | undefined;
-  readonly time: Date | number;
-  readonly contentSha256?: boolean | undefined;
-}
-
-### build/api.d.mts#SigV4Signed
-interface SigV4Signed {
-  readonly url: string;
-  readonly headers: Record<string, string>;
-  readonly host: string;
-  readonly signedHeaders: string;
-  readonly canonicalRequest: string;
-  readonly stringToSign: string;
-  readonly signature: string;
-}
-
-### build/api.d.mts#Signal
-export interface Signal {
-  readonly aborted: boolean;
-}
-
-### build/api.d.mts#SignedFetchOptions
-interface SignedFetchOptions {
-  readonly credentials: SigV4Credentials;
-  readonly region: string;
-  readonly service?: string | undefined;
-  readonly now: () => number;
-  readonly payload?: "signed" | "unsigned" | undefined;
-}
-
-### build/api.d.mts#TOKEN_MARGIN_MS
-export declare const TOKEN_MARGIN_MS: number;
-
-### build/api.d.mts#Tokens
-export interface Tokens<S extends Signal = AbortSignal> {
-  get(signal?: S): Promise<string>;
-  drop(token?: string): void;
-}
-
-### build/api.d.mts#Transport
-export type Transport<S extends Signal = AbortSignal> = (exchange: Exchange, signal: S | undefined) => Promise<Reply>;
-
-### build/api.d.mts#UNSIGNED_PAYLOAD
-export declare const UNSIGNED_PAYLOAD = "UNSIGNED-PAYLOAD";
-
-### build/api.d.mts#WithQuotaOptions
-interface WithQuotaOptions<A extends readonly unknown[], R> {
-  readonly cost?: number | ((...args: A) => number) | undefined;
-  readonly read?: ((result: R, gate: QuotaGate) => QuotaReading | undefined) | undefined;
-  readonly onError?: ((error: unknown) => void) | undefined;
-}
-
-### build/api.d.mts#checkLink
-export declare function checkLink<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, check: LinkCheck, signal?: S): Promise<LinkResult>;
-
-### build/api.d.mts#fetchTransport
-export declare function fetchTransport(options: FetchTransportOptions): Transport;
-
-### build/api.d.mts#freshUntil
-export declare function freshUntil(header: (name: string) => string | undefined, status: number, fetchedAt: number, lastModified: string | undefined, capMs: number): number | undefined;
-
-### build/api.d.mts#hasValidator
-export declare function hasValidator(headers: Readonly<Record<string, string>>): boolean;
-
-### build/api.d.mts#isApiError
-export declare const isApiError: (value: unknown) => value is ApiError;
-
-### build/api.d.mts#isQuotaError
-export declare const isQuotaError: (value: unknown) => value is QuotaError;
-
-### build/api.d.mts#isTextType
-export declare function isTextType(contentType: string | undefined): boolean;
-
-### build/api.d.mts#keepAnswer
-export declare function keepAnswer(store: KeptStore, key: string, answer: {
-  readonly status: number;
-  readonly headers: Readonly<Record<string, string>>;
-  readonly body: string;
-}, options?: KeepOptions): KeptAnswer;
-
-### build/api.d.mts#keptFetch
-export declare function keptFetch(fetch: FetchLike, store: KeptStore, options?: KeepOptions): FetchLike;
-
-### build/api.d.mts#keptKey
-export declare function keptKey(url: string, headers: Readonly<Record<string, string>>): string;
-
-### build/api.d.mts#keptReplies
-export declare function keptReplies<Extra>(): KeptReplies<Extra>;
-
-### build/api.d.mts#keptRequestHeaders
-export declare function keptRequestHeaders(kept: Kept | undefined, headers: Readonly<Record<string, string>>): Record<string, string>;
-
-### build/api.d.mts#keptStore
-export declare function keptStore(entries?: Iterable<readonly [string, Kept]>): KeptMemory;
-
-### build/api.d.mts#memoryQuotaStore
-export declare function memoryQuotaStore(): QuotaStore;
-
-### build/api.d.mts#openKept
-export declare function openKept(sealed: Uint8Array, secret: string | Uint8Array, options?: SealOptions): Promise<OpenedKept>;
-
-### build/api.d.mts#outcomeResult
-export declare const outcomeResult: (facts: OutcomeFacts) => HostResult;
-
-### build/api.d.mts#payloadHash
-export declare function payloadHash(body: string | Uint8Array): Promise<string>;
-
-### build/api.d.mts#poll
-export declare function poll<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, conditions: Conditions, input: Send, signal?: S): Promise<Polled>;
-
-### build/api.d.mts#quotaGate
-export declare function quotaGate(quota: Quota, options: QuotaGateOptions): QuotaGate;
-
-### build/api.d.mts#reactToOutcome
-export declare const reactToOutcome: (facts: OutcomeFacts, counts: HostCounts, context: ReactionContext) => HostReaction;
-
-### build/api.d.mts#readGrant
-export declare function readGrant(reply: Reply, source: string, issuedAt: number, secrets?: readonly string[], redact?: Redact): Grant;
-
-### build/api.d.mts#readKept
-export declare function readKept(data: unknown): [string, Kept][];
-
-### build/api.d.mts#readQuotaHeaders
-export declare function readQuotaHeaders(get: (name: string) => string | null | undefined, names: QuotaHeaders, now: number): QuotaReading | undefined;
-
-### build/api.d.mts#sealKept
-export declare function sealKept(entries: Iterable<readonly [string, Kept]>, secret: string | Uint8Array, options?: SealOptions): Promise<Uint8Array<ArrayBuffer>>;
-
-### build/api.d.mts#send
-export declare function send<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, input: Send, signal?: S): Promise<Answer>;
-
-### build/api.d.mts#sendWithToken
-export declare function sendWithToken<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, tokens: Tokens<S>, input: Send, headers: (token: string) => Readonly<Record<string, string>>, signal?: S): Promise<Answer>;
-
-### build/api.d.mts#sigV4Encode
-export declare function sigV4Encode(text: string): string;
-
-### build/api.d.mts#signSigV4
-export declare function signSigV4(request: SigV4Request): Promise<SigV4Signed>;
-
-### build/api.d.mts#signedFetch
-export declare function signedFetch(fetch: FetchLike, options: SignedFetchOptions): FetchLike;
-
-### build/api.d.mts#statusLine
-export declare function statusLine(reply: Reply): string;
-
-### build/api.d.mts#tokenStore
-export declare function tokenStore<S extends Signal = AbortSignal>(grant: (signal: S | undefined) => Promise<Grant>, now: () => number): Tokens<S>;
-
-### build/api.d.mts#withQuota
-export declare function withQuota<A extends readonly unknown[], R>(gate: QuotaGate | readonly QuotaGate[], call: (...args: A) => Promise<R>, options?: WithQuotaOptions<A, R>): (...args: A) => Promise<R>;
-
-### build/classify.d.mts#Classified
-export interface Classified {
-  readonly outcome: Outcome;
-  readonly retryAfterMs: number | undefined;
-  readonly note: string | undefined;
-}
-
-### build/classify.d.mts#Outcome
-export type Outcome = "ok" | "not-modified" | "redirect" | "challenge" | "payment-required" | "blocked" | "not-found" | "rate-limited" | "unavailable" | "error";
-
-### build/classify.d.mts#STOPS_HOST
-export declare const STOPS_HOST: ReadonlySet<Outcome>;
-
-### build/classify.d.mts#classify
-export declare const classify: (status: number, header: (name: string) => string | undefined, now: number) => Classified;
-
-### build/classify.d.mts#isClientError
-export declare const isClientError: (status: number) => boolean;
-
-### build/classify.d.mts#parseHttpDate
-export declare const parseHttpDate: (value: string | undefined) => number | undefined;
-
-### build/classify.d.mts#parseRetryAfter
-export declare const parseRetryAfter: (value: string | undefined, now: number) => number | undefined;
-
-### build/hours.d.mts#DAYS
-export declare const DAYS: readonly Day[];
-
-### build/hours.d.mts#Day
-export type Day = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
-
-### build/hours.d.mts#Hours
-export interface Hours {
-  readonly week: Week;
-  readonly from: "jsonld" | "osm" | "text";
-  readonly raw: string;
-  readonly inferred: boolean;
-  readonly partial?: boolean;
-  readonly season?: string;
-}
-
-### build/hours.d.mts#HoursComparison
-export interface HoursComparison {
-  readonly status: "same" | "changed" | "new";
-  readonly days: readonly Day[];
-  readonly added: readonly Day[];
-  readonly skipped: readonly Day[];
-}
-
-### build/hours.d.mts#Interval
-export type Interval = readonly [string, string];
-
-### build/hours.d.mts#Week
-export type Week = Partial<Record<Day, readonly Interval[]>>;
-
-### build/hours.d.mts#compareHours
-export declare const compareHours: (stored: Week | undefined, reading: Week, options?: {
-  readonly skipSplit?: boolean | undefined;
-}) => HoursComparison;
-
-### build/hours.d.mts#dayRange
-export declare const dayRange: (from: Day, to: Day) => Day[];
-
-### build/hours.d.mts#describeWeek
-export declare const describeWeek: (week: Week) => string;
-
-### build/hours.d.mts#disagreements
-export declare const disagreements: (a: Week, b: Week) => Day[];
-
-### build/hours.d.mts#fromCompact
-export declare const fromCompact: (value: string, from?: "osm" | "jsonld") => Hours | undefined;
-
-### build/hours.d.mts#fromSchemaOrg
-export declare const fromSchemaOrg: (record: Readonly<Record<string, unknown>>, options?: {
-  readonly at?: string | Date | undefined;
-}) => Hours | undefined;
-
-### build/hours.d.mts#fromText
-export declare const fromText: (text: string) => Array<Hours & {
-  readonly label: string | null;
-}>;
-
-### build/hours.d.mts#readRange
-export declare const readRange: (start: string, end: string) => {
-  readonly interval: Interval;
-  readonly inferred: boolean;
-} | undefined;
-
-### build/hours.d.mts#toHoursWeek
-export declare const toHoursWeek: (week: Week) => {
-  readonly hours_week: Partial<Record<Day, readonly [string, string] | null>>;
-  readonly split: readonly Day[];
-};
-
-### build/html.d.mts#DomNode
-export interface DomNode {
-  readonly nodeType: number;
-  readonly nodeName: string;
-  readonly textContent: string | null;
-  readonly childNodes: ArrayLike<DomNode>;
-  readonly firstChild?: DomNode | null | undefined;
-  readonly nextSibling?: DomNode | null | undefined;
-  readonly parentNode?: DomNode | null | undefined;
-  readonly remove?: (() => void) | undefined;
-}
-
-### build/html.d.mts#PageExtract
-export interface PageExtract {
-  readonly title: string;
-  readonly description: string | null;
-  readonly text: string;
-  readonly fullText?: string | undefined;
-  readonly jsonld: readonly Record<string, unknown>[];
-  readonly links: readonly PageLink[];
-  readonly lang: string | null;
-  readonly visibleChars: number;
-  readonly embedded: readonly string[];
-  readonly needsRender: boolean;
-  readonly renderReason: string | null;
-  readonly canonical: string | null;
-  readonly feeds?: readonly string[] | undefined;
-  readonly redirect: string | null;
-  readonly blocked: string | null;
-  readonly notes: readonly string[];
-}
-
-### build/html.d.mts#PageLink
-export interface PageLink {
-  readonly href: string;
-  readonly text: string;
-}
-
-### build/html.d.mts#extractPage
-export declare const extractPage: (html: string, pageUrl: string) => PageExtract;
-
-### build/html.d.mts#readJsonLd
-export declare const readJsonLd: (sources: readonly string[]) => Record<string, unknown>[];
-
-### build/html.d.mts#typesOf
-export declare const typesOf: (record: Record<string, unknown>) => string[];
-
-### build/html.d.mts#visibleText
-export declare const visibleText: (root: DomNode) => string;
-
-### build/index.d.mts#ArchiveCounts
+### .#ArchiveCounts
 interface ArchiveCounts {
   readonly captures: number;
   readonly responses: number;
@@ -1308,7 +675,7 @@ interface ArchiveCounts {
   readonly damaged: number;
 }
 
-### build/index.d.mts#ArchiveFilter
+### .#ArchiveFilter
 interface ArchiveFilter {
   readonly since?: string | Date | undefined;
   readonly until?: string | Date | undefined;
@@ -1317,20 +684,20 @@ interface ArchiveFilter {
   readonly ids?: readonly string[] | undefined;
 }
 
-### build/index.d.mts#ArchiveOptions
+### .#ArchiveOptions
 interface ArchiveOptions extends ArchiveFilter {
   readonly out: string;
   readonly includeRefusals?: boolean | undefined;
   readonly overwrite?: boolean | undefined;
 }
 
-### build/index.d.mts#ArchiveSource
+### .#ArchiveSource
 type ArchiveSource = string | {
   readonly captures: CaptureReader;
   readonly blobs: BlobStore;
 };
 
-### build/index.d.mts#Archived
+### .#Archived
 interface Archived {
   readonly source: WebArchive;
   readonly timestamp: string;
@@ -1339,10 +706,10 @@ interface Archived {
   readonly record?: string | undefined;
 }
 
-### build/index.d.mts#BOT_PAGE
+### .#BOT_PAGE
 export declare const BOT_PAGE = "https://mark1russell7.github.io/crawler/bot/";
 
-### build/index.d.mts#BlobStore
+### .#BlobStore
 interface BlobStore {
   put(bytes: Uint8Array): Promise<{
     readonly hash: string;
@@ -1350,10 +717,10 @@ interface BlobStore {
   get(hash: string): Promise<Uint8Array | undefined>;
 }
 
-### build/index.d.mts#CAPTURE_SCHEMA
+### .#CAPTURE_SCHEMA
 export declare const CAPTURE_SCHEMA = 2;
 
-### build/index.d.mts#CHUNK_LIMITS
+### .#CHUNK_LIMITS
 export declare const CHUNK_LIMITS: {
   readonly maxTokens: number;
   readonly defaultTokens: number;
@@ -1362,17 +729,17 @@ export declare const CHUNK_LIMITS: {
   readonly maxChunks: number;
 };
 
-### build/index.d.mts#CRAWL_LIMITS
+### .#CRAWL_LIMITS
 export declare const CRAWL_LIMITS: {
   readonly maxPages: 100;
   readonly maxDepth: 3;
-  readonly budgetMs: 600_000;
+  readonly budgetMs: 600000;
   readonly hostsAtOnce: 16;
-  readonly maxQueue: 10_000;
-  readonly maxSeen: 100_000;
+  readonly maxQueue: 10000;
+  readonly maxSeen: 100000;
 };
 
-### build/index.d.mts#CacheEntry
+### .#CacheEntry
 interface CacheEntry {
   readonly url: string;
   readonly capture: string;
@@ -1390,20 +757,20 @@ interface CacheEntry {
   readonly variant?: Variant | undefined;
 }
 
-### build/index.d.mts#CacheIndex
+### .#CacheIndex
 interface CacheIndex {
   latest(url: string, variant?: Variant): CacheEntry | undefined;
   setLatest(entry: CacheEntry): void;
 }
 
-### build/index.d.mts#CaptureFilter
+### .#CaptureFilter
 interface CaptureFilter {
   readonly source?: string | undefined;
   readonly kind?: string | undefined;
   readonly since?: string | undefined;
 }
 
-### build/index.d.mts#CaptureLog
+### .#CaptureLog
 export declare class CaptureLog implements CaptureReader {
   readonly dir: string;
   constructor(dir: string, options?: CaptureLogOptions);
@@ -1413,12 +780,12 @@ export declare class CaptureLog implements CaptureReader {
   close(): Promise<void>;
 }
 
-### build/index.d.mts#CaptureLogOptions
+### .#CaptureLogOptions
 interface CaptureLogOptions {
   readonly sync?: boolean | undefined;
 }
 
-### build/index.d.mts#CapturePayload
+### .#CapturePayload
 interface CapturePayload {
   readonly url: string;
   readonly recipe: string;
@@ -1444,12 +811,12 @@ interface CapturePayload {
   readonly range?: string;
 }
 
-### build/index.d.mts#CaptureReader
+### .#CaptureReader
 interface CaptureReader {
   scan(filter?: CaptureFilter, options?: ScanOptions): AsyncIterable<CaptureRecord>;
 }
 
-### build/index.d.mts#CaptureRecord
+### .#CaptureRecord
 interface CaptureRecord {
   readonly id: string;
   readonly source: string;
@@ -1463,34 +830,40 @@ interface CaptureRecord {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#CaptureWriter
+### .#CaptureWriter
 interface CaptureWriter {
   append(record: CaptureRecord): Promise<void>;
   close?(): Promise<void>;
 }
 
-### build/index.d.mts#CatchUpResult
+### .#CatchUpResult
 interface CatchUpResult extends ReindexResult {
   readonly mode: "rebuild" | "tail";
 }
 
-### build/index.d.mts#ChangeCommandOptions
+### .#ChangeCommandOptions
 interface ChangeCommandOptions {
   readonly timeout?: Duration | undefined;
   readonly cwd?: string | undefined;
 }
 
-### build/index.d.mts#Changefreq
+### .#Changefreq
 type Changefreq = "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
 
-### build/index.d.mts#ChunkOptions
+### .#ChunkOptions
 interface ChunkOptions {
   readonly maxTokens: number;
   readonly overlapTokens?: number | undefined;
   readonly maxChunks?: number | undefined;
 }
 
-### build/index.d.mts#CrawlEvent
+### .#Clock
+export interface Clock {
+  readonly now: () => number;
+  readonly sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
+}
+
+### .#CrawlEvent
 type CrawlEvent = {
   readonly type: "request";
   readonly url: string;
@@ -1519,7 +892,7 @@ type CrawlEvent = {
   readonly note: string;
 };
 
-### build/index.d.mts#CrawlOptions
+### .#CrawlOptions
 interface CrawlOptions extends ScopeOptions {
   readonly maxPages?: number | undefined;
   readonly maxDepth?: number | undefined;
@@ -1535,24 +908,24 @@ interface CrawlOptions extends ScopeOptions {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#CrawlPage
+### .#CrawlPage
 interface CrawlPage extends PageResult {
   readonly depth: number;
   readonly source: "seed" | "sitemap" | "link";
   readonly referrer: string | null;
 }
 
-### build/index.d.mts#CrawlRun
+### .#CrawlRun
 interface CrawlRun extends AsyncIterable<CrawlPage> {
   readonly summary: Promise<CrawlSummary>;
 }
 
-### build/index.d.mts#CrawlRunOptions
+### .#CrawlRunOptions
 interface CrawlRunOptions extends CrawlOptions {
   readonly ready?: (() => Promise<void>) | undefined;
 }
 
-### build/index.d.mts#CrawlRuntime
+### .#CrawlRuntime
 interface CrawlRuntime {
   readonly crawler: Crawler;
   readonly index: ReadingIndex;
@@ -1563,10 +936,10 @@ interface CrawlRuntime {
   readonly now: () => string;
 }
 
-### build/index.d.mts#CrawlStop
+### .#CrawlStop
 type CrawlStop = "done" | "max-pages" | "budget" | "cancelled" | "closed" | "error";
 
-### build/index.d.mts#CrawlSummary
+### .#CrawlSummary
 interface CrawlSummary {
   readonly pages: number;
   readonly fetched: number;
@@ -1589,7 +962,7 @@ interface CrawlSummary {
   readonly elapsed_ms: number;
 }
 
-### build/index.d.mts#Crawler
+### .#Crawler
 export declare class Crawler {
   constructor(options: CrawlerOptions);
   reportBlocked(url: string, what: string): void;
@@ -1618,7 +991,7 @@ export declare class Crawler {
   close(): Promise<void>;
 }
 
-### build/index.d.mts#CrawlerOptions
+### .#CrawlerOptions
 interface CrawlerOptions {
   readonly token: string;
   readonly userAgent: string;
@@ -1643,57 +1016,63 @@ interface CrawlerOptions {
   readonly traceparentHosts?: readonly string[] | undefined;
 }
 
-### build/index.d.mts#DAEMON_DEFAULTS
+### .#DAEMON_DEFAULTS
 export declare const DAEMON_DEFAULTS: {
-  readonly tickMs: 60_000;
-  readonly jitterMs: 10_000;
-  readonly budgetMs: 600_000;
+  readonly tickMs: 60000;
+  readonly jitterMs: 10000;
+  readonly budgetMs: 600000;
   readonly maxPages: 100;
-  readonly graceMs: 10_000;
-  readonly minGapMs: 1_000;
-  readonly minTickMs: 1_000;
+  readonly graceMs: 10000;
+  readonly minGapMs: 1000;
+  readonly minTickMs: 1000;
   readonly dueShown: 10;
-  readonly hookTimeoutMs: 60_000;
+  readonly hookTimeoutMs: 60000;
 };
 
-### build/index.d.mts#DAEMON_STATE_SCHEMA
+### .#DAEMON_STATE_SCHEMA
 export declare const DAEMON_STATE_SCHEMA = 1;
 
-### build/index.d.mts#DEADLINE_NOTE
+### .#DAYS
+export declare const DAYS: readonly Day[];
+
+### .#DEADLINE_NOTE
 export declare const DEADLINE_NOTE = "deadline reached";
 
-### build/index.d.mts#DEFAULT_SECRET_PARAMS
+### .#DEFAULT_POLICY
+export declare const DEFAULT_POLICY: PolitenessPolicy;
+
+### .#DEFAULT_SECRET_PARAMS
 export declare const DEFAULT_SECRET_PARAMS: readonly string[];
 
-### build/index.d.mts#DEFAULT_TOKEN
+### .#DEFAULT_TOKEN
 export declare const DEFAULT_TOKEN = "PoliteCrawler";
 
-### build/index.d.mts#DIFF_LIMITS
+### .#DIFF_LIMITS
 export declare const DIFF_LIMITS: {
-  readonly maxChars: 1_000_000;
-  readonly maxLines: 50_000;
-  readonly maxSteps: 1_000_000;
-  readonly maxWordSteps: 1_000_000;
-  readonly maxLineWords: 5_000;
+  readonly maxChars: 1000000;
+  readonly maxLines: 50000;
+  readonly maxSteps: 1000000;
+  readonly maxWordSteps: 1000000;
+  readonly maxLineWords: 5000;
   readonly context: 2;
-  readonly maxHunkLines: 2_000;
+  readonly maxHunkLines: 2000;
   readonly maxMetaChanges: 200;
   readonly maxMetaDepth: 16;
   readonly maxValueChars: 300;
 };
 
-### build/index.d.mts#DISCOVER_LIMITS
+### .#DISCOVER_LIMITS
 export declare const DISCOVER_LIMITS: {
   readonly maxFiles: 20;
-  readonly maxUrls: 10_000;
-  readonly maxBytes: 10_485_760;
+  readonly maxUrls: 10000;
+  readonly maxBytes: 10485760;
   readonly maxNesting: 3;
-  readonly budgetMs: 60_000;
+  readonly budgetMs: 60000;
   readonly maxOrigins: 10;
   readonly maxLinkedFeeds: 5;
 };
 
-### build/index.d.mts#Daemon
+### .#Daemon
 interface Daemon {
   readonly crawler: OpenedCrawler;
   readonly stateFile: string;
@@ -1703,7 +1082,7 @@ interface Daemon {
   readonly done: Promise<DaemonStatus>;
 }
 
-### build/index.d.mts#DaemonDue
+### .#DaemonDue
 interface DaemonDue {
   readonly url: string;
   readonly next_at: string;
@@ -1711,19 +1090,19 @@ interface DaemonDue {
   readonly last_kind: string | null;
 }
 
-### build/index.d.mts#DaemonMcpHooks
+### .#DaemonMcpHooks
 interface DaemonMcpHooks {
   readonly status: () => DaemonStatus;
   readonly onTasks: () => void;
   readonly log: (line: string) => void;
 }
 
-### build/index.d.mts#DaemonMcpHost
+### .#DaemonMcpHost
 interface DaemonMcpHost {
   start(crawler: OpenedCrawler, options: DaemonMcpOptions, hooks: DaemonMcpHooks): Promise<DaemonMcpService>;
 }
 
-### build/index.d.mts#DaemonMcpOptions
+### .#DaemonMcpOptions
 interface DaemonMcpOptions {
   readonly port?: number | undefined;
   readonly host?: string | undefined;
@@ -1735,14 +1114,14 @@ interface DaemonMcpOptions {
   readonly renderOff?: string | undefined;
 }
 
-### build/index.d.mts#DaemonMcpService
+### .#DaemonMcpService
 interface DaemonMcpService {
   readonly url: string;
   tasks(): readonly DaemonTask[];
   close(): Promise<void>;
 }
 
-### build/index.d.mts#DaemonOptions
+### .#DaemonOptions
 interface DaemonOptions extends OpenOptions {
   readonly tick?: Duration | undefined;
   readonly jitter?: Duration | undefined;
@@ -1758,12 +1137,12 @@ interface DaemonOptions extends OpenOptions {
   readonly log?: ((line: string) => void) | undefined;
 }
 
-### build/index.d.mts#DaemonState
+### .#DaemonState
 interface DaemonState extends DaemonStatus {
   readonly alive: boolean;
 }
 
-### build/index.d.mts#DaemonStatus
+### .#DaemonStatus
 interface DaemonStatus {
   readonly schema: number;
   readonly version: string;
@@ -1794,7 +1173,7 @@ interface DaemonStatus {
   } | null;
 }
 
-### build/index.d.mts#DaemonTask
+### .#DaemonTask
 interface DaemonTask {
   readonly id: string;
   readonly tool: string;
@@ -1804,7 +1183,7 @@ interface DaemonTask {
   readonly updated_at: string;
 }
 
-### build/index.d.mts#DaemonTick
+### .#DaemonTick
 interface DaemonTick {
   readonly started_at: string;
   readonly ended_at: string;
@@ -1814,13 +1193,16 @@ interface DaemonTick {
   readonly due: readonly DaemonDue[];
 }
 
-### build/index.d.mts#DamagedLine
+### .#DamagedLine
 interface DamagedLine {
   readonly path: string;
   readonly line: number;
 }
 
-### build/index.d.mts#DiffHunk
+### .#Day
+export type Day = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
+
+### .#DiffHunk
 interface DiffHunk {
   readonly from_line: number;
   readonly from_count: number;
@@ -1829,16 +1211,16 @@ interface DiffHunk {
   readonly lines: readonly DiffLine[];
 }
 
-### build/index.d.mts#DiffInput
+### .#DiffInput
 interface DiffInput {
   readonly text: string;
   readonly fields: Readonly<Record<string, unknown>>;
 }
 
-### build/index.d.mts#DiffLimits
+### .#DiffLimits
 type DiffLimits = { readonly [K in keyof typeof DIFF_LIMITS]: number; };
 
-### build/index.d.mts#DiffLine
+### .#DiffLine
 type DiffLine = {
   readonly op: "same" | "added" | "removed";
   readonly text: string;
@@ -1849,14 +1231,14 @@ type DiffLine = {
   readonly words: readonly WordPart[] | null;
 };
 
-### build/index.d.mts#DiffOptions
+### .#DiffOptions
 interface DiffOptions {
   readonly from?: VersionChoice | undefined;
   readonly to?: VersionChoice | undefined;
   readonly limits?: Partial<DiffLimits> | undefined;
 }
 
-### build/index.d.mts#DiffResult
+### .#DiffResult
 interface DiffResult {
   readonly doc: string;
   readonly url: string | null;
@@ -1873,7 +1255,7 @@ interface DiffResult {
   readonly note: string | null;
 }
 
-### build/index.d.mts#DiffSide
+### .#DiffSide
 interface DiffSide {
   readonly capture: string;
   readonly fetched_at: string;
@@ -1883,7 +1265,7 @@ interface DiffSide {
   readonly at: string | null;
 }
 
-### build/index.d.mts#DiffSummary
+### .#DiffSummary
 interface DiffSummary {
   readonly lines_added: number;
   readonly lines_removed: number;
@@ -1893,14 +1275,14 @@ interface DiffSummary {
   readonly meta_changes: number;
 }
 
-### build/index.d.mts#DigestOptions
+### .#DigestOptions
 interface DigestOptions {
   readonly docs?: readonly string[] | undefined;
   readonly after?: string | undefined;
   readonly limit?: number | undefined;
 }
 
-### build/index.d.mts#DirectoryKey
+### .#DirectoryKey
 interface DirectoryKey {
   readonly kty: "OKP";
   readonly crv: "Ed25519";
@@ -1909,7 +1291,7 @@ interface DirectoryKey {
   readonly use: "sig";
 }
 
-### build/index.d.mts#DiscoverOptions
+### .#DiscoverOptions
 interface DiscoverOptions extends ScopeOptions {
   readonly maxFiles?: number | undefined;
   readonly maxUrls?: number | undefined;
@@ -1926,7 +1308,7 @@ interface DiscoverOptions extends ScopeOptions {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#DiscoverResult
+### .#DiscoverResult
 interface DiscoverResult {
   readonly site: string;
   readonly urls: readonly DiscoveredUrl[];
@@ -1942,12 +1324,12 @@ interface DiscoverResult {
   readonly note: string | null;
 }
 
-### build/index.d.mts#DiscoverRunOptions
+### .#DiscoverRunOptions
 interface DiscoverRunOptions extends DiscoverOptions {
   readonly deadline?: number | undefined;
 }
 
-### build/index.d.mts#DiscoverSource
+### .#DiscoverSource
 interface DiscoverSource {
   readonly url: string;
   readonly via: "sitemap" | "feed";
@@ -1964,10 +1346,10 @@ interface DiscoverSource {
   readonly note: string | null;
 }
 
-### build/index.d.mts#DiscoverStop
+### .#DiscoverStop
 type DiscoverStop = "done" | "max-files" | "max-urls" | "budget" | "cancelled" | "closed" | "robots";
 
-### build/index.d.mts#DiscoveredUrl
+### .#DiscoveredUrl
 interface DiscoveredUrl {
   readonly url: string;
   readonly lastmod: string | null;
@@ -1976,7 +1358,7 @@ interface DiscoveredUrl {
   readonly source: string;
 }
 
-### build/index.d.mts#Doc
+### .#Doc
 interface Doc {
   readonly doc: string;
   readonly kind: string;
@@ -1998,7 +1380,7 @@ interface Doc {
   readonly updated_at: string;
 }
 
-### build/index.d.mts#DocDigest
+### .#DocDigest
 interface DocDigest {
   readonly doc: string;
   readonly kind: string;
@@ -2006,7 +1388,7 @@ interface DocDigest {
   readonly text_sha: string;
 }
 
-### build/index.d.mts#DocIndex
+### .#DocIndex
 export declare class DocIndex implements ReadingIndex {
   get stale(): boolean;
   readonly path: string;
@@ -2043,12 +1425,12 @@ export declare class DocIndex implements ReadingIndex {
   close(): void;
 }
 
-### build/index.d.mts#DocIndexOptions
+### .#DocIndexOptions
 interface DocIndexOptions {
   readonly busyTimeoutMs?: number | undefined;
 }
 
-### build/index.d.mts#DocInput
+### .#DocInput
 interface DocInput extends ExtractedDoc {
   readonly captures: readonly string[];
   readonly ai_input?: AiInput | undefined;
@@ -2061,7 +1443,7 @@ interface DocInput extends ExtractedDoc {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#DocVersion
+### .#DocVersion
 interface DocVersion {
   readonly doc: string;
   readonly capture: string;
@@ -2077,16 +1459,16 @@ interface DocVersion {
   readonly cut: boolean;
 }
 
-### build/index.d.mts#Duration
+### .#Duration
 type Duration = number | string;
 
-### build/index.d.mts#EgressOptions
+### .#EgressOptions
 interface EgressOptions {
   readonly allowPrivate?: boolean | undefined;
   readonly allowHosts?: readonly string[] | undefined;
 }
 
-### build/index.d.mts#EgressRefused
+### .#EgressRefused
 export declare class EgressRefused extends Error {
   readonly code: string;
   readonly address: string;
@@ -2094,16 +1476,16 @@ export declare class EgressRefused extends Error {
   constructor(address: string, kind: string);
 }
 
-### build/index.d.mts#EgressResolve
+### .#EgressResolve
 type EgressResolve = (host: string, options: LookupAllOptions, callback: (error: NodeJS.ErrnoException | null, addresses: LookupAddress[]) => void) => void;
 
-### build/index.d.mts#EmbedCallOptions
+### .#EmbedCallOptions
 interface EmbedCallOptions {
   readonly signal?: AbortSignal | undefined;
   readonly purpose?: "document" | "query" | undefined;
 }
 
-### build/index.d.mts#EmbedOptions
+### .#EmbedOptions
 interface EmbedOptions {
   readonly budget?: Duration | undefined;
   readonly maxDocs?: number | undefined;
@@ -2111,7 +1493,7 @@ interface EmbedOptions {
   readonly signal?: AbortSignal | undefined;
 }
 
-### build/index.d.mts#EmbedResult
+### .#EmbedResult
 interface EmbedResult {
   readonly embedder: string;
   readonly docs: number;
@@ -2123,10 +1505,10 @@ interface EmbedResult {
   readonly ms: number;
 }
 
-### build/index.d.mts#EmbedStop
+### .#EmbedStop
 type EmbedStop = "done" | "budget" | "max-docs" | "signal";
 
-### build/index.d.mts#Embedder
+### .#Embedder
 interface Embedder {
   readonly id: string;
   readonly dimensions: number;
@@ -2135,7 +1517,7 @@ interface Embedder {
   close?(): Promise<void>;
 }
 
-### build/index.d.mts#EmbeddingModel
+### .#EmbeddingModel
 interface EmbeddingModel {
   readonly dimensions: number;
   readonly maxInputTokens: number;
@@ -2143,14 +1525,14 @@ interface EmbeddingModel {
   readonly documentPrefix?: string | undefined;
 }
 
-### build/index.d.mts#ExtractOptions
+### .#ExtractOptions
 interface ExtractOptions {
   readonly capture?: string | undefined;
   readonly at?: string | Date | undefined;
   readonly userProvided?: boolean | undefined;
 }
 
-### build/index.d.mts#ExtractResult
+### .#ExtractResult
 interface ExtractResult {
   readonly doc: string;
   readonly url: string | null;
@@ -2167,7 +1549,7 @@ interface ExtractResult {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#ExtractSource
+### .#ExtractSource
 interface ExtractSource {
   readonly text: string;
   readonly full_text?: string | undefined;
@@ -2175,7 +1557,7 @@ interface ExtractSource {
   readonly meta?: Readonly<Record<string, unknown>> | undefined;
 }
 
-### build/index.d.mts#ExtractSummary
+### .#ExtractSummary
 interface ExtractSummary {
   readonly fields: number;
   readonly verified: number;
@@ -2186,7 +1568,7 @@ interface ExtractSummary {
   readonly invalid: number;
 }
 
-### build/index.d.mts#ExtractedDoc
+### .#ExtractedDoc
 interface ExtractedDoc {
   readonly doc: string;
   readonly kind: string;
@@ -2199,26 +1581,26 @@ interface ExtractedDoc {
   readonly ai_input?: AiInput | undefined;
 }
 
-### build/index.d.mts#Extractor
+### .#Extractor
 type Extractor = (body: Uint8Array, capture: {
   readonly url: string;
   readonly contentType: string | null;
 }) => ReadonlyArray<ExtractedDoc> | Promise<ReadonlyArray<ExtractedDoc>>;
 
-### build/index.d.mts#Extractors
+### .#Extractors
 export declare class Extractors {
   register(recipe: string, extractor: Extractor): void;
   get(recipe: string): Extractor | undefined;
   recipes(): string[];
 }
 
-### build/index.d.mts#FAST_RANK_SHARE
+### .#FAST_RANK_SHARE
 export declare const FAST_RANK_SHARE = .2;
 
-### build/index.d.mts#FIELD_KINDS
+### .#FIELD_KINDS
 export declare const FIELD_KINDS: readonly string[];
 
-### build/index.d.mts#FeatureExtractor
+### .#FeatureExtractor
 interface FeatureExtractor {
   (texts: string[], options: {
     readonly pooling: Pooling;
@@ -2230,7 +1612,7 @@ interface FeatureExtractor {
   dispose?(): Promise<unknown>;
 }
 
-### build/index.d.mts#FetchOptions
+### .#FetchOptions
 interface FetchOptions {
   readonly render?: "auto" | "never" | "always" | undefined;
   readonly maxAge?: Duration | undefined;
@@ -2243,10 +1625,10 @@ interface FetchOptions {
   readonly archiveDespiteRobots?: boolean | undefined;
 }
 
-### build/index.d.mts#FetchOutcome
+### .#FetchOutcome
 type FetchOutcome = Outcome | "skipped" | "not-html";
 
-### build/index.d.mts#FetchRequest
+### .#FetchRequest
 interface FetchRequest {
   readonly url: string;
   readonly mode: "api" | "page";
@@ -2271,7 +1653,7 @@ interface FetchRequest {
   readonly originalHeaderPrefix?: string | undefined;
 }
 
-### build/index.d.mts#Fetched
+### .#Fetched
 interface Fetched {
   readonly url: string;
   readonly status: number;
@@ -2289,7 +1671,7 @@ interface Fetched {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#FieldCandidate
+### .#FieldCandidate
 interface FieldCandidate {
   readonly span: FieldSpan | null;
   readonly path: string | null;
@@ -2298,7 +1680,7 @@ interface FieldCandidate {
   readonly readings: readonly string[];
 }
 
-### build/index.d.mts#FieldCheck
+### .#FieldCheck
 interface FieldCheck {
   readonly status: FieldStatus;
   readonly kind: string;
@@ -2313,39 +1695,39 @@ interface FieldCheck {
   readonly note: string | null;
 }
 
-### build/index.d.mts#FieldClaim
+### .#FieldClaim
 interface FieldClaim {
   readonly value: string | number;
   readonly kind?: FieldKind | undefined;
 }
 
-### build/index.d.mts#FieldKind
+### .#FieldKind
 type FieldKind = "text" | "number" | "money" | "date" | "url" | "email" | "phone" | `json-ld:${string}`;
 
-### build/index.d.mts#FieldResult
+### .#FieldResult
 interface FieldResult extends FieldCheck {
   readonly capture: string | null;
   readonly fetched_at: string | null;
 }
 
-### build/index.d.mts#FieldSpan
+### .#FieldSpan
 interface FieldSpan {
   readonly start: number;
   readonly end: number;
   readonly in: "text" | "full_text";
 }
 
-### build/index.d.mts#FieldStatus
+### .#FieldStatus
 type FieldStatus = "verified" | "normalized" | "ambiguous" | "not-found" | "held-back" | "invalid";
 
-### build/index.d.mts#FieldsChecked
+### .#FieldsChecked
 interface FieldsChecked {
   readonly fields: Readonly<Record<string, FieldCheck>>;
   readonly summary: ExtractSummary;
   readonly steps: number;
 }
 
-### build/index.d.mts#FileBlobStore
+### .#FileBlobStore
 export declare class FileBlobStore implements BlobStore {
   readonly dir: string;
   constructor(dir: string, options?: FileBlobStoreOptions);
@@ -2356,26 +1738,26 @@ export declare class FileBlobStore implements BlobStore {
   get(hash: string): Promise<Uint8Array | undefined>;
 }
 
-### build/index.d.mts#FileBlobStoreOptions
+### .#FileBlobStoreOptions
 interface FileBlobStoreOptions {
   readonly sync?: boolean | undefined;
 }
 
-### build/index.d.mts#FindIndexOptions
+### .#FindIndexOptions
 interface FindIndexOptions {
   readonly limit: number;
   readonly kind?: string | null | undefined;
   readonly rank?: RankMode | undefined;
 }
 
-### build/index.d.mts#FindOptions
+### .#FindOptions
 interface FindOptions {
   readonly limit?: number | undefined;
   readonly kind?: string | null | undefined;
   readonly rank?: RankMode | undefined;
 }
 
-### build/index.d.mts#Found
+### .#Found
 interface Found {
   readonly doc: string;
   readonly kind: string;
@@ -2390,24 +1772,70 @@ interface Found {
   readonly passage?: Passage | undefined;
 }
 
-### build/index.d.mts#FusedRank
+### .#FusedRank
 interface FusedRank {
   readonly id: string;
   readonly score: number;
   readonly ranks: ReadonlyArray<number | null>;
 }
 
-### build/index.d.mts#HELD_BACK
+### .#HELD_BACK
 export declare const HELD_BACK = "This page asked not to be used as AI input, so its text is held back. Open the URL to read it, or read again with userProvided when a person gave this URL directly (the crawler logs that).";
 
-### build/index.d.mts#HYBRID_DEFAULTS
+### .#HYBRID_DEFAULTS
 export declare const HYBRID_DEFAULTS: {
   readonly candidates: number;
   readonly neighbors: number;
   readonly fusionK: number;
 };
 
-### build/index.d.mts#HybridCrawler
+### .#HostCounts
+export interface HostCounts {
+  readonly failures: number;
+  readonly waits: number;
+}
+
+### .#HostResult
+export type HostResult = "success" | "failure" | "wait" | "neutral";
+
+### .#HostStateStore
+export interface HostStateStore {
+  reserve(host: string, now: number, leaseMs: number): number;
+  record(host: string, result: HostResult): HostCounts;
+  release(host: string, nextAt: number): void;
+  defer(host: string, until: number): void;
+  stop(host: string, until: number, reason: string): void;
+  stopped(host: string, now: number): HostStop | undefined;
+  reset(host?: string): void;
+  validators?(host: string): ValidatorMemo | undefined;
+  noteValidators?(host: string, report: ValidatorReport, now: number): ValidatorMemo;
+}
+
+### .#HostStop
+export interface HostStop {
+  readonly until: number;
+  readonly reason: string;
+}
+
+### .#Hours
+export interface Hours {
+  readonly week: Week;
+  readonly from: "jsonld" | "osm" | "text";
+  readonly raw: string;
+  readonly inferred: boolean;
+  readonly partial?: boolean;
+  readonly season?: string;
+}
+
+### .#HoursComparison
+export interface HoursComparison {
+  readonly status: "same" | "changed" | "new";
+  readonly days: readonly Day[];
+  readonly added: readonly Day[];
+  readonly skipped: readonly Day[];
+}
+
+### .#HybridCrawler
 interface HybridCrawler extends OpenedCrawler {
   find(q: string, options?: SearchOptions): Promise<Found[]>;
   body(capture: string): Promise<Uint8Array | undefined>;
@@ -2417,13 +1845,13 @@ interface HybridCrawler extends OpenedCrawler {
   rankWithin(q: string, docs: readonly string[], options?: RankOptions): Promise<Ranked[]>;
 }
 
-### build/index.d.mts#HybridFindOptions
+### .#HybridFindOptions
 interface HybridFindOptions extends HybridOptions {
   readonly limit?: number | undefined;
   readonly kind?: string | null | undefined;
 }
 
-### build/index.d.mts#HybridOptions
+### .#HybridOptions
 interface HybridOptions {
   readonly candidates?: number | undefined;
   readonly neighbors?: number | undefined;
@@ -2431,7 +1859,7 @@ interface HybridOptions {
   readonly signal?: AbortSignal | undefined;
 }
 
-### build/index.d.mts#HybridSearch
+### .#HybridSearch
 interface HybridSearch {
   readonly embedder: Embedder;
   find(q: string, options?: HybridFindOptions): Promise<Found[]>;
@@ -2439,13 +1867,13 @@ interface HybridSearch {
   embed(options?: EmbedOptions): Promise<EmbedResult>;
 }
 
-### build/index.d.mts#HybridSearchOptions
+### .#HybridSearchOptions
 interface HybridSearchOptions {
   readonly embedder: Embedder;
   readonly store: VectorStore;
 }
 
-### build/index.d.mts#IndexBuild
+### .#IndexBuild
 interface IndexBuild {
   upsert(input: DocInput, now: string): void;
   setLatest(entry: Latest): void;
@@ -2456,13 +1884,13 @@ interface IndexBuild {
   abort(): void;
 }
 
-### build/index.d.mts#IndexCounts
+### .#IndexCounts
 interface IndexCounts {
   readonly docs: number;
   readonly urls: number;
 }
 
-### build/index.d.mts#Indexed
+### .#Indexed
 interface Indexed {
   readonly fetched: Fetched;
   readonly docs: readonly Doc[];
@@ -2470,27 +1898,30 @@ interface Indexed {
   readonly blocked?: string | undefined;
 }
 
-### build/index.d.mts#JsonRecord
+### .#Interval
+export type Interval = readonly [string, string];
+
+### .#JsonRecord
 type JsonRecord = Readonly<Record<string, unknown>>;
 
-### build/index.d.mts#JwkInput
+### .#JwkInput
 type JwkInput = JsonWebKeyInput["key"];
 
-### build/index.d.mts#KEY_DIRECTORY_PATH
+### .#KEY_DIRECTORY_PATH
 export declare const KEY_DIRECTORY_PATH = "/.well-known/http-message-signatures-directory";
 
-### build/index.d.mts#KEY_DIRECTORY_TYPE
+### .#KEY_DIRECTORY_TYPE
 export declare const KEY_DIRECTORY_TYPE = "application/http-message-signatures-directory+json";
 
-### build/index.d.mts#KeyDirectory
+### .#KeyDirectory
 interface KeyDirectory {
   readonly keys: readonly DirectoryKey[];
 }
 
-### build/index.d.mts#KeyInput
+### .#KeyInput
 type KeyInput = KeyObject | string | Uint8Array | JwkInput;
 
-### build/index.d.mts#Latest
+### .#Latest
 interface Latest {
   readonly url: string;
   readonly capture: string;
@@ -2508,7 +1939,22 @@ interface Latest {
   readonly variant?: Variant | undefined;
 }
 
-### build/index.d.mts#MetaChange
+### .#MemoryHostStateStore
+export declare class MemoryHostStateStore implements HostStateStore {
+  constructor(maxHosts?: number);
+  get size(): number;
+  reserve(host: string, now: number, leaseMs: number): number;
+  record(host: string, result: HostResult): HostCounts;
+  release(host: string, nextAt: number): void;
+  defer(host: string, until: number): void;
+  stop(host: string, until: number, reason: string): void;
+  stopped(host: string, now: number): HostStop | undefined;
+  reset(host?: string): void;
+  validators(host: string): ValidatorMemo | undefined;
+  noteValidators(host: string, report: ValidatorReport, now: number): ValidatorMemo;
+}
+
+### .#MetaChange
 interface MetaChange {
   readonly path: string;
   readonly change: "added" | "removed" | "changed";
@@ -2516,29 +1962,29 @@ interface MetaChange {
   readonly after: string | null;
 }
 
-### build/index.d.mts#Money
+### .#Money
 interface Money {
   readonly amount: number;
   readonly currency: string;
   readonly raw: string;
 }
 
-### build/index.d.mts#NO_EMBEDDER
+### .#NO_EMBEDDER
 export declare const NO_EMBEDDER = "hybrid search needs an embedder: open the crawler with the option embedder (transformersEmbedder or ollamaEmbedder), or give --embedder transformers or ollama to the command line";
 
-### build/index.d.mts#NO_OLLAMA
+### .#NO_OLLAMA
 export declare const NO_OLLAMA = "Ollama does not answer: install it from https://ollama.com, then start it with ollama serve";
 
-### build/index.d.mts#NO_PLAYWRIGHT
+### .#NO_PLAYWRIGHT
 export declare const NO_PLAYWRIGHT = "rendering needs the package playwright-core and a browser: npm install playwright-core, then npx playwright-core install chromium-headless-shell. For the MCP server with npx, start it with npx -y -p polite-crawler-mcp -p playwright-core polite-crawler-mcp";
 
-### build/index.d.mts#NO_TRANSFORMERS
+### .#NO_TRANSFORMERS
 export declare const NO_TRANSFORMERS = "the transformers embedder needs the package @huggingface/transformers: npm install @huggingface/transformers. For the MCP server with npx, start it with npx -y -p polite-crawler-mcp -p @huggingface/transformers polite-crawler-mcp --embedder transformers";
 
-### build/index.d.mts#OLLAMA_MODELS
+### .#OLLAMA_MODELS
 export declare const OLLAMA_MODELS: Readonly<Record<string, EmbeddingModel>>;
 
-### build/index.d.mts#OllamaEmbedderOptions
+### .#OllamaEmbedderOptions
 interface OllamaEmbedderOptions {
   readonly model?: string | undefined;
   readonly baseUrl?: string | undefined;
@@ -2551,7 +1997,7 @@ interface OllamaEmbedderOptions {
   readonly timeoutMs?: number | undefined;
 }
 
-### build/index.d.mts#OpenOptions
+### .#OpenOptions
 interface OpenOptions extends Omit<RuntimeOptions, "dir" | "log" | "blobs" | "index"> {
   readonly dir: string;
   readonly onBehalfOf?: readonly string[] | undefined;
@@ -2559,7 +2005,7 @@ interface OpenOptions extends Omit<RuntimeOptions, "dir" | "log" | "blobs" | "in
   readonly embedder?: Embedder | undefined;
 }
 
-### build/index.d.mts#OpenedCrawler
+### .#OpenedCrawler
 interface OpenedCrawler extends PoliteCrawler {
   discover(site: string, options?: DiscoverOptions): Promise<DiscoverResult>;
   crawl(seeds: string | readonly string[], options?: CrawlOptions): CrawlRun;
@@ -2568,7 +2014,10 @@ interface OpenedCrawler extends PoliteCrawler {
   extract(doc: string, fields: Readonly<Record<string, FieldClaim>>, options?: ExtractOptions): Promise<ExtractResult>;
 }
 
-### build/index.d.mts#PRODUCT_LIMITS
+### .#Outcome
+export type Outcome = "ok" | "not-modified" | "redirect" | "challenge" | "payment-required" | "blocked" | "not-found" | "rate-limited" | "unavailable" | "error";
+
+### .#PRODUCT_LIMITS
 export declare const PRODUCT_LIMITS: {
   readonly records: number;
   readonly offers: number;
@@ -2577,7 +2026,33 @@ export declare const PRODUCT_LIMITS: {
   readonly priceChars: number;
 };
 
-### build/index.d.mts#PageOptions
+### .#PageExtract
+export interface PageExtract {
+  readonly title: string;
+  readonly description: string | null;
+  readonly text: string;
+  readonly fullText?: string | undefined;
+  readonly jsonld: readonly Record<string, unknown>[];
+  readonly links: readonly PageLink[];
+  readonly lang: string | null;
+  readonly visibleChars: number;
+  readonly embedded: readonly string[];
+  readonly needsRender: boolean;
+  readonly renderReason: string | null;
+  readonly canonical: string | null;
+  readonly feeds?: readonly string[] | undefined;
+  readonly redirect: string | null;
+  readonly blocked: string | null;
+  readonly notes: readonly string[];
+}
+
+### .#PageLink
+export interface PageLink {
+  readonly href: string;
+  readonly text: string;
+}
+
+### .#PageOptions
 interface PageOptions {
   readonly render: "auto" | "never" | "always";
   readonly maxAgeMs?: number | "auto" | undefined;
@@ -2592,7 +2067,7 @@ interface PageOptions {
   readonly archiveDespiteRobots?: boolean | undefined;
 }
 
-### build/index.d.mts#PageResult
+### .#PageResult
 interface PageResult {
   readonly url: string;
   readonly doc: string | null;
@@ -2616,14 +2091,14 @@ interface PageResult {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#Passage
+### .#Passage
 interface Passage {
   readonly start: number;
   readonly end: number;
   readonly similarity: number;
 }
 
-### build/index.d.mts#PdfOptions
+### .#PdfOptions
 interface PdfOptions {
   readonly maxPages?: number | undefined;
   readonly maxChars?: number | undefined;
@@ -2631,7 +2106,7 @@ interface PdfOptions {
   readonly maxInflatedBytes?: number | undefined;
 }
 
-### build/index.d.mts#PdfText
+### .#PdfText
 interface PdfText {
   readonly title: string | null;
   readonly text: string;
@@ -2640,12 +2115,17 @@ interface PdfText {
   readonly note: string | null;
 }
 
-### build/index.d.mts#PlaywrightRenderer
+### .#PlaywrightRenderer
 interface PlaywrightRenderer extends Renderer {
   readonly open: () => boolean;
 }
 
-### build/index.d.mts#PoliteCrawler
+### .#PolicyOptions
+export interface PolicyOptions extends Partial<PolitenessPolicy> {
+  readonly hosts?: Readonly<Record<string, Partial<PolitenessPolicy>>> | undefined;
+}
+
+### .#PoliteCrawler
 interface PoliteCrawler {
   readonly runtime: StoreRuntime;
   fetch(url: string, options?: FetchOptions): Promise<PageResult>;
@@ -2668,10 +2148,37 @@ interface PoliteCrawler {
   rankWithin?(q: string, docs: readonly string[], options?: RankOptions): Promise<Ranked[]>;
 }
 
-### build/index.d.mts#Pooling
+### .#PolitenessPolicy
+export interface PolitenessPolicy {
+  readonly pageIntervalMs: number;
+  readonly apiIntervalMs: number;
+  readonly renderIntervalMs: number;
+  readonly elapsedFactor: number;
+  readonly elapsedCapMs: number;
+  readonly crawlDelayCapMs: number;
+  readonly maxRedirects: number;
+  readonly maxBytes: number;
+  readonly requestTimeoutMs: number;
+  readonly renderTimeoutMs: number;
+  readonly maxFailures: number;
+  readonly failureStopMs: number;
+  readonly blockedStopMs: number;
+  readonly challengeStopMs: number;
+  readonly paymentStopMs: number;
+  readonly maxRetryAfterMs: number;
+  readonly backoffBaseMs: number;
+  readonly backoffCapMs: number;
+  readonly robotsTtlMs: number;
+  readonly robotsRetryMs: number;
+  readonly robotsRetryCapMs: number;
+  readonly robotsStaleMs: number;
+  readonly heuristicFreshnessCapMs: number;
+}
+
+### .#Pooling
 type Pooling = "mean" | "cls";
 
-### build/index.d.mts#ProductOptions
+### .#ProductOptions
 interface ProductOptions {
   readonly render?: "auto" | "never" | "always" | undefined;
   readonly maxAge?: Duration | undefined;
@@ -2686,7 +2193,7 @@ interface ProductOptions {
   readonly archiveDespiteRobots?: boolean | undefined;
 }
 
-### build/index.d.mts#ProductRead
+### .#ProductRead
 interface ProductRead {
   readonly found: boolean;
   readonly name: string | null;
@@ -2704,7 +2211,7 @@ interface ProductRead {
   readonly steps: number;
 }
 
-### build/index.d.mts#ProductResult
+### .#ProductResult
 interface ProductResult extends Omit<ProductRead, "steps" | "notes"> {
   readonly url: string;
   readonly verified: boolean;
@@ -2722,7 +2229,7 @@ interface ProductResult extends Omit<ProductRead, "steps" | "notes"> {
   readonly note: string | null;
 }
 
-### build/index.d.mts#ProductVariant
+### .#ProductVariant
 interface ProductVariant {
   readonly name: string | null;
   readonly sku: string | null;
@@ -2730,31 +2237,43 @@ interface ProductVariant {
   readonly availability: string | null;
 }
 
-### build/index.d.mts#RECIPE_LIMITS
+### .#QuotaRecord
+export interface QuotaRecord {
+  readonly spent: readonly (readonly [start: number, units: number])[];
+  readonly blockedUntil?: number | undefined;
+  readonly readAt?: number | undefined;
+}
+
+### .#QuotaStore
+export interface QuotaStore {
+  changeQuota(quota: string, key: string, step: (record: QuotaRecord | undefined) => QuotaRecord): QuotaRecord;
+}
+
+### .#RECIPE_LIMITS
 export declare const RECIPE_LIMITS: {
   readonly nameChars: number;
   readonly docIdChars: number;
 };
 
-### build/index.d.mts#RESERVED_RECIPES
+### .#RESERVED_RECIPES
 export declare const RESERVED_RECIPES: readonly string[];
 
-### build/index.d.mts#RankMode
+### .#RankMode
 type RankMode = "exact" | "fast";
 
-### build/index.d.mts#RankOptions
+### .#RankOptions
 interface RankOptions extends HybridOptions {
   readonly rank?: SearchRank | undefined;
 }
 
-### build/index.d.mts#Ranked
+### .#Ranked
 interface Ranked {
   readonly doc: string;
   readonly score: number;
   readonly passage?: Passage | undefined;
 }
 
-### build/index.d.mts#ReadOptions
+### .#ReadOptions
 interface ReadOptions {
   readonly from?: number | undefined;
   readonly length?: number | undefined;
@@ -2763,7 +2282,7 @@ interface ReadOptions {
   readonly at?: string | Date | undefined;
 }
 
-### build/index.d.mts#ReadResult
+### .#ReadResult
 interface ReadResult {
   readonly doc: string;
   readonly kind: string;
@@ -2785,7 +2304,7 @@ interface ReadResult {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#ReadingIndex
+### .#ReadingIndex
 interface ReadingIndex {
   readonly stale: boolean;
   get(doc: string): Doc | undefined;
@@ -2818,7 +2337,7 @@ interface ReadingIndex {
   }): IndexBuild;
 }
 
-### build/index.d.mts#Recipe
+### .#Recipe
 interface Recipe<Input = string> {
   readonly name: string;
   readonly description: string | null;
@@ -2828,13 +2347,13 @@ interface Recipe<Input = string> {
   request(input: Input, options?: RecipeRequestOptions): FetchRequest;
 }
 
-### build/index.d.mts#RecipeCapture
+### .#RecipeCapture
 interface RecipeCapture {
   readonly url: string;
   readonly contentType: string | null;
 }
 
-### build/index.d.mts#RecipeDefinition
+### .#RecipeDefinition
 interface RecipeDefinition<Input = string> {
   readonly name: string;
   readonly description?: string | undefined;
@@ -2847,7 +2366,7 @@ interface RecipeDefinition<Input = string> {
   readonly extract: RecipeExtract;
 }
 
-### build/index.d.mts#RecipeDoc
+### .#RecipeDoc
 interface RecipeDoc {
   readonly doc: string;
   readonly kind: string;
@@ -2861,10 +2380,10 @@ interface RecipeDoc {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#RecipeExtract
+### .#RecipeExtract
 type RecipeExtract = (body: Uint8Array, capture: RecipeCapture) => ReadonlyArray<ExtractedDoc> | Promise<ReadonlyArray<ExtractedDoc>>;
 
-### build/index.d.mts#RecipeRequest
+### .#RecipeRequest
 interface RecipeRequest {
   readonly url: string;
   readonly accept?: string | undefined;
@@ -2872,7 +2391,7 @@ interface RecipeRequest {
   readonly secretParams?: readonly string[] | undefined;
 }
 
-### build/index.d.mts#RecipeRequestOptions
+### .#RecipeRequestOptions
 interface RecipeRequestOptions {
   readonly maxAge?: Duration | undefined;
   readonly onBehalfOf?: readonly string[] | undefined;
@@ -2883,7 +2402,7 @@ interface RecipeRequestOptions {
   readonly deadline?: number | undefined;
 }
 
-### build/index.d.mts#RecipeResult
+### .#RecipeResult
 interface RecipeResult {
   readonly recipe: string;
   readonly url: string;
@@ -2899,7 +2418,7 @@ interface RecipeResult {
   readonly note: string | null;
 }
 
-### build/index.d.mts#RecipeRunOptions
+### .#RecipeRunOptions
 interface RecipeRunOptions extends Omit<RecipeRequestOptions, "deadline"> {
   readonly budget?: Duration | undefined;
   readonly userProvided?: boolean | undefined;
@@ -2907,12 +2426,12 @@ interface RecipeRunOptions extends Omit<RecipeRequestOptions, "deadline"> {
   readonly archiveDespiteRobots?: boolean | undefined;
 }
 
-### build/index.d.mts#RecipeTarget
+### .#RecipeTarget
 type RecipeTarget = CrawlRuntime | {
   readonly runtime: CrawlRuntime;
 };
 
-### build/index.d.mts#RecordInput
+### .#RecordInput
 interface RecordInput {
   readonly source: string;
   readonly kind: string;
@@ -2924,10 +2443,10 @@ interface RecordInput {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }
 
-### build/index.d.mts#RefusedReason
+### .#RefusedReason
 type RefusedReason = "refused" | "download" | "scheme" | "browser";
 
-### build/index.d.mts#ReindexResult
+### .#ReindexResult
 interface ReindexResult {
   readonly captures: number;
   readonly docs: number;
@@ -2943,7 +2462,7 @@ interface ReindexResult {
   }>;
 }
 
-### build/index.d.mts#RenderOptions
+### .#RenderOptions
 interface RenderOptions {
   readonly userAgent: string;
   readonly timeoutMs: number;
@@ -2954,14 +2473,14 @@ interface RenderOptions {
   readonly sign?: ((url: string) => Readonly<Record<string, string>> | undefined) | undefined;
 }
 
-### build/index.d.mts#RenderRefused
+### .#RenderRefused
 export declare class RenderRefused extends Error {
   readonly reason: RefusedReason;
   readonly url: string | undefined;
   constructor(reason: RefusedReason, message: string, url?: string);
 }
 
-### build/index.d.mts#RenderRequest
+### .#RenderRequest
 interface RenderRequest {
   readonly url: string;
   readonly recipe: string;
@@ -2974,7 +2493,7 @@ interface RenderRequest {
   readonly deadline?: number | undefined;
 }
 
-### build/index.d.mts#Rendered
+### .#Rendered
 interface Rendered {
   readonly html: string;
   readonly finalUrl: string;
@@ -2982,20 +2501,62 @@ interface Rendered {
   readonly headers: Readonly<Record<string, string>>;
 }
 
-### build/index.d.mts#Renderer
+### .#Renderer
 interface Renderer {
   render(url: string, options: RenderOptions): Promise<Rendered>;
   close(): Promise<void>;
 }
 
-### build/index.d.mts#RequestSigner
+### .#RequestSigner
 interface RequestSigner {
   readonly keyId: string;
   readonly signatureAgent: string;
   sign(url: URL, now: number): Readonly<Record<string, string>>;
 }
 
-### build/index.d.mts#RuntimeOptions
+### .#Robots
+export interface Robots {
+  readonly groups: readonly RobotsGroup[];
+  readonly sitemaps: readonly string[];
+  readonly signals: readonly string[];
+  readonly fileSignals?: readonly RobotsSignal[] | undefined;
+  readonly unreachable?: string | undefined;
+}
+
+### .#RobotsDecision
+export interface RobotsDecision {
+  readonly allowed: boolean;
+  readonly by: string | undefined;
+  readonly crawlDelaySeconds: number | undefined;
+  readonly rule?: RobotsRule | undefined;
+  readonly groups?: readonly RobotsGroup[] | undefined;
+}
+
+### .#RobotsGroup
+export interface RobotsGroup {
+  readonly agents: readonly string[];
+  readonly line?: number | undefined;
+  readonly rules: readonly RobotsRule[];
+  readonly crawlDelaySeconds: number | undefined;
+  readonly signals?: readonly RobotsSignal[] | undefined;
+}
+
+### .#RobotsRule
+export interface RobotsRule {
+  readonly allow: boolean;
+  readonly pattern: string;
+  readonly line?: number | undefined;
+}
+
+### .#RobotsSignal
+export interface RobotsSignal {
+  readonly key: string;
+  readonly value: string;
+  readonly path: string | undefined;
+  readonly line: number;
+}
+
+### .#RuntimeOptions
 interface RuntimeOptions {
   readonly dir?: string | undefined;
   readonly log?: CaptureLog | undefined;
@@ -3023,19 +2584,19 @@ interface RuntimeOptions {
   readonly traceparentHosts?: readonly string[] | undefined;
 }
 
-### build/index.d.mts#SITEMAP_LIMITS
+### .#SITEMAP_LIMITS
 export declare const SITEMAP_LIMITS: {
-  readonly maxEntries: 50_000;
+  readonly maxEntries: 50000;
   readonly maxDepth: 32;
   readonly maxValue: 4096;
 };
 
-### build/index.d.mts#ScanOptions
+### .#ScanOptions
 interface ScanOptions {
   readonly onDamaged?: ((damaged: DamagedLine) => void) | undefined;
 }
 
-### build/index.d.mts#ScheduleOptions
+### .#ScheduleOptions
 interface ScheduleOptions {
   readonly tick?: Duration | undefined;
   readonly jitter?: Duration | undefined;
@@ -3048,7 +2609,7 @@ interface ScheduleOptions {
   readonly onError?: ((error: Error) => void) | undefined;
 }
 
-### build/index.d.mts#ScheduleResult
+### .#ScheduleResult
 interface ScheduleResult {
   readonly ticks: number;
   readonly checked: number;
@@ -3056,18 +2617,32 @@ interface ScheduleResult {
   readonly last: DaemonTick | null;
 }
 
-### build/index.d.mts#SearchOptions
+### .#ScopeOptions
+export interface ScopeOptions {
+  readonly sameSite?: boolean | undefined;
+  readonly allowHosts?: readonly string[] | undefined;
+}
+
+### .#SearchOptions
 interface SearchOptions extends Omit<FindOptions, "rank">, HybridFindOptions {
   readonly rank?: SearchRank | undefined;
 }
 
-### build/index.d.mts#SearchRank
+### .#SearchRank
 type SearchRank = RankMode | "hybrid";
 
-### build/index.d.mts#SignatureAgentType
+### .#Signals
+export interface Signals {
+  readonly ai_input: AiInput;
+  readonly raw: readonly string[];
+  readonly ai_train?: AiInput | undefined;
+  readonly deciding?: string | undefined;
+}
+
+### .#SignatureAgentType
 type SignatureAgentType = "directory" | "jwks_uri";
 
-### build/index.d.mts#SignatureCheck
+### .#SignatureCheck
 interface SignatureCheck {
   readonly verified: boolean;
   readonly label: string | null;
@@ -3076,30 +2651,30 @@ interface SignatureCheck {
   readonly reason: string | null;
 }
 
-### build/index.d.mts#SignedRequest
+### .#SignedRequest
 interface SignedRequest {
   readonly url: string;
   readonly method?: string | undefined;
   readonly headers: Readonly<Record<string, string | readonly string[] | undefined>>;
 }
 
-### build/index.d.mts#SitemapEntry
+### .#SitemapEntry
 interface SitemapEntry {
   readonly url: string;
   readonly lastmod: string | null;
   readonly changefreq: Changefreq | null;
 }
 
-### build/index.d.mts#SitemapKind
+### .#SitemapKind
 type SitemapKind = "urlset" | "sitemapindex" | "rss" | "atom" | "rdf" | "text" | "unknown";
 
-### build/index.d.mts#SitemapLimits
+### .#SitemapLimits
 interface SitemapLimits {
   readonly maxEntries?: number | undefined;
   readonly maxDepth?: number | undefined;
 }
 
-### build/index.d.mts#SitemapRead
+### .#SitemapRead
 interface SitemapRead {
   readonly kind: SitemapKind;
   readonly entries: readonly SitemapEntry[];
@@ -3108,13 +2683,13 @@ interface SitemapRead {
   readonly notes: readonly string[];
 }
 
-### build/index.d.mts#SqliteHostStateOptions
+### .#SqliteHostStateOptions
 interface SqliteHostStateOptions {
   readonly busyTimeoutMs?: number | undefined;
   readonly pollMs?: number | undefined;
 }
 
-### build/index.d.mts#SqliteHostStateStore
+### .#SqliteHostStateStore
 export declare class SqliteHostStateStore implements HostStateStore, QuotaStore {
   readonly path: string;
   constructor(path: string, options?: SqliteHostStateOptions);
@@ -3132,13 +2707,13 @@ export declare class SqliteHostStateStore implements HostStateStore, QuotaStore 
   close(): void;
 }
 
-### build/index.d.mts#StoreRuntime
+### .#StoreRuntime
 interface StoreRuntime extends CrawlRuntime {
   readonly hostState: HostStateStore;
   close(): Promise<void>;
 }
 
-### build/index.d.mts#StoredChunk
+### .#StoredChunk
 interface StoredChunk {
   readonly chunk: number;
   readonly start: number;
@@ -3146,12 +2721,12 @@ interface StoredChunk {
   readonly vector: Float32Array;
 }
 
-### build/index.d.mts#TRANSFORMERS_MODELS
+### .#TRANSFORMERS_MODELS
 export declare const TRANSFORMERS_MODELS: Readonly<Record<string, EmbeddingModel & {
   readonly pooling: Pooling;
 }>>;
 
-### build/index.d.mts#TextChunk
+### .#TextChunk
 interface TextChunk {
   readonly index: number;
   readonly start: number;
@@ -3159,7 +2734,7 @@ interface TextChunk {
   readonly text: string;
 }
 
-### build/index.d.mts#TextDiff
+### .#TextDiff
 interface TextDiff {
   readonly summary: DiffSummary;
   readonly hunks: readonly DiffHunk[];
@@ -3171,7 +2746,7 @@ interface TextDiff {
   readonly notes: readonly string[];
 }
 
-### build/index.d.mts#TransformersEmbedderOptions
+### .#TransformersEmbedderOptions
 interface TransformersEmbedderOptions {
   readonly model?: string | undefined;
   readonly quantized?: boolean | undefined;
@@ -3185,7 +2760,7 @@ interface TransformersEmbedderOptions {
   readonly batch?: number | undefined;
 }
 
-### build/index.d.mts#TransformersModule
+### .#TransformersModule
 interface TransformersModule {
   pipeline(task: "feature-extraction", model: string, options: {
     readonly dtype: "q8" | "fp32";
@@ -3194,13 +2769,16 @@ interface TransformersModule {
   }): Promise<FeatureExtractor>;
 }
 
-### build/index.d.mts#UrlPattern
+### .#UrlPattern
 type UrlPattern = string | RegExp;
 
-### build/index.d.mts#VECTORS_SCHEMA
+### .#VALIDATOR_MEMO
+export declare const VALIDATOR_MEMO: ValidatorLimits;
+
+### .#VECTORS_SCHEMA
 export declare const VECTORS_SCHEMA = 1;
 
-### build/index.d.mts#VENUE_LIMITS
+### .#VENUE_LIMITS
 export declare const VENUE_LIMITS: {
   readonly pages: number;
   readonly maxPages: number;
@@ -3210,13 +2788,44 @@ export declare const VENUE_LIMITS: {
   readonly nearMetres: number;
 };
 
-### build/index.d.mts#VERSION
+### .#VERSION
 export declare const VERSION = "0.8.9";
 
-### build/index.d.mts#Variant
+### .#ValidatorAnswer
+export type ValidatorAnswer = "not-modified" | "same" | "changed";
+
+### .#ValidatorLimits
+export interface ValidatorLimits {
+  readonly misses: number;
+  readonly probeEvery: number;
+  readonly probeAgeMs: number;
+}
+
+### .#ValidatorMemo
+export interface ValidatorMemo {
+  readonly skipEtag: boolean;
+  readonly etag: ValidatorVerdict;
+  readonly lastModified: ValidatorVerdict;
+  readonly etagMisses: number;
+  readonly dateMisses: number;
+  readonly sinceProbe: number;
+  readonly changedAt: number;
+}
+
+### .#ValidatorReport
+export interface ValidatorReport {
+  readonly etag: boolean;
+  readonly lastModified: boolean;
+  readonly answer: ValidatorAnswer;
+}
+
+### .#ValidatorVerdict
+export type ValidatorVerdict = "unknown" | "works" | "fails";
+
+### .#Variant
 type Variant = "plain" | "rendered";
 
-### build/index.d.mts#VectorCounts
+### .#VectorCounts
 interface VectorCounts {
   readonly texts: number;
   readonly chunks: number;
@@ -3224,7 +2833,7 @@ interface VectorCounts {
   readonly bytes: number;
 }
 
-### build/index.d.mts#VectorHit
+### .#VectorHit
 interface VectorHit {
   readonly sha: string;
   readonly chunk: number;
@@ -3234,7 +2843,7 @@ interface VectorHit {
   readonly docs: readonly string[];
 }
 
-### build/index.d.mts#VectorStore
+### .#VectorStore
 export declare class VectorStore {
   readonly path: string;
   constructor(path: string, options?: VectorStoreOptions);
@@ -3253,12 +2862,12 @@ export declare class VectorStore {
   close(): void;
 }
 
-### build/index.d.mts#VectorStoreOptions
+### .#VectorStoreOptions
 interface VectorStoreOptions {
   readonly busyTimeoutMs?: number | undefined;
 }
 
-### build/index.d.mts#VectorWrite
+### .#VectorWrite
 interface VectorWrite {
   readonly embedder: string;
   readonly dimensions: number;
@@ -3270,7 +2879,7 @@ interface VectorWrite {
   readonly at: string;
 }
 
-### build/index.d.mts#VenueChoice
+### .#VenueChoice
 interface VenueChoice {
   readonly readings: readonly VenueReading[];
   readonly best: VenueReading | null;
@@ -3278,20 +2887,20 @@ interface VenueChoice {
   readonly disagree: readonly Day[];
 }
 
-### build/index.d.mts#VenueLink
+### .#VenueLink
 interface VenueLink {
   readonly url: string;
   readonly text: string;
 }
 
-### build/index.d.mts#VenueLocation
+### .#VenueLocation
 interface VenueLocation {
   readonly address?: string | undefined;
   readonly lat?: number | undefined;
   readonly lon?: number | undefined;
 }
 
-### build/index.d.mts#VenueOptions
+### .#VenueOptions
 interface VenueOptions {
   readonly pages?: number | undefined;
   readonly name?: string | undefined;
@@ -3311,7 +2920,7 @@ interface VenueOptions {
   readonly archiveDespiteRobots?: boolean | undefined;
 }
 
-### build/index.d.mts#VenueOsm
+### .#VenueOsm
 interface VenueOsm {
   readonly value: string;
   readonly url?: string | null | undefined;
@@ -3320,7 +2929,7 @@ interface VenueOsm {
   readonly fetched_at?: string | null | undefined;
 }
 
-### build/index.d.mts#VenuePage
+### .#VenuePage
 interface VenuePage {
   readonly url: string;
   readonly doc: string | null;
@@ -3335,7 +2944,7 @@ interface VenuePage {
   readonly note: string | null;
 }
 
-### build/index.d.mts#VenueRead
+### .#VenueRead
 interface VenueRead {
   readonly readings: readonly VenueReading[];
   readonly phone: string | null;
@@ -3344,7 +2953,7 @@ interface VenueRead {
   readonly steps: number;
 }
 
-### build/index.d.mts#VenueReading
+### .#VenueReading
 interface VenueReading {
   readonly from: "jsonld" | "osm" | "text";
   readonly rank: number;
@@ -3364,7 +2973,7 @@ interface VenueReading {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#VenueResult
+### .#VenueResult
 interface VenueResult {
   readonly url: string;
   readonly home: string | null;
@@ -3382,7 +2991,7 @@ interface VenueResult {
   readonly note: string | null;
 }
 
-### build/index.d.mts#VenueSource
+### .#VenueSource
 interface VenueSource {
   readonly doc?: string | null | undefined;
   readonly url: string | null;
@@ -3392,7 +3001,7 @@ interface VenueSource {
   readonly fetched_at?: string | null | undefined;
 }
 
-### build/index.d.mts#Verified
+### .#Verified
 interface Verified {
   readonly found: boolean;
   readonly start: number | null;
@@ -3401,14 +3010,14 @@ interface Verified {
   readonly count: number;
 }
 
-### build/index.d.mts#VerifyOptions
+### .#VerifyOptions
 interface VerifyOptions {
   readonly capture?: string | undefined;
   readonly userProvided?: boolean | undefined;
   readonly at?: string | Date | undefined;
 }
 
-### build/index.d.mts#VerifyResult
+### .#VerifyResult
 interface VerifyResult {
   readonly doc: string;
   readonly found: boolean;
@@ -3431,38 +3040,38 @@ interface VerifyResult {
   readonly archived?: Archived | undefined;
 }
 
-### build/index.d.mts#VersionAt
+### .#VersionAt
 interface VersionAt {
   readonly version: VersionText | undefined;
   readonly first: string | undefined;
 }
 
-### build/index.d.mts#VersionChoice
+### .#VersionChoice
 type VersionChoice = string | {
   readonly at: string | Date;
 };
 
-### build/index.d.mts#VersionText
+### .#VersionText
 interface VersionText extends DocVersion {
   readonly text: string;
   readonly full_text: string | undefined;
   readonly meta: Readonly<Record<string, unknown>>;
 }
 
-### build/index.d.mts#WATCH_LIMITS
+### .#WATCH_LIMITS
 export declare const WATCH_LIMITS: {
-  readonly floorMs: 3_600_000;
-  readonly everyMs: 86_400_000;
-  readonly budgetMs: 600_000;
+  readonly floorMs: 3600000;
+  readonly everyMs: 86400000;
+  readonly budgetMs: 600000;
   readonly maxPages: 100;
   readonly hostsAtOnce: 8;
-  readonly leaseMs: 120_000;
+  readonly leaseMs: 120000;
 };
 
-### build/index.d.mts#WATCH_SCHEMA
+### .#WATCH_SCHEMA
 export declare const WATCH_SCHEMA = 1;
 
-### build/index.d.mts#WaczResult
+### .#WaczResult
 interface WaczResult extends ArchiveCounts {
   readonly format: "wacz";
   readonly out: string;
@@ -3470,14 +3079,14 @@ interface WaczResult extends ArchiveCounts {
   readonly pages: number;
 }
 
-### build/index.d.mts#WarcResult
+### .#WarcResult
 interface WarcResult extends ArchiveCounts {
   readonly format: "warc";
   readonly out: string;
   readonly bytes: number;
 }
 
-### build/index.d.mts#WatchEntry
+### .#WatchEntry
 interface WatchEntry {
   readonly url: string;
   readonly every_ms: number;
@@ -3501,7 +3110,7 @@ interface WatchEntry {
   readonly leased_until: string | null;
 }
 
-### build/index.d.mts#WatchEvent
+### .#WatchEvent
 interface WatchEvent {
   readonly url: string;
   readonly doc: string | null;
@@ -3520,10 +3129,10 @@ interface WatchEvent {
   readonly note: string | null;
 }
 
-### build/index.d.mts#WatchKind
+### .#WatchKind
 type WatchKind = "new" | "changed" | "unchanged" | "gone" | "refused" | "error";
 
-### build/index.d.mts#WatchList
+### .#WatchList
 interface WatchList {
   add(url: string, options?: WatchOptions): Promise<WatchEntry>;
   remove(url: string): Promise<boolean>;
@@ -3532,7 +3141,7 @@ interface WatchList {
   reschedule?(url: string, options: WatchRescheduleOptions): Promise<WatchEntry | undefined>;
 }
 
-### build/index.d.mts#WatchOptions
+### .#WatchOptions
 interface WatchOptions {
   readonly every?: Duration | undefined;
   readonly render?: "auto" | "never" | "always" | undefined;
@@ -3543,19 +3152,19 @@ interface WatchOptions {
   readonly keepSchedule?: boolean | undefined;
 }
 
-### build/index.d.mts#WatchPending
+### .#WatchPending
 interface WatchPending {
   readonly kind: "changed" | "gone" | "new";
   readonly capture: string | null;
   readonly since: string;
 }
 
-### build/index.d.mts#WatchRescheduleOptions
+### .#WatchRescheduleOptions
 interface WatchRescheduleOptions {
   readonly at: string | Date;
 }
 
-### build/index.d.mts#WatchRow
+### .#WatchRow
 interface WatchRow {
   url: string;
   target: string;
@@ -3587,12 +3196,12 @@ interface WatchRow {
   pend_since: number | null;
 }
 
-### build/index.d.mts#WatchRun
+### .#WatchRun
 interface WatchRun extends AsyncIterable<WatchEvent> {
   readonly summary: Promise<WatchSummary>;
 }
 
-### build/index.d.mts#WatchRunOptions
+### .#WatchRunOptions
 interface WatchRunOptions {
   readonly budgetMs?: number | undefined;
   readonly maxPages?: number | undefined;
@@ -3600,21 +3209,21 @@ interface WatchRunOptions {
   readonly drain?: AbortSignal | undefined;
 }
 
-### build/index.d.mts#WatchRunnerOptions
+### .#WatchRunnerOptions
 interface WatchRunnerOptions extends WatchRunOptions {
   readonly onBehalfOf?: readonly string[] | undefined;
   readonly job?: string | undefined;
   readonly ready?: (() => Promise<void>) | undefined;
 }
 
-### build/index.d.mts#WatchSchedule
+### .#WatchSchedule
 interface WatchSchedule {
   readonly done: Promise<ScheduleResult>;
   stop(grace?: Duration): Promise<ScheduleResult>;
   result(): ScheduleResult;
 }
 
-### build/index.d.mts#WatchState
+### .#WatchState
 interface WatchState {
   readonly state: "present" | "gone";
   readonly sha: string | null;
@@ -3622,10 +3231,10 @@ interface WatchState {
   readonly fetched_at: string | null;
 }
 
-### build/index.d.mts#WatchStop
+### .#WatchStop
 type WatchStop = "done" | "max-pages" | "budget" | "cancelled" | "closed" | "error";
 
-### build/index.d.mts#WatchStore
+### .#WatchStore
 export declare class WatchStore {
   readonly floorMs: number;
   readonly path: string;
@@ -3642,13 +3251,13 @@ export declare class WatchStore {
   close(): void;
 }
 
-### build/index.d.mts#WatchStoreOptions
+### .#WatchStoreOptions
 interface WatchStoreOptions {
   readonly busyTimeoutMs?: number | undefined;
   readonly floorMs?: number | undefined;
 }
 
-### build/index.d.mts#WatchSummary
+### .#WatchSummary
 interface WatchSummary {
   readonly checked: number;
   readonly new: number;
@@ -3665,7 +3274,7 @@ interface WatchSummary {
   readonly elapsed_ms: number;
 }
 
-### build/index.d.mts#WatchUpdate
+### .#WatchUpdate
 interface WatchUpdate {
   readonly next_at: number;
   readonly last_at: number;
@@ -3679,10 +3288,10 @@ interface WatchUpdate {
   }) | null | undefined;
 }
 
-### build/index.d.mts#WebArchive
+### .#WebArchive
 type WebArchive = "wayback" | "commoncrawl";
 
-### build/index.d.mts#WebBotAuthOptions
+### .#WebBotAuthOptions
 interface WebBotAuthOptions {
   readonly privateKey: KeyInput;
   readonly keyId?: string | undefined;
@@ -3692,211 +3301,265 @@ interface WebBotAuthOptions {
   readonly label?: string | undefined;
 }
 
-### build/index.d.mts#WebBotAuthSigner
+### .#WebBotAuthSigner
 interface WebBotAuthSigner extends RequestSigner {
   readonly publicKey: JwkInput;
 }
 
-### build/index.d.mts#WordPart
+### .#Week
+export type Week = Partial<Record<Day, readonly Interval[]>>;
+
+### .#WordPart
 interface WordPart {
   readonly op: "same" | "added" | "removed";
   readonly text: string;
 }
 
-### build/index.d.mts#archiveExtractor
+### .#archiveExtractor
 export declare const archiveExtractor: Extractor;
 
-### build/index.d.mts#archivedDocId
+### .#archivedDocId
 export declare const archivedDocId: (url: string) => string;
 
-### build/index.d.mts#browserMissing
+### .#bodyEncoding
+export declare const bodyEncoding: (bytes: Uint8Array, contentType: string | null) => string;
+
+### .#browserMissing
 export declare const browserMissing: (load?: () => Promise<{
   readonly chromium: {
     executablePath(): string;
   };
 }>) => Promise<string | undefined>;
 
-### build/index.d.mts#captureBody
+### .#cacheKeyOf
+export declare const cacheKeyOf: (value: string) => string;
+
+### .#canonicalUrl
+export declare const canonicalUrl: (value: string) => string;
+
+### .#captureBody
 export declare const captureBody: (runtime: CrawlRuntime, capture: string) => Promise<Uint8Array | undefined>;
 
-### build/index.d.mts#catchUpIndex
+### .#catchUpIndex
 export declare const catchUpIndex: (runtime: CrawlRuntime) => Promise<CatchUpResult | undefined>;
 
-### build/index.d.mts#changeCommand
+### .#changeCommand
 export declare const changeCommand: (command: string, options?: ChangeCommandOptions) => ((event: WatchEvent) => Promise<void>);
 
-### build/index.d.mts#checkFields
+### .#checkFields
 export declare const checkFields: (source: ExtractSource, fields: Readonly<Record<string, FieldClaim>>) => FieldsChecked;
 
-### build/index.d.mts#chooseVenueReadings
+### .#chooseVenueReadings
 export declare const chooseVenueReadings: (readings: readonly VenueReading[]) => VenueChoice;
 
-### build/index.d.mts#chunkText
+### .#chunkText
 export declare const chunkText: (text: string, options: ChunkOptions) => TextChunk[];
 
-### build/index.d.mts#chunkTokensOf
+### .#chunkTokensOf
 export declare const chunkTokensOf: (embedder: Pick<Embedder, "maxInputTokens">) => number;
 
-### build/index.d.mts#crawlSite
+### .#compareHours
+export declare const compareHours: (stored: Week | undefined, reading: Week, options?: {
+  readonly skipSplit?: boolean | undefined;
+}) => HoursComparison;
+
+### .#crawlSite
 export declare const crawlSite: (runtime: CrawlRuntime, seeds: string | readonly string[], options?: CrawlRunOptions) => CrawlRun;
 
-### build/index.d.mts#createHybridSearch
+### .#createHybridSearch
 export declare const createHybridSearch: (runtime: CrawlRuntime, options: HybridSearchOptions) => HybridSearch;
 
-### build/index.d.mts#createRuntime
+### .#createRuntime
 export declare const createRuntime: (options: RuntimeOptions) => StoreRuntime;
 
-### build/index.d.mts#createWebBotAuthSigner
+### .#createWebBotAuthSigner
 export declare const createWebBotAuthSigner: (options: WebBotAuthOptions) => WebBotAuthSigner;
 
-### build/index.d.mts#daemonStateFile
+### .#daemonStateFile
 export declare const daemonStateFile: (dir: string) => string;
 
-### build/index.d.mts#defaultUserAgent
+### .#decide
+export declare const decide: (robots: Robots, tokens: readonly string[], pathAndQuery: string) => RobotsDecision;
+
+### .#decodeBody
+export declare const decodeBody: (bytes: Uint8Array, contentType: string | null) => string;
+
+### .#defaultUserAgent
 export declare const defaultUserAgent: (contact?: string) => string;
 
-### build/index.d.mts#defineRecipe
+### .#defineRecipe
 export declare const defineRecipe: <Input = string>(definition: RecipeDefinition<Input>) => Recipe<Input>;
 
-### build/index.d.mts#diffDocument
+### .#describeWeek
+export declare const describeWeek: (week: Week) => string;
+
+### .#diffDocument
 export declare const diffDocument: (runtime: CrawlRuntime, id: string, options?: DiffOptions) => Promise<DiffResult>;
 
-### build/index.d.mts#diffTexts
+### .#diffTexts
 export declare const diffTexts: (before: DiffInput, after: DiffInput, given?: Partial<DiffLimits>) => TextDiff;
 
-### build/index.d.mts#discoverSite
+### .#disagreements
+export declare const disagreements: (a: Week, b: Week) => Day[];
+
+### .#discoverSite
 export declare const discoverSite: (runtime: CrawlRuntime, site: string, options?: DiscoverRunOptions) => Promise<DiscoverResult>;
 
-### build/index.d.mts#durationMs
+### .#durationMs
 export declare const durationMs: (duration: Duration) => number;
 
-### build/index.d.mts#egressLookup
+### .#egressLookup
 export declare const egressLookup: (policy: EgressOptions, resolve?: EgressResolve) => LookupFunction;
 
-### build/index.d.mts#estimateTokens
+### .#estimateTokens
 export declare const estimateTokens: (text: string, start?: number, end?: number) => number;
 
-### build/index.d.mts#exportWacz
+### .#exportWacz
 export declare const exportWacz: (source: ArchiveSource, options: ArchiveOptions) => Promise<WaczResult>;
 
-### build/index.d.mts#exportWarc
+### .#exportWarc
 export declare const exportWarc: (source: ArchiveSource, options: ArchiveOptions) => Promise<WarcResult>;
 
-### build/index.d.mts#extractDocument
+### .#extractDocument
 export declare const extractDocument: (runtime: CrawlRuntime, id: string, fields: Readonly<Record<string, FieldClaim>>, options?: ExtractOptions) => Promise<ExtractResult>;
 
-### build/index.d.mts#feedDate
+### .#extractPage
+export declare const extractPage: (html: string, pageUrl: string) => PageExtract;
+
+### .#feedDate
 export declare const feedDate: (value: string) => string | null;
 
-### build/index.d.mts#fetchAndIndex
+### .#fetchAndIndex
 export declare const fetchAndIndex: (runtime: CrawlRuntime, request: FetchRequest) => Promise<Indexed>;
 
-### build/index.d.mts#fetchPage
+### .#fetchPage
 export declare const fetchPage: (runtime: CrawlRuntime, url: string, options: PageOptions) => Promise<PageResult>;
 
-### build/index.d.mts#findDocuments
+### .#findDocuments
 export declare const findDocuments: (runtime: CrawlRuntime, q: string, options?: {
   readonly limit?: number | undefined;
   readonly kind?: string | null | undefined;
   readonly rank?: RankMode | undefined;
 }) => Promise<Found[]>;
 
-### build/index.d.mts#formatDiff
+### .#formatDiff
 export declare const formatDiff: (diff: Pick<DiffResult, "summary" | "hunks" | "meta">) => string;
 
-### build/index.d.mts#fuseRanks
+### .#fromCompact
+export declare const fromCompact: (value: string, from?: "osm" | "jsonld") => Hours | undefined;
+
+### .#fromSchemaOrg
+export declare const fromSchemaOrg: (record: Readonly<Record<string, unknown>>, options?: {
+  readonly at?: string | Date | undefined;
+}) => Hours | undefined;
+
+### .#fromText
+export declare const fromText: (text: string) => Array<Hours & {
+  readonly label: string | null;
+}>;
+
+### .#fuseRanks
 export declare const fuseRanks: (lists: ReadonlyArray<readonly string[]>, k?: number) => FusedRank[];
 
-### build/index.d.mts#heldBackMeta
+### .#heldBackMeta
 export declare const heldBackMeta: (meta: Readonly<Record<string, unknown>>) => Record<string, unknown>;
 
-### build/index.d.mts#isHeldBack
+### .#isHeldBack
 export declare const isHeldBack: (doc: {
   readonly ai_input: AiInput;
 }, userProvided?: boolean) => boolean;
 
-### build/index.d.mts#isLoopback
+### .#isLoopback
 export declare const isLoopback: (host: string) => boolean;
 
-### build/index.d.mts#isMailbox
+### .#isMailbox
 export declare const isMailbox: (contact: string) => boolean;
 
-### build/index.d.mts#isPdf
+### .#isPdf
 export declare const isPdf: (body: Uint8Array, contentType: string | null) => boolean;
 
-### build/index.d.mts#isoTime
+### .#isoTime
 export declare const isoTime: (name: string, value: string | Date) => string;
 
-### build/index.d.mts#keyDirectory
+### .#keyDirectory
 export declare const keyDirectory: (publicKeys: readonly KeyInput[]) => KeyDirectory;
 
-### build/index.d.mts#locate
+### .#locate
 export declare const locate: (text: string, quote: string) => Verified;
 
-### build/index.d.mts#locationMatches
+### .#locationMatches
 export declare const locationMatches: (record: Readonly<Record<string, unknown>>, location: VenueLocation) => boolean;
 
-### build/index.d.mts#makeRecord
+### .#makeRecord
 export declare const makeRecord: (input: RecordInput) => CaptureRecord;
 
-### build/index.d.mts#namesVenue
+### .#namesVenue
 export declare const namesVenue: (name: string, page: {
   readonly title: string;
   readonly text: string;
 }) => boolean | undefined;
 
-### build/index.d.mts#ollamaEmbedder
+### .#nextValidatorMemo
+export declare const nextValidatorMemo: (memo: ValidatorMemo | undefined, report: ValidatorReport, now: number) => ValidatorMemo;
+
+### .#ollamaEmbedder
 export declare const ollamaEmbedder: (options?: OllamaEmbedderOptions) => Embedder;
 
-### build/index.d.mts#openCrawler
+### .#openCrawler
 export declare const openCrawler: (options: OpenOptions) => HybridCrawler;
 
-### build/index.d.mts#pickProduct
+### .#parseRobots
+export declare const parseRobots: (input: string) => Robots;
+
+### .#pickProduct
 export declare const pickProduct: (records: readonly JsonRecord[], page: string) => {
   readonly product: JsonRecord | undefined;
   readonly steps: number;
 };
 
-### build/index.d.mts#pickVariant
+### .#pickVariant
 export declare const pickVariant: (product: JsonRecord, page: string) => JsonRecord | undefined;
 
-### build/index.d.mts#playwrightRenderer
+### .#playwrightRenderer
 export declare const playwrightRenderer: (options?: {
   readonly idleMs?: number;
   readonly launch?: (() => Promise<object>) | undefined;
 }) => PlaywrightRenderer;
 
-### build/index.d.mts#productOf
+### .#productOf
 export declare const productOf: (records: readonly JsonRecord[], page: string) => ProductRead;
 
-### build/index.d.mts#rankHoursLinks
+### .#rankHoursLinks
 export declare const rankHoursLinks: (links: readonly PageLink[], home: string) => PageLink[];
 
-### build/index.d.mts#readAmount
+### .#readAmount
 export declare const readAmount: (value: unknown, currency?: string) => number | undefined;
 
-### build/index.d.mts#readDaemonState
+### .#readDaemonState
 export declare const readDaemonState: (dir: string, file?: string) => DaemonState | undefined;
 
-### build/index.d.mts#readDocument
+### .#readDocument
 export declare const readDocument: (runtime: CrawlRuntime, id: string, options?: ReadOptions) => Promise<ReadResult>;
 
-### build/index.d.mts#readJson
+### .#readJson
 export declare const readJson: (body: Uint8Array, capture: RecipeCapture) => unknown;
 
-### build/index.d.mts#readPdf
+### .#readPdf
 export declare const readPdf: (bytes: Uint8Array, options?: PdfOptions) => Promise<PdfText>;
 
-### build/index.d.mts#readProduct
+### .#readProduct
 export declare const readProduct: (target: RecipeTarget, url: string, options?: ProductOptions) => Promise<ProductResult>;
 
-### build/index.d.mts#readSitemap
+### .#readSitemap
 export declare const readSitemap: (text: string, base: string, limits?: SitemapLimits) => SitemapRead;
 
-### build/index.d.mts#readVenue
+### .#readVenue
 export declare const readVenue: (target: RecipeTarget, url: string, options?: VenueOptions) => Promise<VenueResult>;
 
-### build/index.d.mts#recordOverride
+### .#realClock
+export declare const realClock: Clock;
+
+### .#recordOverride
 export declare const recordOverride: (runtime: CrawlRuntime, doc: {
   readonly doc: string;
   readonly url: string | null;
@@ -3907,72 +3570,628 @@ export declare const recordOverride: (runtime: CrawlRuntime, doc: {
   readonly labels?: Readonly<Record<string, string>> | undefined;
 }) => Promise<void>;
 
-### build/index.d.mts#registerRecipe
+### .#registerRecipe
 export declare const registerRecipe: <Input>(extractors: Extractors, recipe: Recipe<Input>) => void;
 
-### build/index.d.mts#reindex
+### .#reindex
 export declare const reindex: (runtime: CrawlRuntime, options?: {
   readonly batch?: number | undefined;
 }) => Promise<ReindexResult>;
 
-### build/index.d.mts#runRecipe
+### .#runRecipe
 export declare const runRecipe: <Input>(target: RecipeTarget, recipe: Recipe<Input>, input: Input, options?: RecipeRunOptions) => Promise<RecipeResult>;
 
-### build/index.d.mts#runWatch
+### .#runWatch
 export declare const runWatch: (runtime: CrawlRuntime, source: WatchStore | (() => Promise<WatchStore>), options?: WatchRunnerOptions) => WatchRun;
 
-### build/index.d.mts#scheduleWatches
+### .#scheduleWatches
 export declare const scheduleWatches: (watch: WatchList, options?: ScheduleOptions) => WatchSchedule;
 
-### build/index.d.mts#startDaemon
+### .#siteOf
+export declare const siteOf: (host: string) => string;
+
+### .#startDaemon
 export declare const startDaemon: (options: DaemonOptions) => Promise<Daemon>;
 
-### build/index.d.mts#transformersEmbedder
+### .#toHoursWeek
+export declare const toHoursWeek: (week: Week) => {
+  readonly hours_week: Partial<Record<Day, readonly [string, string] | null>>;
+  readonly split: readonly Day[];
+};
+
+### .#transformersEmbedder
 export declare const transformersEmbedder: (options?: TransformersEmbedderOptions, load?: () => Promise<TransformersModule>) => Embedder;
 
-### build/index.d.mts#unitVector
+### .#typesOf
+export declare const typesOf: (record: Record<string, unknown>) => string[];
+
+### .#unitVector
 export declare const unitVector: (vector: ArrayLike<number>) => Float32Array;
 
-### build/index.d.mts#venueReadingsOf
+### .#venueReadingsOf
 export declare const venueReadingsOf: (source: VenueSource, options?: {
   readonly location?: VenueLocation | undefined;
 }) => VenueRead;
 
-### build/index.d.mts#verifyQuote
+### .#verifyQuote
 export declare const verifyQuote: (runtime: CrawlRuntime, id: string, quote: string, options?: VerifyOptions) => Promise<VerifyResult>;
 
-### build/index.d.mts#verifySignature
+### .#verifySignature
 export declare const verifySignature: (request: SignedRequest, directory: KeyDirectory, options?: {
   readonly now?: number | undefined;
 }) => SignatureCheck;
 
-### build/index.d.mts#versionAtTime
+### .#versionAtTime
 export declare const versionAtTime: (runtime: CrawlRuntime, id: string, at: string) => VersionAt;
 
-### build/pinned.d.mts#DownloadOptions
+### ./api#API_MAX_BYTES
+export declare const API_MAX_BYTES: number;
+
+### ./api#API_TIMEOUT_MS
+export declare const API_TIMEOUT_MS: number;
+
+### ./api#Answer
+export interface Answer {
+  readonly reply: Reply;
+  readonly classified: Classified;
+}
+
+### ./api#ApiError
+export declare class ApiError extends Error {
+  override readonly name: string;
+}
+
+### ./api#ApiScheduler
+export interface ApiScheduler<S extends Signal = AbortSignal> {
+  run<T>(host: string, task: () => Promise<Paced<T>>, signal?: S): Promise<T>;
+  readonly store: Pick<HostStateStore, "record" | "stop" | "validators" | "noteValidators">;
+}
+
+### ./api#BodyLimitError
+export declare class BodyLimitError extends ApiError {
+  override readonly name: string;
+  readonly limit: number;
+  constructor(message: string, limit: number);
+}
+
+### ./api#Condition
+export interface Condition {
+  readonly etag?: string | undefined;
+  readonly lastModified?: string | undefined;
+  readonly digest: string;
+}
+
+### ./api#Conditions
+export interface Conditions {
+  get(url: string): Condition | undefined;
+  set(url: string, condition: Condition): void;
+}
+
+### ./api#Exchange
+export interface Exchange {
+  readonly method: string;
+  readonly url: string;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: string | null;
+  readonly read?: "text" | "bytes" | "none" | undefined;
+  readonly maxBytes?: number | undefined;
+}
+
+### ./api#FetchLike
+export type FetchLike = (url: string, init: {
+  readonly method: string;
+  readonly headers: Record<string, string>;
+  readonly body?: string;
+  readonly redirect: "manual";
+  readonly signal: AbortSignal;
+}) => Promise<{
+  readonly status: number;
+  readonly statusText: string;
+  readonly headers: {
+    forEach(callback: (value: string, name: string) => void): void;
+  };
+  text(): Promise<string>;
+  arrayBuffer?(): Promise<ArrayBuffer>;
+  readonly body?: {
+    getReader(): {
+      read(): Promise<{
+        readonly done: boolean;
+        readonly value?: Uint8Array | undefined;
+      }>;
+      cancel(reason?: unknown): Promise<void>;
+    };
+  } | null;
+}>;
+
+### ./api#FetchTransportOptions
+export interface FetchTransportOptions {
+  readonly userAgent: string;
+  readonly timeoutMs?: number | undefined;
+  readonly fetch?: FetchLike | undefined;
+  readonly maxBytes?: number | undefined;
+}
+
+### ./api#Grant
+export interface Grant {
+  readonly token: string;
+  readonly until: number;
+}
+
+### ./api#HostReaction
+interface HostReaction {
+  readonly restMs: number;
+  readonly longer: "backoff" | "retry-after" | undefined;
+  readonly stop: HostStop | undefined;
+}
+
+### ./api#KEPT_BODY_MAX
+export declare const KEPT_BODY_MAX: number;
+
+### ./api#KEPT_HEADERS
+export declare const KEPT_HEADERS: readonly string[];
+
+### ./api#KEPT_SEAL_FORMAT
+export declare const KEPT_SEAL_FORMAT = "polite-crawler-kept-sealed/1";
+
+### ./api#KEPT_SEAL_SECRET_MIN
+export declare const KEPT_SEAL_SECRET_MIN = 16;
+
+### ./api#KEPT_STATUSES
+export declare const KEPT_STATUSES: readonly number[];
+
+### ./api#KeepOptions
+interface KeepOptions {
+  readonly headers?: readonly string[] | undefined;
+  readonly maxBody?: number | undefined;
+}
+
+### ./api#Kept
+interface Kept {
+  readonly etag?: string | undefined;
+  readonly lastModified?: string | undefined;
+  readonly status: number;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: string;
+}
+
+### ./api#KeptAnswer
+interface KeptAnswer {
+  readonly status: number;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: string;
+  readonly notModified: boolean;
+}
+
+### ./api#KeptMemory
+interface KeptMemory extends KeptStore {
+  used(): [string, Kept][];
+}
+
+### ./api#KeptReplies
+interface KeptReplies<Extra> {
+  keep(url: string, reply: Reply, extra: Extra): void;
+  get(url: string): Promise<KeptReply<Extra> | undefined>;
+  delete(url: string): void;
+}
+
+### ./api#KeptReply
+interface KeptReply<Extra> {
+  readonly reply: Reply;
+  readonly extra: Extra;
+}
+
+### ./api#KeptStore
+interface KeptStore {
+  get(key: string): Kept | undefined;
+  set(key: string, kept: Kept): void;
+}
+
+### ./api#LINK_MAX_HOPS
+export declare const LINK_MAX_HOPS: number;
+
+### ./api#LinkCheck
+interface LinkCheck {
+  readonly url: string;
+  readonly source?: string | undefined;
+  readonly headers?: Readonly<Record<string, string>> | undefined;
+  readonly maxHops?: number | undefined;
+  readonly redact?: Redact | undefined;
+}
+
+### ./api#LinkResult
+interface LinkResult {
+  readonly url: string;
+  readonly verdict: LinkVerdict;
+  readonly status: number | null;
+  readonly finalUrl: string;
+  readonly hops: readonly string[];
+  readonly reason: string;
+}
+
+### ./api#LinkVerdict
+type LinkVerdict = "live" | "broken" | "unknown";
+
+### ./api#OpenedKept
+interface OpenedKept {
+  readonly entries: [string, Kept][];
+  readonly note?: string | undefined;
+}
+
+### ./api#OutcomeFacts
+interface OutcomeFacts {
+  readonly outcome: Outcome;
+  readonly status: number;
+  readonly retryAfterMs?: number | undefined;
+  readonly spare?: readonly number[] | undefined;
+  readonly result?: HostResult | undefined;
+}
+
+### ./api#Pace
+export interface Pace<S extends Signal = AbortSignal> {
+  readonly scheduler: ApiScheduler<S>;
+  readonly now: () => number;
+  readonly policy?: PolicyOptions | undefined;
+  readonly random?: (() => number) | undefined;
+  readonly traceparentHosts?: readonly string[] | undefined;
+}
+
+### ./api#Polled
+export interface Polled extends Answer {
+  readonly changed: boolean;
+}
+
+### ./api#Quota
+interface Quota {
+  readonly name: string;
+  readonly limit: number;
+  readonly reserve?: number | undefined;
+  readonly window: QuotaWindow;
+}
+
+### ./api#QuotaError
+export declare class QuotaError extends ApiError {
+  override readonly name: string;
+  readonly key: string;
+  readonly resetAt: number;
+  constructor(message: string, key: string, resetAt: number);
+}
+
+### ./api#QuotaGate
+interface QuotaGate {
+  readonly quota: Quota;
+  readonly key: string;
+  take(cost?: number): QuotaState;
+  note(reading: QuotaReading): QuotaState;
+  state(): QuotaState;
+  giveBack?(cost: number, at: number): QuotaState;
+}
+
+### ./api#QuotaGateOptions
+interface QuotaGateOptions {
+  readonly key: string;
+  readonly store?: QuotaStore | undefined;
+  readonly now?: (() => number) | undefined;
+  readonly maxBlockMs?: number | undefined;
+}
+
+### ./api#QuotaHeaders
+interface QuotaHeaders {
+  readonly remaining?: string | undefined;
+  readonly resetAt?: string | undefined;
+  readonly resetAfter?: string | undefined;
+}
+
+### ./api#QuotaReading
+interface QuotaReading {
+  readonly remaining?: number | undefined;
+  readonly resetAt?: number | undefined;
+}
+
+### ./api#QuotaState
+interface QuotaState {
+  readonly used: number;
+  readonly left: number;
+  readonly resetAt?: number | undefined;
+  readonly blockedUntil?: number | undefined;
+  readonly at?: number | undefined;
+}
+
+### ./api#QuotaWindow
+type QuotaWindow = {
+  readonly kind: "rolling";
+  readonly ms: number;
+  readonly buckets?: number | undefined;
+} | {
+  readonly kind: "calendar";
+  readonly unit: "day" | "month";
+  readonly timeZone: string;
+  readonly hour?: number | undefined;
+};
+
+### ./api#ReactionContext
+interface ReactionContext {
+  readonly policy: PolitenessPolicy;
+  readonly now: number;
+  readonly restMs: number;
+  readonly random: () => number;
+}
+
+### ./api#Redact
+export type Redact = (text: string, secrets: readonly string[]) => string;
+
+### ./api#Reply
+export interface Reply {
+  readonly status: number;
+  readonly statusText: string;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: string;
+  readonly bytes?: Uint8Array | undefined;
+}
+
+### ./api#Resend
+export interface Resend {
+  readonly count: number;
+  readonly reason: string;
+}
+
+### ./api#SealOptions
+interface SealOptions {
+  readonly label?: string | undefined;
+}
+
+### ./api#Send
+export interface Send {
+  readonly source: string;
+  readonly host: string;
+  readonly minIntervalMs?: number | undefined;
+  readonly what: string;
+  readonly exchange: Exchange;
+  readonly secrets?: readonly string[] | undefined;
+  readonly redact?: Redact | undefined;
+  readonly tokenRetry?: boolean | undefined;
+  readonly resend?: Resend | undefined;
+}
+
+### ./api#SigV4Credentials
+interface SigV4Credentials {
+  readonly accessKeyId: string;
+  readonly secretAccessKey: string;
+  readonly sessionToken?: string | undefined;
+}
+
+### ./api#SigV4Request
+interface SigV4Request {
+  readonly method: string;
+  readonly url: string;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly payloadHash: string;
+  readonly credentials: SigV4Credentials;
+  readonly region: string;
+  readonly service?: string | undefined;
+  readonly time: Date | number;
+  readonly contentSha256?: boolean | undefined;
+}
+
+### ./api#SigV4Signed
+interface SigV4Signed {
+  readonly url: string;
+  readonly headers: Record<string, string>;
+  readonly host: string;
+  readonly signedHeaders: string;
+  readonly canonicalRequest: string;
+  readonly stringToSign: string;
+  readonly signature: string;
+}
+
+### ./api#Signal
+export interface Signal {
+  readonly aborted: boolean;
+}
+
+### ./api#SignedFetchOptions
+interface SignedFetchOptions {
+  readonly credentials: SigV4Credentials;
+  readonly region: string;
+  readonly service?: string | undefined;
+  readonly now: () => number;
+  readonly payload?: "signed" | "unsigned" | undefined;
+}
+
+### ./api#TOKEN_MARGIN_MS
+export declare const TOKEN_MARGIN_MS: number;
+
+### ./api#Tokens
+export interface Tokens<S extends Signal = AbortSignal> {
+  get(signal?: S): Promise<string>;
+  drop(token?: string): void;
+}
+
+### ./api#Transport
+export type Transport<S extends Signal = AbortSignal> = (exchange: Exchange, signal: S | undefined) => Promise<Reply>;
+
+### ./api#UNSIGNED_PAYLOAD
+export declare const UNSIGNED_PAYLOAD = "UNSIGNED-PAYLOAD";
+
+### ./api#WithQuotaOptions
+interface WithQuotaOptions<A extends readonly unknown[], R> {
+  readonly cost?: number | ((...args: A) => number) | undefined;
+  readonly read?: ((result: R, gate: QuotaGate) => QuotaReading | undefined) | undefined;
+  readonly onError?: ((error: unknown) => void) | undefined;
+}
+
+### ./api#checkLink
+export declare function checkLink<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, check: LinkCheck, signal?: S): Promise<LinkResult>;
+
+### ./api#fetchTransport
+export declare function fetchTransport(options: FetchTransportOptions): Transport;
+
+### ./api#freshUntil
+export declare function freshUntil(header: (name: string) => string | undefined, status: number, fetchedAt: number, lastModified: string | undefined, capMs: number): number | undefined;
+
+### ./api#hasValidator
+export declare function hasValidator(headers: Readonly<Record<string, string>>): boolean;
+
+### ./api#isApiError
+export declare const isApiError: (value: unknown) => value is ApiError;
+
+### ./api#isQuotaError
+export declare const isQuotaError: (value: unknown) => value is QuotaError;
+
+### ./api#isTextType
+export declare function isTextType(contentType: string | undefined): boolean;
+
+### ./api#keepAnswer
+export declare function keepAnswer(store: KeptStore, key: string, answer: {
+  readonly status: number;
+  readonly headers: Readonly<Record<string, string>>;
+  readonly body: string;
+}, options?: KeepOptions): KeptAnswer;
+
+### ./api#keptFetch
+export declare function keptFetch(fetch: FetchLike, store: KeptStore, options?: KeepOptions): FetchLike;
+
+### ./api#keptKey
+export declare function keptKey(url: string, headers: Readonly<Record<string, string>>): string;
+
+### ./api#keptReplies
+export declare function keptReplies<Extra>(): KeptReplies<Extra>;
+
+### ./api#keptRequestHeaders
+export declare function keptRequestHeaders(kept: Kept | undefined, headers: Readonly<Record<string, string>>): Record<string, string>;
+
+### ./api#keptStore
+export declare function keptStore(entries?: Iterable<readonly [string, Kept]>): KeptMemory;
+
+### ./api#memoryQuotaStore
+export declare function memoryQuotaStore(): QuotaStore;
+
+### ./api#openKept
+export declare function openKept(sealed: Uint8Array, secret: string | Uint8Array, options?: SealOptions): Promise<OpenedKept>;
+
+### ./api#outcomeResult
+export declare const outcomeResult: (facts: OutcomeFacts) => HostResult;
+
+### ./api#payloadHash
+export declare function payloadHash(body: string | Uint8Array): Promise<string>;
+
+### ./api#poll
+export declare function poll<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, conditions: Conditions, input: Send, signal?: S): Promise<Polled>;
+
+### ./api#quotaGate
+export declare function quotaGate(quota: Quota, options: QuotaGateOptions): QuotaGate;
+
+### ./api#reactToOutcome
+export declare const reactToOutcome: (facts: OutcomeFacts, counts: HostCounts, context: ReactionContext) => HostReaction;
+
+### ./api#readGrant
+export declare function readGrant(reply: Reply, source: string, issuedAt: number, secrets?: readonly string[], redact?: Redact): Grant;
+
+### ./api#readKept
+export declare function readKept(data: unknown): [string, Kept][];
+
+### ./api#readQuotaHeaders
+export declare function readQuotaHeaders(get: (name: string) => string | null | undefined, names: QuotaHeaders, now: number): QuotaReading | undefined;
+
+### ./api#sealKept
+export declare function sealKept(entries: Iterable<readonly [string, Kept]>, secret: string | Uint8Array, options?: SealOptions): Promise<Uint8Array<ArrayBuffer>>;
+
+### ./api#send
+export declare function send<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, input: Send, signal?: S): Promise<Answer>;
+
+### ./api#sendWithToken
+export declare function sendWithToken<S extends Signal = AbortSignal>(pace: Pace<S>, transport: Transport<S>, tokens: Tokens<S>, input: Send, headers: (token: string) => Readonly<Record<string, string>>, signal?: S): Promise<Answer>;
+
+### ./api#sigV4Encode
+export declare function sigV4Encode(text: string): string;
+
+### ./api#signSigV4
+export declare function signSigV4(request: SigV4Request): Promise<SigV4Signed>;
+
+### ./api#signedFetch
+export declare function signedFetch(fetch: FetchLike, options: SignedFetchOptions): FetchLike;
+
+### ./api#statusLine
+export declare function statusLine(reply: Reply): string;
+
+### ./api#tokenStore
+export declare function tokenStore<S extends Signal = AbortSignal>(grant: (signal: S | undefined) => Promise<Grant>, now: () => number): Tokens<S>;
+
+### ./api#withQuota
+export declare function withQuota<A extends readonly unknown[], R>(gate: QuotaGate | readonly QuotaGate[], call: (...args: A) => Promise<R>, options?: WithQuotaOptions<A, R>): (...args: A) => Promise<R>;
+
+### ./classify#Classified
+export interface Classified {
+  readonly outcome: Outcome;
+  readonly retryAfterMs: number | undefined;
+  readonly note: string | undefined;
+}
+
+### ./classify#STOPS_HOST
+export declare const STOPS_HOST: ReadonlySet<Outcome>;
+
+### ./classify#classify
+export declare const classify: (status: number, header: (name: string) => string | undefined, now: number) => Classified;
+
+### ./classify#isClientError
+export declare const isClientError: (status: number) => boolean;
+
+### ./classify#parseHttpDate
+export declare const parseHttpDate: (value: string | undefined) => number | undefined;
+
+### ./classify#parseRetryAfter
+export declare const parseRetryAfter: (value: string | undefined, now: number) => number | undefined;
+
+### ./hours#dayRange
+export declare const dayRange: (from: Day, to: Day) => Day[];
+
+### ./hours#readRange
+export declare const readRange: (start: string, end: string) => {
+  readonly interval: Interval;
+  readonly inferred: boolean;
+} | undefined;
+
+### ./html#DomNode
+export interface DomNode {
+  readonly nodeType: number;
+  readonly nodeName: string;
+  readonly textContent: string | null;
+  readonly childNodes: ArrayLike<DomNode>;
+  readonly firstChild?: DomNode | null | undefined;
+  readonly nextSibling?: DomNode | null | undefined;
+  readonly parentNode?: DomNode | null | undefined;
+  readonly remove?: (() => void) | undefined;
+}
+
+### ./html#readJsonLd
+export declare const readJsonLd: (sources: readonly string[]) => Record<string, unknown>[];
+
+### ./html#visibleText
+export declare const visibleText: (root: DomNode) => string;
+
+### ./pinned#DownloadOptions
 export interface DownloadOptions {
   readonly tries?: number | undefined;
   readonly redirects?: number | undefined;
   readonly signal?: AbortSignal | undefined;
 }
 
-### build/pinned.d.mts#NoRead
+### ./pinned#NoRead
 export declare class NoRead extends Error {
   readonly file: string;
   readonly tries: readonly PinnedTry[];
   constructor(file: string, tries: readonly PinnedTry[]);
 }
 
-### build/pinned.d.mts#PINNED_TIMEOUT_MS
+### ./pinned#PINNED_TIMEOUT_MS
 export declare const PINNED_TIMEOUT_MS = 3e5;
 
-### build/pinned.d.mts#PinnedClient
+### ./pinned#PinnedClient
 export interface PinnedClient {
   readonly pace: Pace$1;
   readonly transport: Transport$1;
 }
 
-### build/pinned.d.mts#PinnedClientOptions
+### ./pinned#PinnedClientOptions
 export interface PinnedClientOptions {
   readonly userAgent: string;
   readonly timeoutMs?: number | undefined;
@@ -3980,53 +4199,35 @@ export interface PinnedClientOptions {
   readonly clock?: Clock$1 | undefined;
 }
 
-### build/pinned.d.mts#PinnedSource
+### ./pinned#PinnedSource
 export interface PinnedSource {
   readonly url: string;
   readonly sha256: string;
   readonly mirrors?: readonly string[] | undefined;
 }
 
-### build/pinned.d.mts#PinnedTry
+### ./pinned#PinnedTry
 export interface PinnedTry {
   readonly url: string;
   readonly result: string;
 }
 
-### build/pinned.d.mts#downloadPinned
+### ./pinned#downloadPinned
 export declare function downloadPinned(client: PinnedClient, name: string, source: PinnedSource, options?: DownloadOptions): Promise<Uint8Array>;
 
-### build/pinned.d.mts#isNoRead
+### ./pinned#isNoRead
 export declare const isNoRead: (value: unknown) => value is NoRead;
 
-### build/pinned.d.mts#pinnedClient
+### ./pinned#pinnedClient
 export declare function pinnedClient(options: PinnedClientOptions): PinnedClient;
 
-### build/pinned.d.mts#pinnedFile
+### ./pinned#pinnedFile
 export declare function pinnedFile(client: PinnedClient, folder: string, name: string, source: PinnedSource, options?: DownloadOptions): Promise<Uint8Array>;
 
-### build/pinned.d.mts#sha256Of
+### ./pinned#sha256Of
 export declare function sha256Of(bytes: Uint8Array): string;
 
-### build/politeness.d.mts#Clock
-export interface Clock {
-  readonly now: () => number;
-  readonly sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
-}
-
-### build/politeness.d.mts#DEFAULT_POLICY
-export declare const DEFAULT_POLICY: PolitenessPolicy;
-
-### build/politeness.d.mts#HostCounts
-export interface HostCounts {
-  readonly failures: number;
-  readonly waits: number;
-}
-
-### build/politeness.d.mts#HostResult
-export type HostResult = "success" | "failure" | "wait" | "neutral";
-
-### build/politeness.d.mts#HostScheduler
+### ./politeness#HostScheduler
 export declare class HostScheduler {
   readonly store: HostStateStore;
   constructor(clock: Clock, maxActive: number, options?: SchedulerOptions);
@@ -4041,26 +4242,7 @@ export declare class HostScheduler {
   reset(host?: string): void;
 }
 
-### build/politeness.d.mts#HostStateStore
-export interface HostStateStore {
-  reserve(host: string, now: number, leaseMs: number): number;
-  record(host: string, result: HostResult): HostCounts;
-  release(host: string, nextAt: number): void;
-  defer(host: string, until: number): void;
-  stop(host: string, until: number, reason: string): void;
-  stopped(host: string, now: number): HostStop | undefined;
-  reset(host?: string): void;
-  validators?(host: string): ValidatorMemo | undefined;
-  noteValidators?(host: string, report: ValidatorReport, now: number): ValidatorMemo;
-}
-
-### build/politeness.d.mts#HostStop
-export interface HostStop {
-  readonly until: number;
-  readonly reason: string;
-}
-
-### build/politeness.d.mts#HostStopped
+### ./politeness#HostStopped
 export declare class HostStopped extends Error {
   readonly host: string;
   readonly reason: string;
@@ -4068,81 +4250,22 @@ export declare class HostStopped extends Error {
   constructor(host: string, reason: string, until?: number);
 }
 
-### build/politeness.d.mts#MAX_STOP_MS
+### ./politeness#MAX_STOP_MS
 export declare const MAX_STOP_MS: number;
 
-### build/politeness.d.mts#MemoryHostStateStore
-export declare class MemoryHostStateStore implements HostStateStore {
-  constructor(maxHosts?: number);
-  get size(): number;
-  reserve(host: string, now: number, leaseMs: number): number;
-  record(host: string, result: HostResult): HostCounts;
-  release(host: string, nextAt: number): void;
-  defer(host: string, until: number): void;
-  stop(host: string, until: number, reason: string): void;
-  stopped(host: string, now: number): HostStop | undefined;
-  reset(host?: string): void;
-  validators(host: string): ValidatorMemo | undefined;
-  noteValidators(host: string, report: ValidatorReport, now: number): ValidatorMemo;
-}
-
-### build/politeness.d.mts#Paced
+### ./politeness#Paced
 export interface Paced<T> {
   readonly value: T;
   readonly delayMs: number;
 }
 
-### build/politeness.d.mts#PolicyOptions
-export interface PolicyOptions extends Partial<PolitenessPolicy> {
-  readonly hosts?: Readonly<Record<string, Partial<PolitenessPolicy>>> | undefined;
-}
-
-### build/politeness.d.mts#PolitenessPolicy
-export interface PolitenessPolicy {
-  readonly pageIntervalMs: number;
-  readonly apiIntervalMs: number;
-  readonly renderIntervalMs: number;
-  readonly elapsedFactor: number;
-  readonly elapsedCapMs: number;
-  readonly crawlDelayCapMs: number;
-  readonly maxRedirects: number;
-  readonly maxBytes: number;
-  readonly requestTimeoutMs: number;
-  readonly renderTimeoutMs: number;
-  readonly maxFailures: number;
-  readonly failureStopMs: number;
-  readonly blockedStopMs: number;
-  readonly challengeStopMs: number;
-  readonly paymentStopMs: number;
-  readonly maxRetryAfterMs: number;
-  readonly backoffBaseMs: number;
-  readonly backoffCapMs: number;
-  readonly robotsTtlMs: number;
-  readonly robotsRetryMs: number;
-  readonly robotsRetryCapMs: number;
-  readonly robotsStaleMs: number;
-  readonly heuristicFreshnessCapMs: number;
-}
-
-### build/politeness.d.mts#QuotaRecord
-export interface QuotaRecord {
-  readonly spent: readonly (readonly [start: number, units: number])[];
-  readonly blockedUntil?: number | undefined;
-  readonly readAt?: number | undefined;
-}
-
-### build/politeness.d.mts#QuotaStore
-export interface QuotaStore {
-  changeQuota(quota: string, key: string, step: (record: QuotaRecord | undefined) => QuotaRecord): QuotaRecord;
-}
-
-### build/politeness.d.mts#Rest
+### ./politeness#Rest
 export interface Rest {
   readonly ms: number;
   readonly reason: "pace" | "slow" | "retry-after" | "crawl-delay";
 }
 
-### build/politeness.d.mts#RestInput
+### ./politeness#RestInput
 export interface RestInput {
   readonly kind: "page" | "api" | "render";
   readonly elapsedMs: number;
@@ -4151,69 +4274,29 @@ export interface RestInput {
   readonly retryAfterMs?: number | undefined;
 }
 
-### build/politeness.d.mts#SchedulerOptions
+### ./politeness#SchedulerOptions
 export interface SchedulerOptions {
   readonly store?: HostStateStore | undefined;
   readonly leaseMs?: number | undefined;
   readonly fallbackDelayMs?: number | undefined;
 }
 
-### build/politeness.d.mts#VALIDATOR_MEMO
-export declare const VALIDATOR_MEMO: ValidatorLimits;
-
-### build/politeness.d.mts#ValidatorAnswer
-export type ValidatorAnswer = "not-modified" | "same" | "changed";
-
-### build/politeness.d.mts#ValidatorLimits
-export interface ValidatorLimits {
-  readonly misses: number;
-  readonly probeEvery: number;
-  readonly probeAgeMs: number;
-}
-
-### build/politeness.d.mts#ValidatorMemo
-export interface ValidatorMemo {
-  readonly skipEtag: boolean;
-  readonly etag: ValidatorVerdict;
-  readonly lastModified: ValidatorVerdict;
-  readonly etagMisses: number;
-  readonly dateMisses: number;
-  readonly sinceProbe: number;
-  readonly changedAt: number;
-}
-
-### build/politeness.d.mts#ValidatorReport
-export interface ValidatorReport {
-  readonly etag: boolean;
-  readonly lastModified: boolean;
-  readonly answer: ValidatorAnswer;
-}
-
-### build/politeness.d.mts#ValidatorVerdict
-export type ValidatorVerdict = "unknown" | "works" | "fails";
-
-### build/politeness.d.mts#backoffMs
+### ./politeness#backoffMs
 export declare const backoffMs: (attempt: number, baseMs: number, capMs: number, random: () => number) => number;
 
-### build/politeness.d.mts#checkPolicy
+### ./politeness#checkPolicy
 export declare const checkPolicy: (options: PolicyOptions | undefined) => void;
 
-### build/politeness.d.mts#equalJitterMs
+### ./politeness#equalJitterMs
 export declare const equalJitterMs: (attempt: number, baseMs: number, capMs: number, random: () => number) => number;
 
-### build/politeness.d.mts#nextValidatorMemo
-export declare const nextValidatorMemo: (memo: ValidatorMemo | undefined, report: ValidatorReport, now: number) => ValidatorMemo;
-
-### build/politeness.d.mts#policyFor
+### ./politeness#policyFor
 export declare const policyFor: (options: PolicyOptions | undefined, host: string) => PolitenessPolicy;
 
-### build/politeness.d.mts#realClock
-export declare const realClock: Clock;
-
-### build/politeness.d.mts#restAfter
+### ./politeness#restAfter
 export declare const restAfter: (policy: PolitenessPolicy, input: RestInput) => Rest;
 
-### build/politeness.d.mts#validatorsToSend
+### ./politeness#validatorsToSend
 export declare const validatorsToSend: (memo: ValidatorMemo | undefined, stored: {
   readonly etag: boolean;
   readonly lastModified: boolean;
@@ -4222,133 +4305,50 @@ export declare const validatorsToSend: (memo: ValidatorMemo | undefined, stored:
   readonly lastModified: boolean;
 };
 
-### build/robots.d.mts#ALLOW_ALL
-export declare const ALLOW_ALL: Robots;
-
-### build/robots.d.mts#DISALLOW_ALL
+### ./robots#DISALLOW_ALL
 export declare const DISALLOW_ALL: Robots;
 
-### build/robots.d.mts#HTML_ROBOTS
+### ./robots#HTML_ROBOTS
 export declare const HTML_ROBOTS = "robots.txt is a web page, not a robots.txt file (a login or challenge page)";
 
-### build/robots.d.mts#ROBOTS_MAX_BYTES
+### ./robots#ROBOTS_MAX_BYTES
 export declare const ROBOTS_MAX_BYTES: number;
 
-### build/robots.d.mts#Robots
-export interface Robots {
-  readonly groups: readonly RobotsGroup[];
-  readonly sitemaps: readonly string[];
-  readonly signals: readonly string[];
-  readonly fileSignals?: readonly RobotsSignal[] | undefined;
-  readonly unreachable?: string | undefined;
-}
-
-### build/robots.d.mts#RobotsDecision
-export interface RobotsDecision {
-  readonly allowed: boolean;
-  readonly by: string | undefined;
-  readonly crawlDelaySeconds: number | undefined;
-  readonly rule?: RobotsRule | undefined;
-  readonly groups?: readonly RobotsGroup[] | undefined;
-}
-
-### build/robots.d.mts#RobotsGroup
-export interface RobotsGroup {
-  readonly agents: readonly string[];
-  readonly line?: number | undefined;
-  readonly rules: readonly RobotsRule[];
-  readonly crawlDelaySeconds: number | undefined;
-  readonly signals?: readonly RobotsSignal[] | undefined;
-}
-
-### build/robots.d.mts#RobotsRule
-export interface RobotsRule {
-  readonly allow: boolean;
-  readonly pattern: string;
-  readonly line?: number | undefined;
-}
-
-### build/robots.d.mts#RobotsSignal
-export interface RobotsSignal {
-  readonly key: string;
-  readonly value: string;
-  readonly path: string | undefined;
-  readonly line: number;
-}
-
-### build/robots.d.mts#decide
-export declare const decide: (robots: Robots, tokens: readonly string[], pathAndQuery: string) => RobotsDecision;
-
-### build/robots.d.mts#isHtmlRobots
+### ./robots#isHtmlRobots
 export declare const isHtmlRobots: (contentType: string | null | undefined, text: string) => boolean;
 
-### build/robots.d.mts#isProductToken
+### ./robots#isProductToken
 export declare const isProductToken: (value: string) => boolean;
 
-### build/robots.d.mts#matchesPattern
+### ./robots#matchesPattern
 export declare const matchesPattern: (pattern: string, path: string) => boolean;
 
-### build/robots.d.mts#normalizePath
+### ./robots#normalizePath
 export declare const normalizePath: (value: string) => string;
 
-### build/robots.d.mts#parseRobots
-export declare const parseRobots: (input: string) => Robots;
-
-### build/robots.d.mts#productToken
+### ./robots#productToken
 export declare const productToken: (value: string) => string;
 
-### build/robots.d.mts#robotsFromResponse
+### ./robots#robotsFromResponse
 export declare const robotsFromResponse: (status: number, contentType: string | null | undefined, body: Uint8Array | string) => Robots;
 
-### build/robots.d.mts#robotsFromStatus
+### ./robots#robotsFromStatus
 export declare const robotsFromStatus: (status: number, body: string | undefined) => Robots;
 
-### build/robots.d.mts#signalsFor
+### ./robots#signalsFor
 export declare const signalsFor: (robots: Robots, tokens: readonly string[], pathAndQuery: string) => string[];
 
-### build/robots.d.mts#unreachableRobots
+### ./robots#unreachableRobots
 export declare const unreachableRobots: (reason: string) => Robots;
 
-### build/signals.d.mts#AiInput
-export type AiInput = "yes" | "no" | "unset";
-
-### build/signals.d.mts#NO_SIGNALS
+### ./signals#NO_SIGNALS
 export declare const NO_SIGNALS: Signals;
 
-### build/signals.d.mts#Signals
-export interface Signals {
-  readonly ai_input: AiInput;
-  readonly raw: readonly string[];
-  readonly ai_train?: AiInput | undefined;
-  readonly deciding?: string | undefined;
-}
-
-### build/signals.d.mts#metaSignals
+### ./signals#metaSignals
 export declare const metaSignals: (html: string) => string[];
 
-### build/signals.d.mts#readSignals
+### ./signals#readSignals
 export declare const readSignals: (robotsLines: readonly string[], header: (name: string) => string | undefined, pageLines?: readonly string[]) => Signals;
 
-### build/text.d.mts#bodyEncoding
-export declare const bodyEncoding: (bytes: Uint8Array, contentType: string | null) => string;
-
-### build/text.d.mts#decodeBody
-export declare const decodeBody: (bytes: Uint8Array, contentType: string | null) => string;
-
-### build/urls.d.mts#ScopeOptions
-export interface ScopeOptions {
-  readonly sameSite?: boolean | undefined;
-  readonly allowHosts?: readonly string[] | undefined;
-}
-
-### build/urls.d.mts#cacheKeyOf
-export declare const cacheKeyOf: (value: string) => string;
-
-### build/urls.d.mts#canonicalUrl
-export declare const canonicalUrl: (value: string) => string;
-
-### build/urls.d.mts#scopeTest
+### ./urls#scopeTest
 export declare const scopeTest: (starts: readonly URL[], options: ScopeOptions) => ((url: URL) => boolean);
-
-### build/urls.d.mts#siteOf
-export declare const siteOf: (host: string) => string;

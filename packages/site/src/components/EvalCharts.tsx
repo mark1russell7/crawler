@@ -16,7 +16,6 @@ import {
   ORDERS,
   STEPS,
   costsMore,
-  logScale,
   logTicks,
   ordered,
   ratioOf,
@@ -26,6 +25,7 @@ import {
   tickText,
   tokens,
 } from "../lib/eval-a.ts";
+import { cssPlace as pct, linearAxis, logAxis, placeOn, shareOn, shortPlace } from "../lib/plot.ts";
 import "../styles/eval.css";
 
 const EVAL = data as EvalData;
@@ -35,10 +35,10 @@ const BY_SIZE = ordered(CLAIMS, "short");
 /** The axis of the claims: from 400 to 200,000 tokens. */
 const CLAIM_MIN = 400;
 const CLAIM_MAX = 200_000;
-const claimPlace = logScale(CLAIM_MIN, CLAIM_MAX);
+const CLAIM_AXIS = logAxis(CLAIM_MIN, CLAIM_MAX);
+const claimPlace = (value: number): number => shortPlace(CLAIM_AXIS, value);
 const CLAIM_TICKS = logTicks(CLAIM_MIN, CLAIM_MAX);
 
-const pct = (value: number): string => `${String(value)}%`;
 const short = (claim: EvalClaim): string => ratioText(claim).replace(" times ", "× ");
 
 /** The text of the place of the page in the results of `crawl_find`. */
@@ -245,17 +245,18 @@ export function SessionCosts(): ReactElement {
 
   const yMin = 500;
   const yMax = 1_000_000;
-  const place = logScale(yMin, yMax);
+  const claimAxis = linearAxis(1, count);
+  const totalAxis = logAxis(yMin, yMax);
   const yTicks = logTicks(yMin, yMax).filter((tick) => String(tick).startsWith("1"));
-  const x = (n: number): number => ((n - 1) / (count - 1)) * 100;
-  const y = (value: number): number => 100 - place(value);
+  const x = (n: number): number => placeOn(claimAxis, n);
+  const y = (value: number): number => 100 - shortPlace(totalAxis, value);
   const line = (key: "polite" | "markdown"): string =>
     points.map((point) => `${String(x(point.n))},${String(y(point[key]))}`).join(" ");
 
   const onMove = (event: PointerEvent<HTMLDivElement>): void => {
     const box = event.currentTarget.getBoundingClientRect();
     if (box.width <= 0) return;
-    const share = (event.clientX - box.left) / box.width;
+    const share = shareOn(linearAxis(box.left, box.right), event.clientX);
     setAt(Math.max(0, Math.min(count - 1, Math.round(share * (count - 1)))));
   };
   const onKey = (event: KeyboardEvent<HTMLDivElement>): void => {

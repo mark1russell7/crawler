@@ -11,6 +11,7 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
+import { cssPlace, linearAxis, placeOn } from "../lib/plot.ts";
 import type { Trend } from "../lib/runs.ts";
 import { markOffsets } from "../lib/runs.ts";
 
@@ -29,7 +30,8 @@ const share = (value: number | undefined): string =>
 export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
   const { runs, series, max } = trend;
   const [at, setAt] = useState<number | undefined>(undefined);
-  const top = (value: number): number => 100 - (value / max) * 100;
+  const axis = linearAxis(0, max);
+  const top = (value: number): number => 100 - placeOn(axis, value);
   const valueAt = (slot: number, run: number): number | undefined =>
     series[slot - 1]?.points.find((point) => point.run === run)?.share;
 
@@ -43,7 +45,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
 
   const onMove = (event: PointerEvent<HTMLDivElement>): void => {
     const box = event.currentTarget.getBoundingClientRect();
-    if (box.width > 0) setAt(nearest(((event.clientX - box.left) / box.width) * 100));
+    if (box.width > 0) setAt(nearest(placeOn(linearAxis(box.left, box.right), event.clientX)));
   };
 
   const onKey = (event: KeyboardEvent<HTMLDivElement>): void => {
@@ -99,7 +101,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
       <div className="pc-trend-frame">
         <div className="pc-trend-y" aria-hidden="true">
           {trend.ticks.map((tick) => (
-            <span key={tick} style={{ bottom: `${String((tick / max) * 100)}%` }}>
+            <span key={tick} style={{ bottom: cssPlace(placeOn(axis, tick)) }}>
               {tick}%
             </span>
           ))}
@@ -120,7 +122,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
               <span
                 key={tick}
                 className={tick === 0 ? "pc-trend-base" : undefined}
-                style={{ bottom: `${String((tick / max) * 100)}%` }}
+                style={{ bottom: cssPlace(placeOn(axis, tick)) }}
               />
             ))}
           </div>
@@ -148,7 +150,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
           {current !== undefined ? (
             <span
               className="pc-trend-cross"
-              style={{ left: `${String(current.x)}%` }}
+              style={{ left: cssPlace(current.x) }}
               aria-hidden="true"
             />
           ) : null}
@@ -159,8 +161,8 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
                 className={`pc-trend-mark pc-trend-${SHAPES[entry.slot - 1] ?? "circle"} pc-trend-s${String(entry.slot)}${point.run === at ? " pc-hover" : ""}`}
                 style={
                   {
-                    left: `${String(runs[point.run]?.x ?? 0)}%`,
-                    top: `${String(top(point.share))}%`,
+                    left: cssPlace(runs[point.run]?.x ?? 0),
+                    top: cssPlace(top(point.share)),
                     "--dodge": `${String((offsets[`${String(entry.slot)}:${String(point.run)}`] ?? 0) * DODGE)}px`,
                   } as CSSProperties
                 }
@@ -172,7 +174,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
             <div
               className={`pc-tip pc-trend-tip${anchor}`}
               role="tooltip"
-              style={{ left: `${String(current.x)}%` }}
+              style={{ left: cssPlace(current.x) }}
             >
               <span className="pc-trend-tip-day">
                 {current.day}, {current.answered} sites
@@ -204,7 +206,7 @@ export function TrendChart({ trend }: { readonly trend: Trend }): ReactElement {
                         ? "pc-trend-x-end"
                         : undefined
                 }
-                style={{ left: `${String(run.x)}%` }}
+                style={{ left: cssPlace(run.x) }}
               >
                 {run.label}
               </span>

@@ -3,7 +3,6 @@ import data from "../data/eval-a.json";
 import type { EvalData } from "./eval-a.ts";
 import {
   costsMore,
-  logScale,
   logTicks,
   ordered,
   ratioText,
@@ -94,14 +93,6 @@ describe("a session of 30 claims", () => {
 });
 
 describe("the scale and the text", () => {
-  it("places a value on a log scale, and clamps a value outside it", () => {
-    const place = logScale(100, 100_000);
-    expect(place(100)).toBe(0);
-    expect(place(10_000)).toBeCloseTo(66.67, 1);
-    expect(place(100_000)).toBe(100);
-    expect(place(10)).toBe(0);
-  });
-
   it("gives the ticks 1, 2 and 5 of each power of ten, and their text", () => {
     expect(logTicks(400, 200_000)).toEqual([
       500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000,

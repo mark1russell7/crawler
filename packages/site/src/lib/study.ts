@@ -5,6 +5,7 @@
  * page keeps a copy of a number.
  */
 import { HTML_ROBOTS, isHtmlRobots } from "polite-crawler/robots";
+import { linearAxis, type ChartAxis } from "./plot.ts";
 
 export type Role = "training" | "search" | "user" | "control";
 
@@ -270,16 +271,14 @@ export const answered = (study: Study): readonly StudySite[] =>
 export const percent = (part: number, whole: number): number =>
   whole === 0 ? 0 : Math.round((part / whole) * 1000) / 10;
 
-/** The top of the axis of a chart: the next multiple of 5 above the largest value, or of 10 above 50. */
-export const niceMax = (value: number): number => {
-  const step = value > 50 ? 10 : 5;
-  return Math.max(step, Math.ceil(value / step) * step);
-};
-
-/** The ticks of an axis from 0 to `max`. */
-export const ticks = (max: number): readonly number[] => {
-  const step = max > 50 ? 10 : 5;
-  return Array.from({ length: max / step + 1 }, (_, index) => index * step);
+/**
+ * The axis of the shares of a chart, in percent. It starts at 0 and has a tick at each multiple of 5,
+ * or of 10 when the largest value is above 50. Its end is the first tick that holds the largest value.
+ */
+export const shareAxis = (largest: number): ChartAxis => {
+  const step = largest > 50 ? 10 : 5;
+  const steps = Math.max(1, Math.ceil(largest / step));
+  return linearAxis(0, steps * step, steps);
 };
 
 const SMALL = [

@@ -1,0 +1,185 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the places that the figures draw > are the same for the bars and the dots of the study > bars 1`] = `
+"span. | left:0%;
+span. | left:20%;
+span. | left:40%;
+span. | left:60%;
+span. | left:80%;
+span. | left:100%;
+span.pc-rbar-track | --ticks:5;
+span.pc-rbar-part pc-v-N | width:71.6%;
+span.pc-rbar-part pc-v-S | width:16%;
+span.pc-rbar-track | --ticks:5;
+span.pc-rbar-part pc-v-N | width:58.4%;
+span.pc-rbar-part pc-v-S | width:16%;
+span.pc-rbar-track | --ticks:5;
+span.pc-rbar-part pc-v-N | width:12.4%;
+span.pc-rbar-part pc-v-S | width:16%;
+span.pc-rbar-track | --ticks:5;
+span.pc-rbar-part pc-v-N | width:11.6%;
+span.pc-rbar-part pc-v-S | width:16.8%;"
+`;
+
+exports[`the places that the figures draw > are the same for the bars and the dots of the study > dots 1`] = `
+"span. | left:0%;
+span. | left:20%;
+span. | left:40%;
+span. | left:60%;
+span. | left:80%;
+span. | left:100%;
+span.pc-rbar-track pc-dots-track | --ticks:5;
+span.pc-mark pc-mark-training | left:74.4%;
+span.pc-mark pc-mark-training | left:87.6%;
+span.pc-mark pc-mark-search | left:28.4%;
+span.pc-mark pc-mark-user | left:28.4%;"
+`;
+
+exports[`the places that the figures draw > are the same for the trend of one run and of four runs > four runs 1`] = `
+"span. | bottom:0%;
+span. | bottom:14.285714285714285%;
+span. | bottom:28.57142857142857%;
+span. | bottom:42.857142857142854%;
+span. | bottom:57.14285714285714%;
+span. | bottom:71.42857142857143%;
+span. | bottom:85.71428571428571%;
+span. | bottom:100%;
+span.pc-trend-base | bottom:0%;
+span. | bottom:14.285714285714285%;
+span. | bottom:28.57142857142857%;
+span. | bottom:42.857142857142854%;
+span. | bottom:57.14285714285714%;
+span. | bottom:71.42857142857143%;
+span. | bottom:85.71428571428571%;
+span. | bottom:100%;
+polyline.pc-trend-line pc-trend-s1 | 0,57.42857142857143 43.956043956043956,46.857142857142854 67.03296703296702,25.714285714285708 100,40
+polyline.pc-trend-line pc-trend-s2 | 0,69.42857142857143 43.956043956043956,61.714285714285715 67.03296703296702,46.285714285714285 100,56.857142857142854
+polyline.pc-trend-line pc-trend-s3 | 0,83.71428571428571 43.956043956043956,79.71428571428572 67.03296703296702,71.71428571428572 100,77.14285714285714
+polyline.pc-trend-line pc-trend-s4 | 0,50 43.956043956043956,37.42857142857143 67.03296703296702,12.285714285714292 100,29.42857142857143
+polyline.pc-trend-line pc-trend-s5 | 0,84.57142857142857 43.956043956043956,80.57142857142857 67.03296703296702,72.85714285714286 100,78
+polyline.pc-trend-line pc-trend-s6 | 0,70 43.956043956043956,62.57142857142857 67.03296703296702,47.71428571428571 100,57.714285714285715
+span.pc-trend-mark pc-trend-circle pc-trend-s1 | left:0%;top:57.42857142857143%;--dodge:0px;
+span.pc-trend-mark pc-trend-circle pc-trend-s1 | left:43.956043956043956%;top:46.857142857142854%;--dodge:0px;
+span.pc-trend-mark pc-trend-circle pc-trend-s1 | left:67.03296703296702%;top:25.714285714285708%;--dodge:0px;
+span.pc-trend-mark pc-trend-circle pc-trend-s1 | left:100%;top:40%;--dodge:0px;
+span.pc-trend-mark pc-trend-square pc-trend-s2 | left:0%;top:69.42857142857143%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-square pc-trend-s2 | left:43.956043956043956%;top:61.714285714285715%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-square pc-trend-s2 | left:67.03296703296702%;top:46.285714285714285%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-square pc-trend-s2 | left:100%;top:56.857142857142854%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-diamond pc-trend-s3 | left:0%;top:83.71428571428571%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-diamond pc-trend-s3 | left:43.956043956043956%;top:79.71428571428572%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-diamond pc-trend-s3 | left:67.03296703296702%;top:71.71428571428572%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-diamond pc-trend-s3 | left:100%;top:77.14285714285714%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-triangle pc-trend-s4 | left:0%;top:50%;--dodge:0px;
+span.pc-trend-mark pc-trend-triangle pc-trend-s4 | left:43.956043956043956%;top:37.42857142857143%;--dodge:0px;
+span.pc-trend-mark pc-trend-triangle pc-trend-s4 | left:67.03296703296702%;top:12.285714285714292%;--dodge:0px;
+span.pc-trend-mark pc-trend-triangle pc-trend-s4 | left:100%;top:29.42857142857143%;--dodge:0px;
+span.pc-trend-mark pc-trend-ring pc-trend-s5 | left:0%;top:84.57142857142857%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-ring pc-trend-s5 | left:43.956043956043956%;top:80.57142857142857%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-ring pc-trend-s5 | left:67.03296703296702%;top:72.85714285714286%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-ring pc-trend-s5 | left:100%;top:78%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-box pc-trend-s6 | left:0%;top:70%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-box pc-trend-s6 | left:43.956043956043956%;top:62.57142857142857%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-box pc-trend-s6 | left:67.03296703296702%;top:47.71428571428571%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-box pc-trend-s6 | left:100%;top:57.714285714285715%;--dodge:5.5px;
+span.pc-trend-x-start | left:0%;
+span. | left:43.956043956043956%;
+span. | left:67.03296703296702%;
+span.pc-trend-x-end | left:100%;"
+`;
+
+exports[`the places that the figures draw > are the same for the trend of one run and of four runs > one run 1`] = `
+"span. | bottom:0%;
+span. | bottom:20%;
+span. | bottom:40%;
+span. | bottom:60%;
+span. | bottom:80%;
+span. | bottom:100%;
+span.pc-trend-base | bottom:0%;
+span. | bottom:20%;
+span. | bottom:40%;
+span. | bottom:60%;
+span. | bottom:80%;
+span. | bottom:100%;
+span.pc-trend-mark pc-trend-circle pc-trend-s1 | left:50%;top:25.599999999999994%;--dodge:0px;
+span.pc-trend-mark pc-trend-square pc-trend-s2 | left:50%;top:46.4%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-diamond pc-trend-s3 | left:50%;top:71.6%;--dodge:-5.5px;
+span.pc-trend-mark pc-trend-triangle pc-trend-s4 | left:50%;top:12.400000000000006%;--dodge:0px;
+span.pc-trend-mark pc-trend-ring pc-trend-s5 | left:50%;top:72.8%;--dodge:5.5px;
+span.pc-trend-mark pc-trend-box pc-trend-s6 | left:50%;top:47.599999999999994%;--dodge:5.5px;
+span. | left:50%;"
+`;
+
+exports[`the places that the figures draw > are the same for the two charts of token counts, on a log axis > claims 1`] = `
+"span. | left:3.59%;
+span. | left:14.74%;
+span. | left:25.9%;
+span. | left:40.64%;
+span. | left:51.8%;
+span. | left:62.95%;
+span. | left:77.69%;
+span. | left:88.85%;
+span. | left:100%;
+span.pc-eval-minor | left:3.59%;
+span. | left:14.74%;
+span.pc-eval-minor | left:25.9%;
+span.pc-eval-minor | left:40.64%;
+span. | left:51.8%;
+span.pc-eval-minor | left:62.95%;
+span.pc-eval-minor | left:77.69%;
+span. | left:88.85%;
+span.pc-eval-minor | left:100%;
+span.pc-eval-link | left:1.2%;width:34.25%;
+span.pc-eval-mark pc-eval-text | left:0%;
+span.pc-eval-mark pc-eval-markdown | left:1.2%;
+span.pc-eval-mark pc-eval-polite | left:35.45%;
+span.pc-eval-link | left:35.2%;width:12.869999999999997%;
+span.pc-eval-mark pc-eval-text | left:42.69%;
+span.pc-eval-mark pc-eval-markdown | left:48.07%;
+span.pc-eval-mark pc-eval-polite | left:35.2%;
+span.pc-eval-link | left:39.68%;width:56.910000000000004%;
+span.pc-eval-mark pc-eval-text | left:87.19%;
+span.pc-eval-mark pc-eval-markdown | left:96.59%;
+span.pc-eval-mark pc-eval-polite | left:39.68%;
+span.pc-eval-link | left:36.65%;width:63.35%;
+span.pc-eval-mark pc-eval-text | left:100%;
+span.pc-eval-mark pc-eval-markdown | left:100%;
+span.pc-eval-mark pc-eval-polite | left:36.65%;
+span.pc-eval-step pc-eval-step-fetch | flex-grow:260;
+span.pc-eval-step pc-eval-step-find | flex-grow:2601;
+span.pc-eval-step pc-eval-step-read | flex-grow:740;
+span.pc-eval-step pc-eval-step-verify | flex-grow:300;"
+`;
+
+exports[`the places that the figures draw > are the same for the two charts of token counts, on a log axis > session 1`] = `
+"span. | top:90.88%;
+span. | top:60.59%;
+span. | top:30.290000000000006%;
+span. | top:0%;
+span. | top:90.88%;
+span. | top:60.59%;
+span. | top:30.290000000000006%;
+span. | top:0%;
+span.pc-eval-ahead | left:66.66666666666666%;
+polyline.pc-eval-line pc-eval-markdown | 0,100 33.33333333333333,62.93 66.66666666666666,23.299999999999997 100,11.409999999999997
+polyline.pc-eval-line pc-eval-polite | 0,61.1 33.33333333333333,56.95 66.66666666666666,52.93 100,50.34
+span. | left:0%;
+span. | left:300%;
+span. | left:633.3333333333333%;
+span. | left:100%;"
+`;
+
+exports[`the places that the figures draw > are the same for the week of a venue 1`] = `
+"span.pc-week-bar | left:21.73913043478261%;width:36.95652173913043%;
+span.pc-week-bar | left:1.4492753623188406%;width:28.985507246376812%;
+span.pc-week-bar | left:56.52173913043478%;width:39.85507246376812%;
+span.pc-week-bar | left:35.869565217391305%;width:51.01449275362319%;
+span. | left:8.695652173913043%;transform:translateX(-50%);
+span. | left:21.73913043478261%;transform:translateX(-50%);
+span. | left:34.78260869565217%;transform:translateX(-50%);
+span. | left:47.82608695652174%;transform:translateX(-50%);
+span. | left:60.86956521739131%;transform:translateX(-50%);
+span. | left:73.91304347826086%;transform:translateX(-50%);
+span. | left:86.95652173913044%;transform:translateX(-50%);
+span. | left:100%;transform:translateX(-100%);"
+`;

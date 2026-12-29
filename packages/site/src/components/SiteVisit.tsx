@@ -17,11 +17,13 @@ import {
   statsOf,
   statusText,
 } from "../lib/site-visit.ts";
+import { linearAxis, placeOn, timeStrip } from "../lib/plot.ts";
 import "../styles/owner-figures.css";
 
 const MINUTE = 60_000;
 /** The wait bar shows up to this time to scale: the longest Crawl-delay that the crawler obeys. */
 const BAR_SPAN = 60_000;
+const BAR_AXIS = linearAxis(0, BAR_SPAN);
 /** The animation shows the next row of the log after this time. */
 const STEP_MS = 700;
 /** A gap of this time or more between two rows gets a line of its own. */
@@ -104,8 +106,7 @@ const zoomOf = (rows: readonly VisitRow[]): (typeof ZOOMS)[number] => {
 /** This function gives the label of a time on the axis of the zoom. */
 const tickText = (ms: number): string =>
   ms === 0 ? "0:00" : ms % MINUTE === 0 ? `${String(ms / MINUTE)} min` : `${String(ms / 1000)} s`;
-const pct = (ms: number): string =>
-  `${((Math.max(0, Math.min(VISIT_SPAN, ms)) / VISIT_SPAN) * 100).toFixed(3)}%`;
+const pct = timeStrip(0, VISIT_SPAN);
 
 /** This function names the class of an answer, for its color. */
 const toneOf = (row: VisitRow): string => {
@@ -173,7 +174,7 @@ const LogRow = ({ row }: { readonly row: VisitRow }): ReactElement => {
         {wait !== null ? (
           <p className={`pc-visit-then pc-visit-wait-${wait.kind}`}>
             <span className="pc-visit-bar" aria-hidden="true">
-              <span style={{ width: `${((barMs / BAR_SPAN) * 100).toFixed(2)}%` }} />
+              <span style={{ width: `${placeOn(BAR_AXIS, barMs).toFixed(2)}%` }} />
             </span>
             <span>Then {waitText(wait, end)}</span>
           </p>
@@ -251,8 +252,7 @@ export default function SiteVisit(): ReactElement {
   const about = SCENARIOS.find((one) => one.id === scenario)!;
   const zoom = zoomOf(visit?.rows ?? []);
   const ZOOM = zoom.span;
-  const zpct = (ms: number): string =>
-    `${((Math.max(0, Math.min(ZOOM, ms)) / ZOOM) * 100).toFixed(3)}%`;
+  const zpct = timeStrip(0, ZOOM);
 
   const summary =
     visit === null || whole === undefined

@@ -6,7 +6,8 @@
 import study from "../data/robots-study.json";
 import { STUDY_LIMIT_TEXT } from "../lib/data-stamps.ts";
 import type { Study } from "../lib/study.ts";
-import { agentRows, formatDay, niceMax, summarize } from "../lib/study.ts";
+import { cssPlace, linearAxis, placeOn } from "../lib/plot.ts";
+import { agentRows, formatDay, shareAxis, summarize } from "../lib/study.ts";
 
 const data = study as unknown as Study;
 const rows = agentRows(data);
@@ -14,10 +15,11 @@ const summary = summarize(data);
 const gpt = data.agents.findIndex((agent) => agent.token === "GPTBot");
 const cells = data.sites.map((site) => site.p[gpt] ?? ".");
 const compare = ["GPTBot", "Claude-User", "Googlebot"].map((token) => rows.find((row) => row.token === token)!);
-const max = niceMax(Math.max(...compare.map((row) => row.share)));
+const { max } = shareAxis(Math.max(...compare.map((row) => row.share)));
+const axis = linearAxis(0, max / 100);
 const day = formatDay(data.fetched.from);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const width = (sites: number): string => `width:${String((sites / summary.answered / (max / 100)) * 100)}%`;
+const width = (sites: number): string => `width:${cssPlace(placeOn(axis, sites / summary.answered))}`;
 const keys = [
   { code: "N", text: "refuses GPTBot by name" },
   { code: "S", text: "refuses all bots" },

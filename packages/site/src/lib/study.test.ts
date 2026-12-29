@@ -7,11 +7,10 @@ import {
   answerOf,
   companies,
   formatDay,
-  niceMax,
   pack,
   runCommit,
+  shareAxis,
   summarize,
-  ticks,
   toCsv,
   unpack,
   verdictOf,
@@ -218,11 +217,12 @@ describe("the numbers of the study", () => {
   });
 
   it("gives an axis that holds the largest value", () => {
-    expect(niceMax(19)).toBe(20);
-    expect(niceMax(22)).toBe(25);
-    expect(niceMax(25)).toBe(25);
-    expect(niceMax(0)).toBe(5);
-    expect(ticks(25)).toEqual([0, 5, 10, 15, 20, 25]);
+    expect([0, 19, 22, 25, 50, 50.1, 97].map((value) => shareAxis(value).max)).toEqual([
+      5, 20, 25, 25, 50, 60, 100,
+    ]);
+    expect(shareAxis(25).ticks).toEqual([0, 5, 10, 15, 20, 25]);
+    expect(shareAxis(0).ticks).toEqual([0, 5]);
+    expect(shareAxis(55).ticks).toEqual([0, 10, 20, 30, 40, 50, 60]);
   });
 
   it("writes the date in one format", () => {

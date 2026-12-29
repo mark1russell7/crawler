@@ -19,6 +19,7 @@
     "@types/node": "^26.6.4",
     "@vitest/coverage-v8": "^5.0.3",
     "playwright-core": "^1.64.0",
+    "preact-render-to-string": "^6.8.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
     "vitest": "^5.0.3"
@@ -33,6 +34,7 @@
     "@mark1russell7/rigor-statistics": "^0.2.2",
     "@mark1russell7/site-pages": "^0.9.0",
     "@mark1russell7/text": "^0.0.28",
+    "@mark1russell7/visuals": "^0.8.0",
     "@pagefind/default-ui": "^1.5.2",
     "astro": "^7.3.8",
     "polite-crawler": "workspace:*",

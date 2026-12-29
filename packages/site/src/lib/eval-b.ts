@@ -210,22 +210,6 @@ export const usd = (value: number, digits = 4): string => `$${value.toFixed(digi
 /** This function writes a count of tokens: "35,628". */
 export const tokens = (value: number): string => Math.round(value).toLocaleString("en-US");
 
-/** A linear scale from 0 to `max`: it gives the place of a value in percent, from 0 to 100. */
-export function linearScale(max: number): (value: number) => number {
-  return (value) => {
-    const place = (Math.max(0, Math.min(max, value)) / max) * 100;
-    return Math.round(place * 100) / 100;
-  };
-}
-
-/** The ticks of a linear axis: 0, `step`, 2 × `step` and on, to `max` or less. */
-export function linearTicks(max: number, step: number): number[] {
-  const ticks: number[] = [];
-  for (let index = 0; index * step <= max + 1e-9; index++)
-    ticks.push(Math.round(index * step * 1e6) / 1e6);
-  return ticks;
-}
-
 /**
  * This function gives the next selection in a list of `count` items after a key, or undefined when
  * the key does not move the selection.

@@ -1,0 +1,20 @@
+{
+  "packages": {
+    "polite-crawler": {
+      "dir": "packages/polite-crawler",
+      "mutate": [
+        "src/classify.ts",
+        "src/hoststate.ts",
+        "src/politeness.ts",
+        "src/reaction.ts",
+        "src/robots.ts",
+        "src/signals.ts",
+        "src/urls.ts"
+      ],
+      "vitestConfig": "vitest.mutation.config.ts",
+      "stryker": {
+        "inPlace": true
+      }
+    }
+  }
+}

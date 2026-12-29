@@ -14,15 +14,6 @@ List the MCP server in the directories that need a submission, then post polite-
 - Waits for: `eval`, `eval-b`
 - What Mark does: Read the prepared post text, then post it from your Hacker News account.
 
-## Later
-
-### `v1`: Version 1.0
-
-1.0 promises that the API does not break. The MCP move (0.2.0), the API review and its reports (0.2.1) are done. It waits for the real Claude Code eval (part B), the launch (Show HN), and some weeks of use by people outside this project.
-
-- Area: Release and CI
-- Waits for: `mcp-host`, `api-review`, `eval-b`, `showhn`, `rel020`
-
 ## Shipped
 
 ### `study-recompute`: The robots.txt study: count the rules again with each version of the parser
@@ -747,6 +738,18 @@ Eight reviewers read the crawler, the site and a private consumer line by line a
 - Started: 2026-10-12
 - Shipped: 2026-10-12
 - [The review, with each finding's outcome](https://claude.ai/artifact/DTr9RptAkCpwUAZ6VHdinu)
+
+## Dropped
+
+The plan does not have these items at this time. No goal of the project needs them. An item comes back when a goal needs it.
+
+### `v1`: Version 1.0
+
+1.0 promises that the API does not break. The MCP move (0.2.0), the API review and its reports (0.2.1) are done. It waits for the real Claude Code eval (part B), the launch (Show HN), and some weeks of use by people outside this project.
+
+- Area: Release and CI
+- Waits for: `mcp-host`, `api-review`, `eval-b`, `showhn`, `rel020`
+- Dropped: 2026-12-03
 
 ## Never
 

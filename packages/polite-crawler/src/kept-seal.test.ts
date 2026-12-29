@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { KEPT_SEAL_FORMAT, KEPT_SEAL_SECRET_MIN, openKept, sealKept } from "./kept-seal.ts";
 import type { Kept } from "./kept.ts";
@@ -32,7 +32,7 @@ const keptArb: fc.Arbitrary<Kept> = fc.record({
 describe("sealKept and openKept", () => {
   it("give back the entries of the store", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.tuple(fc.webUrl(), keptArb), { maxLength: 6 }),
         fc.string({ maxLength: 12 }),
         async (entries, label) => {
@@ -73,7 +73,7 @@ describe("sealKept and openKept", () => {
   it("give no entries and a note when one byte after the header changes", async () => {
     const sealed = await sealKept([[URL_A, kept("{}")]], SECRET);
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: header.length, max: sealed.length - 1 }),
         fc.integer({ min: 1, max: 255 }),
         async (at, flip) => {

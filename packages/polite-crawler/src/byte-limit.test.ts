@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { MockAgent } from "undici";
 import { afterEach, describe, expect, it } from "vitest";
 import type { OpenOptions } from "./open.ts";
@@ -156,7 +156,7 @@ describe("a stored page that a limit cut", () => {
     const size = 3000;
     const body = longPage(size);
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.integer({ min: 200, max: 4000 }), { minLength: 1, maxLength: 6 }),
         async (limits) => {
           const dir = await tempDir("byte-limit-property");

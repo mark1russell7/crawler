@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   HTML_ROBOTS,
@@ -32,8 +32,8 @@ const robotsText = fc.array(line, { maxLength: 60 }).map((lines) => lines.join("
 const path = fc.webPath().map((value) => (value.length === 0 ? "/" : value));
 
 describe("robots.txt matching, for each input", () => {
-  it("never throws, and decide always answers", () => {
-    fc.assert(
+  it("never throws, and decide always answers", async () => {
+    await fc.assert(
       fc.property(fc.oneof(robotsText, fc.string({ maxLength: 8000 })), path, (text, at) => {
         const decision = decide(parseRobots(text), ["PoliteCrawler", "Claude-User"], at);
         expect(typeof decision.allowed).toBe("boolean");
@@ -41,13 +41,13 @@ describe("robots.txt matching, for each input", () => {
     );
   });
 
-  it("always permits /robots.txt, and an empty Disallow never blocks", () => {
-    fc.assert(
+  it("always permits /robots.txt, and an empty Disallow never blocks", async () => {
+    await fc.assert(
       fc.property(robotsText, (text) => {
         expect(decide(parseRobots(text), ["PoliteCrawler"], "/robots.txt").allowed).toBe(true);
       }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(path, (at) => {
         expect(
           decide(parseRobots("User-agent: *\nDisallow:\n"), ["PoliteCrawler"], at).allowed,
@@ -56,11 +56,11 @@ describe("robots.txt matching, for each input", () => {
     );
   });
 
-  it("gives the same decision for the percent-encoded and the plain form of an unreserved character", () => {
+  it("gives the same decision for the percent-encoded and the plain form of an unreserved character", async () => {
     const unreserved = fc.constantFrom(
       ..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~".split(""),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.array(unreserved, { minLength: 1, maxLength: 20 }),
         robotsText,
@@ -77,8 +77,8 @@ describe("robots.txt matching, for each input", () => {
     );
   });
 
-  it("matches a pattern with no star exactly as a prefix", () => {
-    fc.assert(
+  it("matches a pattern with no star exactly as a prefix", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^\/[a-z/]{0,12}$/),
         fc.stringMatching(/^\/[a-z/]{0,20}$/),
@@ -100,8 +100,8 @@ describe("robots.txt matching, for each input", () => {
     expect(performance.now() - started).toBeLessThan(2000);
   });
 
-  it("reduces each user agent to the product token that a group names", () => {
-    fc.assert(
+  it("reduces each user agent to the product token that a group names", async () => {
+    await fc.assert(
       fc.property(
         fc.stringMatching(/^[A-Za-z][A-Za-z_-]{0,15}$/),
         fc.stringMatching(/^\d\.\d{1,2}$/),
@@ -152,8 +152,8 @@ describe("the product token of a long browser header", () => {
       (match[1] ?? "").toLowerCase(),
     );
 
-  it("finds the same products as the scan before 0.2.0", () => {
-    fc.assert(
+  it("finds the same products as the scan before 0.2.0", async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[A-Za-z0-9_./;() -]{0,40}$/), (rest) => {
         const header = `Mozilla/5.0 ${rest}`;
         const expected = before(header).find((product) => !BROWSER.has(product));

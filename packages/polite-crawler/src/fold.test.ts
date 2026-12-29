@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { fold, foldText, locate, parseQuery, snippetOf, tokensOf } from "./fold.ts";
 
@@ -53,8 +53,8 @@ describe("quote verification", () => {
 });
 
 describe("the positions of a folded text", () => {
-  it("point each unit back at its source", () => {
-    fc.assert(
+  it("point each unit back at its source", async () => {
+    await fc.assert(
       fc.property(
         fc.string({ unit: "grapheme", maxLength: 200 }),
         fc.constantFrom("quote", "search"),
@@ -71,8 +71,8 @@ describe("the positions of a folded text", () => {
     );
   });
 
-  it("find each slice of a text after its quotes, dashes and spaces change", () => {
-    fc.assert(
+  it("find each slice of a text after its quotes, dashes and spaces change", async () => {
+    await fc.assert(
       fc.property(
         fc.string({ unit: "grapheme-ascii", minLength: 40, maxLength: 300 }),
         fc.nat(),

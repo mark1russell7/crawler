@@ -1,5 +1,11 @@
 # polite-crawler
 
+## 0.8.10
+
+### Patch Changes
+
+- 2a58fb7: The PDF reader uses `unpdf` 3. PATCH: the public API does not change.
+
 ## 0.8.9
 
 ### Patch Changes

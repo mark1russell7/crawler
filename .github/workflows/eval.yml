@@ -98,12 +98,12 @@ jobs:
           # gives the default ref of the event.
           ref: ${{ needs.gate.outputs.tag }}
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@5ed5ba9613f48fce4c744bfbbced960d026438ac # main
 
       # The live fetch, the WACZ export and the count. A claim that is not verified fails this step.
       - name: Measure

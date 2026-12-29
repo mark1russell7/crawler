@@ -10,6 +10,6 @@ import * as fc from "fast-check";
 export const PROPERTY_SEED = 20_261_229;
 
 const fromEnv = process.env["FC_SEED"];
-fc.configureGlobal({
-  seed: fromEnv === undefined || fromEnv === "" ? PROPERTY_SEED : Number.parseInt(fromEnv, 10),
-});
+const seed = fromEnv === undefined || fromEnv === "" ? PROPERTY_SEED : Number(fromEnv);
+if (!Number.isSafeInteger(seed)) throw new Error(`FC_SEED is not an integer: ${fromEnv}`);
+fc.configureGlobal({ seed });

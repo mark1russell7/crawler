@@ -1,0 +1,76 @@
+# The mutation tests of polite-crawler (reusable-mutation.yml of the template). The lane file mutation.json has the modules of the host
+# schedule and of robots.txt as one part, on one runner. Stryker operates in place, because some tests read files next to the package.
+# The lane has no gate yet: the first full run gives the baseline. A run with no score fails.
+# A pull request that changes the lane or the test config starts a dry run: the tests under Stryker, with
+# no mutant. Each other pull request starts the plan only. A person starts a full run on a branch with:
+# gh workflow run mutation.yml --ref <branch>
+#
+# The workflow starts on each pull request, so the summary check "Mutation OK" is always there for the ruleset. The job
+# "changes" decides between the dry run and the plan only.
+name: Mutation
+
+on:
+  schedule:
+    # Each scheduled heavy run of the account has its own minute.
+    - cron: "37 5 * * 1"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Start only the tests, with no mutant.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push cancels the dry run of a pull request. A full run is not cancelled.
+concurrency:
+  group: mutation-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The plan, one runner for the tests, and the gate.
+  STATED_JOBS: 3
+  STATED_JOB_MINUTES: 120
+  STATED_REASON: one runner for the mutants of polite-crawler
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      match: ${{ steps.changes.outputs.match }}
+    steps:
+      - id: changes
+        uses: mark1russell7/template/.github/actions/changes@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        with:
+          paths: |
+            mutation.json
+            mutation-disables.json
+            .github/workflows/mutation.yml
+            packages/polite-crawler/vitest.mutation.config.ts
+            packages/polite-crawler/fast-check.config.ts
+            pnpm-lock.yaml
+
+  mutation:
+    needs: changes
+    uses: mark1russell7/template/.github/workflows/reusable-mutation.yml@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+    with:
+      dry-run: ${{ (github.event_name == 'pull_request' && needs.changes.outputs.match == 'true') || inputs.dry-run == true }}
+      plan-only: ${{ github.event_name == 'pull_request' && needs.changes.outputs.match != 'true' }}
+
+  mutation-ok:
+    name: Mutation OK
+    if: ${{ !cancelled() }}
+    needs: [changes, mutation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: mark1russell7/template/.github/actions/gate-summary@39524e6593c93fe07035ed2f18caebf990a02a5d # main
+        with:
+          needs: ${{ toJSON(needs) }}

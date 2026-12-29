@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Day, Hours, Interval } from "./hours.ts";
 import { DAYS, fromCompact, fromSchemaOrg, fromText, readRange } from "./hours.ts";
@@ -119,8 +119,8 @@ const hoursLike: fc.Arbitrary<string> = fc
 const RUNS = { numRuns: 2000, seed: 20_261_012 };
 
 describe("the hours reader on generated input", () => {
-  it("never throws, and gives well-formed weeks", () => {
-    fc.assert(
+  it("never throws, and gives well-formed weeks", async () => {
+    await fc.assert(
       fc.property(fc.oneof(hoursLike, fc.string({ maxLength: 200, unit: "grapheme" })), (text) => {
         wellFormed(fromText(text));
         const compact = fromCompact(text);
@@ -130,7 +130,7 @@ describe("the hours reader on generated input", () => {
     );
   });
 
-  it("reads any schema.org value without a throw", () => {
+  it("reads any schema.org value without a throw", async () => {
     const value = fc.oneof(
       fc.constantFrom(
         null,
@@ -149,7 +149,7 @@ describe("the hours reader on generated input", () => {
       fc.string({ maxLength: 40 }),
       fc.dictionary(fc.string({ maxLength: 8 }), fc.string({ maxLength: 12 })),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(value, value, value, value, (dayOfWeek, opens, closes, openingHours) => {
         const read = fromSchemaOrg({
           openingHoursSpecification: [{ dayOfWeek, opens, closes }],
@@ -161,12 +161,12 @@ describe("the hours reader on generated input", () => {
     );
   });
 
-  it("never guesses an opening longer than 16 hours, and keeps a long one only when the clocks say it", () => {
+  it("never guesses an opening longer than 16 hours, and keeps a long one only when the clocks say it", async () => {
     const hour = fc.integer({ min: 0, max: 24 });
     const time = fc
       .tuple(hour, fc.constantFrom("", ":00", ":30"), fc.constantFrom("", "am", "pm", " p.m."))
       .map(([value, minute, meridiem]) => `${String(value)}${minute}${meridiem}`);
-    fc.assert(
+    await fc.assert(
       fc.property(time, time, (start, end) => {
         const range = readRange(start, end);
         if (range === undefined) return;
@@ -184,7 +184,7 @@ describe("the hours reader on generated input", () => {
     );
   });
 
-  it("keeps a closed day closed, before, after or inside the schedule", () => {
+  it("keeps a closed day closed, before, after or inside the schedule", async () => {
     const names: Readonly<Record<Day, string>> = {
       mon: "Monday",
       tue: "Tuesday",
@@ -210,7 +210,7 @@ describe("the hours reader on generated input", () => {
       (week: string, day: string) => `${day}: Closed\n${week}`,
       (week: string, day: string) => `${week}\n${day}: Closed`,
     );
-    fc.assert(
+    await fc.assert(
       fc.property(schedule, fc.constantFrom(...DAYS), shape, (week, day, write) => {
         const text = write(week, names[day]);
         const [found] = fromText(text);

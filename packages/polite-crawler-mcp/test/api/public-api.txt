@@ -114,7 +114,7 @@ interface StartMcpOptions extends OpenOptions, CrawlToolOptions {
 }
 
 ### .#VERSION
-export declare const VERSION = "0.8.9";
+export declare const VERSION = "0.8.10";
 
 ### .#checkToken
 export declare const checkToken: (token: string, source: string) => string;

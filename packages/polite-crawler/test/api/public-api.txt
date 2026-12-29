@@ -2789,7 +2789,7 @@ export declare const VENUE_LIMITS: {
 };
 
 ### .#VERSION
-export declare const VERSION = "0.8.9";
+export declare const VERSION = "0.8.10";
 
 ### .#ValidatorAnswer
 export type ValidatorAnswer = "not-modified" | "same" | "changed";

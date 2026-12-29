@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import type { DiffLine, DiffResult } from "./diff.ts";
 import { DIFF_LIMITS, diffDocument, diffTexts, editScript, formatDiff } from "./diff.ts";
@@ -57,8 +57,8 @@ const kept = (runs: ReadonlyArray<{ op: 0 | 1 | 2; count: number }>): number =>
   runs.filter((run) => run.op === 0).reduce((sum, run) => sum + run.count, 0);
 
 describe("the edit script", () => {
-  it("turns the old sequence into the new one, and it is minimal", () => {
-    fc.assert(
+  it("turns the old sequence into the new one, and it is minimal", async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 4 }), { maxLength: 40 }),
         fc.array(fc.integer({ min: 0, max: 4 }), { maxLength: 40 }),
@@ -73,8 +73,8 @@ describe("the edit script", () => {
     );
   });
 
-  it("stays a correct script when its budget ends, and says that it is not minimal", () => {
-    fc.assert(
+  it("stays a correct script when its budget ends, and says that it is not minimal", async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.integer({ min: 0, max: 3 }), { maxLength: 60 }),
         fc.array(fc.integer({ min: 0, max: 3 }), { maxLength: 60 }),

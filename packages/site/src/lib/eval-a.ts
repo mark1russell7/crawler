@@ -142,16 +142,6 @@ export function ratioText(claim: EvalClaim): string {
   return ratio >= 1 ? `${shown} times fewer` : `${shown} times more`;
 }
 
-/** A log scale from `min` to `max`: it gives the place of a value in percent, from 0 to 100. */
-export function logScale(min: number, max: number): (value: number) => number {
-  const low = Math.log10(min);
-  const span = Math.log10(max) - low;
-  return (value) => {
-    const place = ((Math.log10(Math.max(min, Math.min(max, value))) - low) / span) * 100;
-    return Math.round(place * 100) / 100;
-  };
-}
-
 /** The ticks of a log axis: 1, 2 and 5 of each power of ten from `min` to `max`. */
 export function logTicks(min: number, max: number): number[] {
   const ticks: number[] = [];

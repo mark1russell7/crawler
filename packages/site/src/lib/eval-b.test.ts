@@ -9,8 +9,6 @@ import {
   claimCost,
   costRatio,
   costsLess,
-  linearScale,
-  linearTicks,
   median,
   nextIndex,
   onPageOf,
@@ -195,15 +193,6 @@ describe("the order, the scale and the text", () => {
     expect(median([3, 1, 2])).toBe(2);
     expect(median([4, 1, 3, 2])).toBe(2.5);
     expect(median([])).toBeNaN();
-  });
-
-  it("places a value on a linear scale, and clamps a value outside it", () => {
-    const place = linearScale(0.125);
-    expect(place(0)).toBe(0);
-    expect(place(0.0625)).toBe(50);
-    expect(place(0.2)).toBe(100);
-    expect(place(-1)).toBe(0);
-    expect(linearTicks(0.125, 0.02)).toEqual([0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12]);
   });
 
   it("writes a ratio, an amount and a change", () => {

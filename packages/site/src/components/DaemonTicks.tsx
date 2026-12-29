@@ -13,6 +13,7 @@ import {
   DaemonSim,
   SIM_PAGES,
 } from "../lib/daemon-sim.ts";
+import { timeStrip } from "../lib/plot.ts";
 
 const MINUTE = 60_000;
 /** The schedule shows this time from the start. */
@@ -38,8 +39,11 @@ const EMPTY: DaemonView = {
 };
 
 const clock = (ms: number): string => new Date(ms).toISOString().slice(11, 19);
-const pct = (share: number): string => `${(Math.max(0, Math.min(1, share)) * 100).toFixed(3)}%`;
-const at = (ms: number): string => pct((ms - DAEMON_START) / WINDOW);
+/** The places on the strip of the schedule, and the widths of its bars. */
+const at = timeStrip(DAEMON_START, DAEMON_START + WINDOW);
+const widthOf = timeStrip(0, WINDOW);
+/** The times from the start of a tick on the strip of that tick: a place or a width. */
+const inZoom = timeStrip(0, ZOOM);
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`;
 
 const KIND: Readonly<Record<string, string>> = {
@@ -187,7 +191,7 @@ export default function DaemonTicks(): ReactElement {
     view.stoppedAt !== null &&
     view.stoppedAt >= shown.start &&
     (shown.end === null || view.stoppedAt <= shown.end);
-  const zoomAt = (ms: number): string => pct((ms - (shown?.start ?? DAEMON_START)) / ZOOM);
+  const zoomAt = (ms: number): string => inZoom(ms - (shown?.start ?? DAEMON_START));
   const zoomNow = shown !== undefined && (shown.end === null || picked === null) ? view.now : null;
   const lastLine = view.lines.at(-1);
   const change =
@@ -322,7 +326,7 @@ export default function DaemonTicks(): ReactElement {
                     className="pc-dm-jitter"
                     style={{
                       left: at(tick.next - tick.jitter),
-                      width: pct(tick.jitter / WINDOW),
+                      width: widthOf(tick.jitter),
                     }}
                   />
                 ) : null,
@@ -362,7 +366,7 @@ export default function DaemonTicks(): ReactElement {
                         {end > due.at ? (
                           <span
                             className="pc-dm-wait"
-                            style={{ left: at(due.at), width: pct((end - due.at) / WINDOW) }}
+                            style={{ left: at(due.at), width: widthOf(end - due.at) }}
                           />
                         ) : null}
                       </span>
@@ -428,7 +432,7 @@ export default function DaemonTicks(): ReactElement {
             <span />
             <div className="pc-axis-track">
               {[0, 10_000, 20_000, 30_000, 40_000].map((ms) => (
-                <span key={ms} style={{ left: pct(ms / ZOOM) }}>
+                <span key={ms} style={{ left: inZoom(ms) }}>
                   {ms === 0 ? "0" : `${String(ms / 1000)} s`}
                 </span>
               ))}
@@ -450,7 +454,7 @@ export default function DaemonTicks(): ReactElement {
                 </div>
                 <div className="pc-track pc-dm-ztrack">
                   {shown !== undefined ? (
-                    <span className="pc-dm-budget" style={{ left: pct(DAEMON_MS.budget / ZOOM) }}>
+                    <span className="pc-dm-budget" style={{ left: inZoom(DAEMON_MS.budget) }}>
                       {row === 0 ? <span>budget</span> : null}
                     </span>
                   ) : null}
@@ -470,9 +474,7 @@ export default function DaemonTicks(): ReactElement {
                           className={`pc-req pc-dm-req${zoomNow !== null && zoomNow < check.end ? " pc-req-live" : ""}`}
                           style={{
                             left: zoomAt(check.start),
-                            width: pct(
-                              (Math.min(check.end, zoomNow ?? check.end) - check.start) / ZOOM,
-                            ),
+                            width: inZoom(Math.min(check.end, zoomNow ?? check.end) - check.start),
                           }}
                           title={describe(check)}
                         />
@@ -481,10 +483,8 @@ export default function DaemonTicks(): ReactElement {
                             className="pc-rest pc-rest-slow pc-dm-rest"
                             style={{
                               left: zoomAt(check.end),
-                              width: pct(
-                                (Math.min(check.restUntil, zoomNow ?? check.restUntil) -
-                                  check.end) /
-                                  ZOOM,
+                              width: inZoom(
+                                Math.min(check.restUntil, zoomNow ?? check.restUntil) - check.end,
                               ),
                             }}
                           />

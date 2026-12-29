@@ -5,6 +5,7 @@
 import type { ReactElement } from "react";
 import type { Interval, Week } from "polite-crawler/hours";
 import { DAYS } from "polite-crawler/hours";
+import { cssPlace, linearAxis, placeOn, shareOn } from "../lib/plot.ts";
 
 export const LABEL: Readonly<Record<string, string>> = {
   mon: "Mon",
@@ -44,8 +45,9 @@ export const WeekChart = ({ week }: { readonly week: Week }): ReactElement => {
       end = Math.max(end, Math.ceil(to / 60) * 60);
     }
   }
-  const width = end - start;
-  const at = (minutes: number): string => `${String(((minutes - start) / width) * 100)}%`;
+  const axis = linearAxis(start, end);
+  const lengths = linearAxis(0, end - start);
+  const at = (minutes: number): string => cssPlace(placeOn(axis, minutes));
   const ticks: number[] = [];
   for (let tick = Math.ceil(start / 180) * 180; tick <= end; tick += 180) ticks.push(tick);
   return (
@@ -67,7 +69,7 @@ export const WeekChart = ({ week }: { readonly week: Week }): ReactElement => {
                     <span
                       key={`${interval[0]}-${interval[1]}`}
                       className="pc-week-bar"
-                      style={{ left: at(from), width: `${String(((to - from) / width) * 100)}%` }}
+                      style={{ left: at(from), width: cssPlace(placeOn(lengths, to - from)) }}
                       title={`${LABEL[day] ?? day} ${interval[0]}–${interval[1]}`}
                     />
                   );
@@ -79,12 +81,12 @@ export const WeekChart = ({ week }: { readonly week: Week }): ReactElement => {
       })}
       <div className="pc-week-axis" aria-hidden="true">
         {ticks.map((tick) => {
-          const share = (tick - start) / width;
+          const share = shareOn(axis, tick);
           return (
             <span
               key={tick}
               style={{
-                left: `${String(share * 100)}%`,
+                left: cssPlace(placeOn(axis, tick)),
                 transform:
                   share < 0.06 ? "none" : share > 0.94 ? "translateX(-100%)" : "translateX(-50%)",
               }}

@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import type { PaceLane } from "../lib/pace-compare.ts";
 import { PACE_SPAN, PACE_TOOLS, PACE_ZOOM, simulatePace } from "../lib/pace-compare.ts";
+import { linearAxis, shareOn, timeStrip } from "../lib/plot.ts";
 import "../styles/owner-figures.css";
 
 /** The animation shows the 3 minutes in this real time. */
@@ -17,17 +18,21 @@ const seconds = (ms: number): string => {
   const value = ms / 1000;
   return `${Number.isInteger(value) ? String(value) : value.toFixed(1)} s`;
 };
-const pct = (ms: number, span: number): string =>
-  `${((Math.max(0, Math.min(span, ms)) / span) * 100).toFixed(3)}%`;
+/** The places on the strip of the 3 minutes, and on the strip of its first seconds. */
+const at3 = timeStrip(0, PACE_SPAN);
+const atZoom = timeStrip(0, PACE_ZOOM);
+const SPAN_AXIS = linearAxis(0, PACE_SPAN);
+/** This function gives a place on the drawing of a lane, in its units. */
+const drawn = (ms: number): number => shareOn(SPAN_AXIS, ms) * WIDTH;
 const rate = (lane: PaceLane): string => `${String(Math.round(lane.perMinute))} a minute`;
 
 /** This function gives the path of the marks of the requests of one lane, to the time `until`. */
 const pathOf = (lane: PaceLane): string =>
   lane.requests
     .map((request) => {
-      const x = (request.start / PACE_SPAN) * WIDTH;
+      const x = drawn(request.start);
       // a gap of the surface between two requests in sequence, so that each request stays a mark
-      const width = Math.max(1, ((request.end - request.start) / PACE_SPAN) * WIDTH - 2.5);
+      const width = Math.max(1, drawn(request.end - request.start) - 2.5);
       return `M${x.toFixed(2)} 0h${width.toFixed(2)}v20h-${width.toFixed(2)}z`;
     })
     .join("");
@@ -146,7 +151,7 @@ export default function PaceTimeline(): ReactElement {
           <span />
           <div className="pc-axis-track">
             {[0, 60, 120, 180].map((at) => (
-              <span key={at} style={{ left: pct(at * 1000, PACE_SPAN) }}>
+              <span key={at} style={{ left: at3(at * 1000) }}>
                 {at === 0 ? "0" : `${String(at / 60)} min`}
               </span>
             ))}
@@ -168,11 +173,11 @@ export default function PaceTimeline(): ReactElement {
                   aria-hidden="true"
                 >
                   <clipPath id={`pc-pace-clip-${lane.tool}`}>
-                    <rect x="0" y="0" width={(now / PACE_SPAN) * WIDTH} height="20" />
+                    <rect x="0" y="0" width={drawn(now)} height="20" />
                   </clipPath>
                   <path d={paths[index] ?? ""} clipPath={`url(#pc-pace-clip-${lane.tool})`} />
                 </svg>
-                <span className="pc-pace-now" style={{ left: pct(now, PACE_SPAN) }} />
+                <span className="pc-pace-now" style={{ left: at3(now) }} />
               </div>
               <p className="pc-pace-rate">
                 <strong>{Math.round(lane.perMinute)}</strong>
@@ -192,7 +197,7 @@ export default function PaceTimeline(): ReactElement {
           <span />
           <div className="pc-axis-track">
             {[0, 5000, 10_000, 15_000, 20_000].map((at) => (
-              <span key={at} style={{ left: pct(at, PACE_ZOOM) }}>
+              <span key={at} style={{ left: atZoom(at) }}>
                 {at === 0 ? "0" : seconds(at)}
               </span>
             ))}
@@ -215,8 +220,8 @@ export default function PaceTimeline(): ReactElement {
                       <span
                         className="pc-req pc-pace-req"
                         style={{
-                          left: pct(request.start, PACE_ZOOM),
-                          width: pct(Math.min(request.end, zoomNow) - request.start, PACE_ZOOM),
+                          left: atZoom(request.start),
+                          width: atZoom(Math.min(request.end, zoomNow) - request.start),
                         }}
                       />
                       {lane.tool === "polite" &&
@@ -226,8 +231,8 @@ export default function PaceTimeline(): ReactElement {
                         <span
                           className="pc-rest pc-pace-rest"
                           style={{
-                            left: pct(request.end, PACE_ZOOM),
-                            width: pct(Math.min(nextStart, zoomNow) - request.end, PACE_ZOOM),
+                            left: atZoom(request.end),
+                            width: atZoom(Math.min(nextStart, zoomNow) - request.end),
                           }}
                         >
                           {index === 0 ? (

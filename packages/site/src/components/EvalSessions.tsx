@@ -20,8 +20,6 @@ import {
   claimCost,
   costRatio,
   costsLess,
-  linearScale,
-  linearTicks,
   nextIndex,
   onPageOf,
   ratioText,
@@ -29,6 +27,7 @@ import {
   sessionsOf,
   usd,
 } from "../lib/eval-b.ts";
+import { cssPlace as pct, linearAxis, shortPlace } from "../lib/plot.ts";
 import "../styles/eval.css";
 
 const EVAL = data as EvalBData;
@@ -38,11 +37,10 @@ const NAMES = [...new Set(RUNS.map((run) => run.name))];
 const VERSIONS = EVAL.versions.map((version) => version.mcp);
 
 /** The axis is the same for each run: from $0 to $0.125, with a grid line at each $0.02. */
-const AXIS_MAX = 0.125;
-const place = linearScale(AXIS_MAX);
-const TICKS = linearTicks(AXIS_MAX, 0.02);
+const AXIS = linearAxis(0, 0.125, 7);
+const TICKS = AXIS.ticks;
+const place = (value: number): number => shortPlace(AXIS, value);
 
-const pct = (value: number): string => `${String(value)}%`;
 const labelOf = (series: Series): string => ARMS.find((one) => one.id === series.arm)!.label;
 const runOf = (id: string): Run => RUNS.find((one) => one.id === id)!;
 const versionOf = (series: Series): string => runOf(series.run).mcp;

@@ -3,6 +3,7 @@
  * a table below each chart gives the same numbers. The counts come from src/data/restaurant-survey.json.
  */
 import { useState, type ReactElement } from "react";
+import { cssPlace, linearAxis, placeOn } from "../lib/plot.ts";
 import survey from "../data/restaurant-survey.json";
 
 const OUTCOMES = survey.outcomes;
@@ -10,7 +11,10 @@ const BUILDERS = survey.builders;
 const VERSIONS = survey.versions;
 
 const READ_SITES = OUTCOMES.find((outcome) => outcome.label === "Read")?.sites ?? 0;
-const percent = (part: number, whole: number): string => `${Math.round((part / whole) * 100)}%`;
+/** The axis of the bars: from 0 to each site that the crawler read. */
+const READ_AXIS = linearAxis(0, READ_SITES);
+const percent = (part: number, whole: number): string =>
+  cssPlace(Math.round(placeOn(linearAxis(0, whole), part)));
 
 /** The outcomes of 300 sites as one bar, with the parts in sequence. */
 export function OutcomesChart(): ReactElement {
@@ -76,7 +80,7 @@ export function BuildersChart(): ReactElement {
           <span />
           <div>
             {[0, 25, 50, 75, 100].map((tick) => (
-              <span key={tick} style={{ left: `${String(tick)}%` }}>
+              <span key={tick} style={{ left: cssPlace(tick) }}>
                 {tick}%
               </span>
             ))}
@@ -84,8 +88,9 @@ export function BuildersChart(): ReactElement {
           <span />
         </div>
         {rows.map((row) => {
-          const home = (row.home / row.sites) * 100;
-          const links = (row.links / row.sites) * 100;
+          const axis = linearAxis(0, row.sites);
+          const home = placeOn(axis, row.home);
+          const links = placeOn(axis, row.links);
           return (
             <div
               className="pc-dumbbell"
@@ -99,10 +104,10 @@ export function BuildersChart(): ReactElement {
               <span className="pc-dumbbell-track">
                 <span
                   className="pc-dumbbell-line"
-                  style={{ left: `${String(home)}%`, width: `${String(links - home)}%` }}
+                  style={{ left: cssPlace(home), width: cssPlace(links - home) }}
                 />
-                <span className="pc-dot pc-dot-hollow" style={{ left: `${String(home)}%` }} />
-                <span className="pc-dot" style={{ left: `${String(links)}%` }} />
+                <span className="pc-dot pc-dot-hollow" style={{ left: cssPlace(home) }} />
+                <span className="pc-dot" style={{ left: cssPlace(links) }} />
               </span>
               <span className="pc-dumbbell-value">
                 {percent(row.home, row.sites)} to <strong>{percent(row.links, row.sites)}</strong>
@@ -177,14 +182,14 @@ export function ProgressChart(): ReactElement {
             <span className="pc-bars-row">
               <span
                 className="pc-bar pc-series-1"
-                style={{ width: `${String((version.read / READ_SITES) * 100)}%` }}
+                style={{ width: cssPlace(placeOn(READ_AXIS, version.read)) }}
               />
               <strong>{version.read}</strong>
             </span>
             <span className="pc-bars-row">
               <span
                 className="pc-bar pc-series-2"
-                style={{ width: `${String((version.suggested / READ_SITES) * 100)}%` }}
+                style={{ width: cssPlace(placeOn(READ_AXIS, version.suggested)) }}
               />
               <strong>{version.suggested}</strong>
             </span>

@@ -4,6 +4,7 @@
  * store. The impolite mode sends the same pages with no scheduler, for comparison.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
+import { timeStrip } from "../lib/plot.ts";
 import type { Segment, SiteScript } from "../lib/sim.ts";
 import {
   SITES,
@@ -23,7 +24,7 @@ const DOMAIN = 26_000;
 /** The animation shows 2 seconds of the crawl in each real second. */
 const SPEED = 2;
 
-const pct = (ms: number): string => `${((Math.min(ms, DOMAIN) / DOMAIN) * 100).toFixed(3)}%`;
+const pct = timeStrip(0, DOMAIN);
 const seconds = (ms: number): string => `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`;
 
 /** This function gives the short note under the name of a host. */

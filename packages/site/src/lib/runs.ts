@@ -9,7 +9,8 @@
  */
 import { isDoi, studyVersion } from "./cite.ts";
 import type { State, Study } from "./study.ts";
-import { agentRows, answered, formatDay, niceMax, ticks } from "./study.ts";
+import { linearAxis, placeOn } from "./plot.ts";
+import { agentRows, answered, formatDay, shareAxis } from "./study.ts";
 
 /** The number of domains in each run: the top 1,000 domains of the Tranco list. */
 export const STUDY_SIZE = 1000;
@@ -196,7 +197,8 @@ export const monthAfter = (version: string): string => {
 export const trendOf = (history: StudyHistory, tokens: readonly string[] = TREND_AGENTS): Trend => {
   const times = history.runs.map((run) => Date.parse(run.fetched.from));
   const first = times[0] ?? 0;
-  const last = times.at(-1) ?? 0;
+  // one run gives an axis with one value, and its place is the middle
+  const time = linearAxis(first, times.at(-1) ?? first);
   const runs = history.runs.map((run, index) => ({
     version: run.version,
     label: new Date(run.fetched.from).toLocaleDateString("en-GB", {
@@ -205,7 +207,7 @@ export const trendOf = (history: StudyHistory, tokens: readonly string[] = TREND
       timeZone: "UTC",
     }),
     day: formatDay(run.fetched.from),
-    x: last === first ? 50 : (((times[index] ?? first) - first) / (last - first)) * 100,
+    x: placeOn(time, times[index] ?? first),
     answered: run.answered,
   }));
   const series = tokens.map((token, index) => {
@@ -215,13 +217,15 @@ export const trendOf = (history: StudyHistory, tokens: readonly string[] = TREND
     });
     return { token, slot: index + 1, points, latest: points.at(-1)?.share };
   });
-  const max = niceMax(Math.max(0, ...series.flatMap((entry) => entry.points.map((p) => p.share))));
+  const axis = shareAxis(
+    Math.max(0, ...series.flatMap((entry) => entry.points.map((p) => p.share))),
+  );
   const only = history.runs.length === 1 ? history.runs[0] : undefined;
   return {
     runs,
     series,
-    max,
-    ticks: ticks(max),
+    max: axis.max,
+    ticks: axis.ticks,
     next: only === undefined ? undefined : monthAfter(only.version),
   };
 };

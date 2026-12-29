@@ -13,15 +13,15 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
+import { cssPlace, placeOn } from "../lib/plot.ts";
 import type { AgentRow, PackedSite, Role, StudyAgent, StudySite, Summary } from "../lib/study.ts";
 import {
   ROLES,
   STATES,
   STUDY_DATA_ID,
-  niceMax,
   percent,
   refused,
-  ticks,
+  shareAxis,
   unpack,
   verdictOf,
 } from "../lib/study.ts";
@@ -81,7 +81,7 @@ export function RefusalChart({
   readonly answered: number;
   readonly files: number;
 }): ReactElement {
-  const max = niceMax(Math.max(...rows.map((row) => row.share)));
+  const axis = shareAxis(Math.max(...rows.map((row) => row.share)));
   const [hover, setHover] = useState<string | undefined>(undefined);
   return (
     <figure className="pc-chart pc-study-chart not-content">
@@ -103,8 +103,8 @@ export function RefusalChart({
         <div className="pc-rbar pc-rbar-axis" aria-hidden="true">
           <span />
           <div>
-            {ticks(max).map((tick) => (
-              <span key={tick} style={{ left: `${String((tick / max) * 100)}%` }}>
+            {axis.ticks.map((tick) => (
+              <span key={tick} style={{ left: cssPlace(placeOn(axis, tick)) }}>
                 {tick}%
               </span>
             ))}
@@ -132,18 +132,18 @@ export function RefusalChart({
                     className="pc-rbar-track"
                     role="img"
                     tabIndex={0}
-                    style={{ "--ticks": String(max / 5) } as CSSProperties}
+                    style={{ "--ticks": String(axis.max / 5) } as CSSProperties}
                     aria-label={`${row.token}: ${String(row.refused)} of ${String(answered)} sites refuse it, ${String(row.byName)} by name and ${String(row.byStar)} with all bots`}
                     onFocus={() => setHover(row.token)}
                     onBlur={() => setHover(undefined)}
                   >
                     <span
                       className="pc-rbar-part pc-v-N"
-                      style={{ width: `${String((percent(row.byName, answered) / max) * 100)}%` }}
+                      style={{ width: cssPlace(placeOn(axis, percent(row.byName, answered))) }}
                     />
                     <span
                       className="pc-rbar-part pc-v-S"
-                      style={{ width: `${String((percent(row.byStar, answered) / max) * 100)}%` }}
+                      style={{ width: cssPlace(placeOn(axis, percent(row.byStar, answered))) }}
                     />
                     {hover === row.token ? (
                       <span className="pc-tip pc-rbar-tip" role="tooltip">
@@ -224,7 +224,7 @@ export function CompanyChart({
     }>;
   }>;
 }): ReactElement {
-  const max = niceMax(
+  const axis = shareAxis(
     Math.max(...companies.flatMap((company) => company.agents.map((agent) => agent.share))),
   );
   const [hover, setHover] = useState<string | undefined>(undefined);
@@ -246,8 +246,8 @@ export function CompanyChart({
         <div className="pc-rbar pc-dots-row pc-rbar-axis" aria-hidden="true">
           <span />
           <div>
-            {ticks(max).map((tick) => (
-              <span key={tick} style={{ left: `${String((tick / max) * 100)}%` }}>
+            {axis.ticks.map((tick) => (
+              <span key={tick} style={{ left: cssPlace(placeOn(axis, tick)) }}>
                 {tick}%
               </span>
             ))}
@@ -261,7 +261,7 @@ export function CompanyChart({
               className="pc-rbar-track pc-dots-track"
               role="group"
               aria-label={company.owner}
-              style={{ "--ticks": String(max / 5) } as CSSProperties}
+              style={{ "--ticks": String(axis.max / 5) } as CSSProperties}
             >
               {company.agents.map((agent) => {
                 const mark = MARKS[agent.role as Exclude<Role, "control">];
@@ -270,7 +270,7 @@ export function CompanyChart({
                   <span
                     key={agent.token}
                     className={`pc-mark ${mark.className}${hover === key ? " pc-hover" : ""}`}
-                    style={{ left: `${String((agent.share / max) * 100)}%` }}
+                    style={{ left: cssPlace(placeOn(axis, agent.share)) }}
                     role="img"
                     tabIndex={0}
                     aria-label={`${agent.token}, ${mark.label.toLowerCase()}: ${agent.share.toFixed(1)}%`}

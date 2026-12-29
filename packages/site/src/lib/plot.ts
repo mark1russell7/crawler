@@ -14,9 +14,13 @@ export type { ChartAxis };
 export const linearAxis = (min: number, max: number, count?: number): ChartAxis =>
   tightAxis(min, max, count);
 
-/** This function gives a log axis from `min` to `max`. The two limits are more than 0. */
+/**
+ * This function gives a log axis from `min` to `max`. The two limits are more than 0. The axis has no
+ * ticks: `logTicks` of `lib/eval-a.ts` gives the ticks of a log chart.
+ */
 export const logAxis = (min: number, max: number): ChartAxis => ({
   ...tightAxis(min, max),
+  ticks: [],
   log: 0,
 });
 

@@ -41,6 +41,7 @@ describe("the places on an axis", () => {
     expect([100, 10_000, 100_000, 10, 0].map((value) => shortPlace(axis, value))).toEqual([
       0, 66.67, 100, 0, 0,
     ]);
+    expect(axis.ticks).toEqual([]);
   });
 
   it("puts the one value of an axis with no length in the middle", () => {
@@ -77,8 +78,8 @@ describe("the places on an axis", () => {
   });
 });
 
-/** The arithmetic of a scale: a share in percent or a logarithm. */
-const OWN_SCALE = /\* 100\b|Math\.log/;
+/** The arithmetic of a scale: a share in percent, in each order and spacing, or a logarithm. */
+const OWN_SCALE = /\*\s*100\b|\b100\s*\*|Math\.log/;
 
 describe("the figures of this site", () => {
   it("have no scale of their own: each place comes from lib/plot.ts", () => {
@@ -87,6 +88,8 @@ describe("the figures of this site", () => {
       (name) => /\.(tsx|astro)$/.test(name) && !name.includes(".test."),
     );
     expect(files.length).toBeGreaterThan(20);
+    for (const line of ["(v / max) * 100", "(100 * v) / max", "v/max*100", "Math.log10(v)"])
+      expect(line).toMatch(OWN_SCALE);
     const found = files.flatMap((name) =>
       readFileSync(new URL(name, folder), "utf8")
         .split("\n")

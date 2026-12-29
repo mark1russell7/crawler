@@ -1,6 +1,6 @@
 /**
- * The places that the figures draw, for fixed data. The first snapshot is from the figures before the
- * scale of `@mark1russell7/visuals`, so a change of the scale that moves a mark fails here. The fixed
+ * The places that the figures draw, for fixed data. The components of commit `1aeaba73`, with their own
+ * scales, wrote the first snapshot. So a change of the scale that moves a mark fails here. The fixed
  * data keep a new run of the study or of an eval out of this test.
  */
 import { renderToString } from "preact-render-to-string";
@@ -9,8 +9,13 @@ import type { StudyRun } from "../lib/runs.ts";
 import { TREND_AGENTS, trendOf } from "../lib/runs.ts";
 import type { AgentRow } from "../lib/study.ts";
 import { ClaimCosts, SessionCosts } from "./EvalCharts.tsx";
+import DaemonTicks from "./DaemonTicks.tsx";
+import LiveCrawl from "./LiveCrawl.tsx";
+import PaceTimeline from "./PaceTimeline.tsx";
 import { CompanyChart, RefusalChart } from "./RobotsStudy.tsx";
+import SiteVisit from "./SiteVisit.tsx";
 import { TrendChart } from "./StudyTrend.tsx";
+import { BuildersChart, ProgressChart } from "./SurveyCharts.tsx";
 import { WeekChart } from "./WeekChart.tsx";
 
 vi.mock("../data/eval-a.json", () => {
@@ -47,6 +52,9 @@ vi.mock("../data/eval-a.json", () => {
         claim("middle", 3566, 7935, 5679),
         claim("long", 4710, 161_837, 90_211),
         claim("huge", 3901, 250_000, 199_999),
+        ...Array.from({ length: 20 }, (_, at) =>
+          claim(`more-${String(at)}`, 3500 + 60 * at, 900 + 2500 * at, 700 + 1700 * at),
+        ),
       ],
       summary: { polite: total, paged: total, markdown: total, text: total, ratio: {} },
     },
@@ -137,5 +145,17 @@ describe("the places that the figures draw", () => {
   it("are the same for the two charts of token counts, on a log axis", () => {
     expect(drawn(renderToString(<ClaimCosts />))).toMatchSnapshot("claims");
     expect(drawn(renderToString(<SessionCosts />))).toMatchSnapshot("session");
+  });
+
+  it("are the same for the survey", () => {
+    expect(drawn(renderToString(<BuildersChart />))).toMatchSnapshot("builders");
+    expect(drawn(renderToString(<ProgressChart />))).toMatchSnapshot("progress");
+  });
+
+  it("are the same for the first picture of each simulation", () => {
+    expect(drawn(renderToString(<PaceTimeline />))).toMatchSnapshot("pace");
+    expect(drawn(renderToString(<DaemonTicks />))).toMatchSnapshot("daemon");
+    expect(drawn(renderToString(<LiveCrawl />))).toMatchSnapshot("live");
+    expect(drawn(renderToString(<SiteVisit />))).toMatchSnapshot("visit");
   });
 });

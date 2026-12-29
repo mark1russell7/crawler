@@ -131,3 +131,7 @@ labels.jsonl
 /laya-pip-freeze.txt
 /laya-base/
 /laya-trained/
+
+# Stryker writes its reports and its copies here.
+reports/
+.stryker-tmp/

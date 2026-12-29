@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { FetchLike } from "./api.ts";
 import {
@@ -513,8 +513,8 @@ describe("signSigV4 rules", () => {
 describe("signSigV4 properties", () => {
   const ENCODED = /^(?:[A-Za-z0-9\-._~]|%[0-9A-F]{2})*$/;
 
-  it("encodes to unreserved characters and %XX, and the decode gives the text back", () => {
-    fc.assert(
+  it("encodes to unreserved characters and %XX, and the decode gives the text back", async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: "grapheme", maxLength: 40 }), (text) => {
         const encoded = sigV4Encode(text);
         expect(encoded).toMatch(ENCODED);
@@ -528,7 +528,7 @@ describe("signSigV4 properties", () => {
 
   it("gives one signature for each order of the query and each case of the header names", async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(fc.tuple(name, value), { selector: ([n]) => n, maxLength: 5 }),
         fc.dictionary(
           name,
@@ -564,7 +564,7 @@ describe("signSigV4 properties", () => {
 
   it("gives a new signature for a new body hash", async () => {
     await fc.assert(
-      fc.asyncProperty(fc.string({ maxLength: 20 }), fc.string({ maxLength: 20 }), async (x, y) => {
+      fc.property(fc.string({ maxLength: 20 }), fc.string({ maxLength: 20 }), async (x, y) => {
         fc.pre(x !== y);
         const sign = async (body: string): Promise<string> => {
           const hash = await payloadHash(body);

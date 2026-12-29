@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { keptFetch, type FetchLike } from "./api.ts";
 import {
@@ -163,14 +163,14 @@ describe("keepAnswer", () => {
     expect(store.get("k")?.headers).toEqual({ etag: '"v1"' });
   });
 
-  it("gives the body of the last kept answer for each 304, after each order of answers", () => {
+  it("gives the body of the last kept answer for each 304, after each order of answers", async () => {
     // An answer: a status, an ETag or none, and a body.
     const answer = fc.record({
       status: fc.constantFrom(200, 203, 206, 304, 404, 500),
       etag: fc.option(fc.constantFrom('"a"', '"b"', '"c"'), { nil: undefined }),
       body: fc.string({ maxLength: 8 }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(answer, { maxLength: 20 }), (answers) => {
         const store = keptStore();
         let last: Kept | undefined;

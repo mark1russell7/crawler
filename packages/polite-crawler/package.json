@@ -123,7 +123,7 @@
     "@types/node": "^22.19.0",
     "@types/turndown": "^5.0.6",
     "@vitest/coverage-v8": "^5.0.3",
-    "fast-check": "^4.10.2",
+    "fast-check": "^5.0.0",
     "gpt-tokenizer": "^4.0.3",
     "playwright-core": "^1.64.0",
     "tsdown": "^0.23.1",

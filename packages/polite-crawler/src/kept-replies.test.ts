@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Reply } from "./api.ts";
 import { keptReplies } from "./kept-replies.ts";
@@ -29,7 +29,7 @@ describe("keptReplies", () => {
 
   it("gives each text body again", async () => {
     await fc.assert(
-      fc.asyncProperty(fc.string({ unit: "grapheme", maxLength: 2000 }), async (body) => {
+      fc.property(fc.string({ unit: "grapheme", maxLength: 2000 }), async (body) => {
         const store = keptReplies<null>();
         store.keep(URL_A, reply(body, '"v1"'), null);
         expect((await store.get(URL_A))?.reply.body).toBe(body);

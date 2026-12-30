@@ -46,7 +46,7 @@ jobs:
       match: ${{ steps.changes.outputs.match }}
     steps:
       - id: changes
-        uses: mark1russell7/template/.github/actions/changes@638388e7584fef9d643a876bc618c4c6cea918f3 # main
+        uses: mark1russell7/template/.github/actions/changes@7ec673a06b9924bcc5a81049f627f121be5c2668 # main
         with:
           paths: |
             mutation.json
@@ -58,7 +58,7 @@ jobs:
 
   mutation:
     needs: changes
-    uses: mark1russell7/template/.github/workflows/reusable-mutation.yml@638388e7584fef9d643a876bc618c4c6cea918f3 # main
+    uses: mark1russell7/template/.github/workflows/reusable-mutation.yml@7ec673a06b9924bcc5a81049f627f121be5c2668 # main
     with:
       dry-run: ${{ (github.event_name == 'pull_request' && needs.changes.outputs.match == 'true') || inputs.dry-run == true }}
       plan-only: ${{ github.event_name == 'pull_request' && needs.changes.outputs.match != 'true' }}
@@ -71,6 +71,6 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@638388e7584fef9d643a876bc618c4c6cea918f3 # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@7ec673a06b9924bcc5a81049f627f121be5c2668 # main
         with:
           needs: ${{ toJSON(needs) }}

@@ -1,0 +1,10 @@
+---
+/**
+ * The place of the shared site bar (site-bar in .github/site.json), then the banner of Starlight. The header of Starlight
+ * is fixed to the top of the screen, so a bar at the start of the page covers it. The build writes the bar into this place.
+ */
+import Default from "@astrojs/starlight/components/Banner.astro";
+---
+
+<div data-site-bar-place data-pagefind-ignore></div>
+<Default />

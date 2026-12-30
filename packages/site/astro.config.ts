@@ -282,10 +282,6 @@ export default defineConfig({
       ],
       logo: { src: "./src/assets/mark.svg", replacesTitle: false },
       favicon: "/favicon.svg",
-      social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/mark1russell7/crawler" },
-        { icon: "npm", label: "npm", href: "https://www.npmjs.com/package/polite-crawler" },
-      ],
       editLink: { baseUrl: "https://github.com/mark1russell7/crawler/edit/main/packages/site/" },
       customCss: [
         "@fontsource-variable/atkinson-hyperlegible-next",
@@ -298,7 +294,12 @@ export default defineConfig({
         "./src/styles/visuals.css",
       ],
       // the search loads the Pagefind UI at the first use (src/components/Search.astro)
-      components: { Hero: "./src/components/Hero.astro", Search: "./src/components/Search.astro" },
+      components: {
+        Banner: "./src/components/Banner.astro",
+        Hero: "./src/components/Hero.astro",
+        Search: "./src/components/Search.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+      },
       // a long line of code wraps, so a code block never scrolls sideways on a phone
       expressiveCode: { defaultProps: { wrap: true } },
       // the title for search, the structured data and the description of the study (src/routeData.ts)
@@ -339,14 +340,6 @@ export default defineConfig({
         },
         { label: "Reference", items: ["reference/api", "reference/cli", "reference/standards"] },
         { label: "For site owners", items: ["bot", "block-ai-training-crawlers"] },
-        // the pages of @mark1russell7/site-pages: the Pages workflow writes them at deploy time
-        {
-          label: "Project",
-          items: [
-            { label: "Releases", link: "https://mark1russell7.github.io/crawler/releases/" },
-            { label: "Status", link: "https://mark1russell7.github.io/crawler/status/" },
-          ],
-        },
       ],
     }),
     // the islands are React code that runs on Preact (preact/compat): 9 KB of runtime in place of 69 KB (gzip)

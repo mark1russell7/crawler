@@ -1,0 +1,34 @@
+---
+/** The title of Starlight with no link: the shared site bar has the link to the home page. The styles are those of Starlight. */
+import mark from "../assets/mark.svg";
+const { siteTitle } = Astro.locals.starlightRoute;
+---
+
+<span class="site-title sl-flex">
+  <img alt="" src={mark.src} width={mark.width} height={mark.height} />
+  <span translate="no">{siteTitle}</span>
+</span>
+
+<style>
+  .site-title {
+    align-items: center;
+    gap: var(--sl-nav-gap);
+    font-size: var(--sl-text-h4);
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .site-title span {
+    overflow: hidden;
+  }
+
+  img {
+    height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: 0 50%;
+  }
+</style>

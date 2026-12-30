@@ -28,6 +28,9 @@
   --sl-color-red: var(--color-mark);
   --sl-color-red-low: var(--color-mark-wash);
   --sl-color-red-high: var(--color-mark);
+  /* The shared site bar (site-bar in .github/site.json) has the colors of the page, in both themes */
+  --site-bar-bg: var(--color-page);
+  --site-bar-rule: var(--color-rule);
 }
 
 header.header {

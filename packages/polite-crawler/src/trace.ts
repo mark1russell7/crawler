@@ -7,6 +7,7 @@
  * No attribute holds a secret:
  *
  * - The URL of a span has no query, no fragment and no user information, because a query can hold a key.
+ * - The path of a URL can hold a key too. `send` gives the URL to its `redact` function before the span starts.
  * - A span holds no header and no body.
  * - The type of an error is its name or its code, not its message.
  *

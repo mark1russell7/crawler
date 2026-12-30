@@ -252,7 +252,7 @@ export interface Send {
   /** These are the secrets of the exchange. The send gives them to `redact`. */
   readonly secrets?: readonly string[] | undefined;
   /**
-   * This function removes the secrets from the text of each error. The default changes nothing.
+   * This function removes the secrets from the text of each error, and from the URL of the span. The default changes nothing.
    * Give a function that removes each form of a secret, for example `redactSecrets` of `@mark1russell7/text`.
    */
   readonly redact?: Redact | undefined;
@@ -343,7 +343,8 @@ export async function send<S extends Signal = AbortSignal>(
       scheduler.store.stop(host, reaction.stop.until, reaction.stop.reason);
     return reaction.restMs;
   };
-  const span = startRequestSpan(input.exchange.method, input.exchange.url);
+  // The path of a URL can hold a key, and the span keeps the path. So the mask comes before the span.
+  const span = startRequestSpan(input.exchange.method, redact(input.exchange.url));
   if (input.resend !== undefined) noteRetry(span, input.resend.count, input.resend.reason);
   const queued = pace.now();
   let attempt: Answer | { readonly error: unknown };

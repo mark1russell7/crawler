@@ -5,11 +5,20 @@ import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import type { ReadableSpan } from "@opentelemetry/sdk-trace";
 import type { ScriptedRoute, ScriptedServer } from "@mark1russell7/rigor-testkit/http";
 import { startScriptedServer } from "@mark1russell7/rigor-testkit/http";
+import { redactSecrets } from "@mark1russell7/text/redact";
 import type { OwnSdkTelemetryCapture } from "@mark1russell7/rigor-testkit/otel";
 import { captureTelemetry } from "@mark1russell7/rigor-testkit/otel";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Pace } from "./api.ts";
-import { checkLink, fetchTransport, readGrant, send, sendWithToken, tokenStore } from "./api.ts";
+import {
+  checkLink,
+  fetchTransport,
+  poll,
+  readGrant,
+  send,
+  sendWithToken,
+  tokenStore,
+} from "./api.ts";
 import { FileBlobStore } from "./blobs.ts";
 import type { CrawlerOptions } from "./crawler.ts";
 import { Crawler } from "./crawler.ts";
@@ -176,6 +185,30 @@ describe("the spans of polite-crawler/api", () => {
     const [span] = clientSpans(await capture.spans());
     expect(span!.attributes["error.type"]).toBe("404");
     expect(span!.status.code).toBe(SpanStatusCode.ERROR);
+  });
+
+  it("masks a key in the path of the URL before the span starts, and the server gets the key", async () => {
+    const path = `/csv/${KEY}/all`;
+    const server = await serve([{ path, replies: [{ status: 200, body: "a" }, { status: 503 }] }]);
+    const input = {
+      source: "Example API",
+      host: new URL(server.url).host,
+      what: "the table",
+      exchange: { method: "GET", url: `${server.url}${path}?key=${KEY}`, headers: {}, body: null },
+      secrets: [KEY],
+      redact: redactSecrets,
+    };
+    expect((await send(fakePace(), transport, input)).reply.status).toBe(200);
+    expect((await poll(fakePace(), transport, new Map(), input)).reply.status).toBe(503);
+    const noAnswer = (): Promise<never> => Promise.reject(new Error(`no route to ${path}`));
+    await expect(send(fakePace(), noAnswer, input)).rejects.toThrow(
+      "no route to /csv/[secret]/all",
+    );
+    const spans = clientSpans(await capture.spans());
+    expect(spans.map((span) => span.attributes["url.full"])).toEqual(
+      Array.from({ length: 3 }, () => `${server.url}/csv/[secret]/all`),
+    );
+    expect(spanText(spans)).not.toContain(KEY);
   });
 
   it("shows a new try as an event, and the token call as a span with no secret", async () => {

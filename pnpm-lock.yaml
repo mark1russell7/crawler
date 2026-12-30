@@ -207,7 +207,7 @@ importers:
         version: 0.74.20(f463f13bce60b04e56d58ed18f55d9de)
       '@mark1russell7/cue':
         specifier: ^8.0.0
-        version: 8.0.0
+        version: 8.0.1
       '@mark1russell7/rigor-mutation':
         specifier: ^0.4.7
         version: 0.4.7(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
@@ -286,7 +286,7 @@ importers:
         version: 4.3.2(@types/node@22.20.8)
       '@mark1russell7/cue':
         specifier: ^8.0.0
-        version: 8.0.0
+        version: 8.0.1
       '@mark1russell7/otel-ts':
         specifier: ^0.16.9
         version: 0.16.9(@opentelemetry/context-async-hooks@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/instrumentation@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-node@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)
@@ -386,7 +386,7 @@ importers:
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^8.0.0
-        version: 8.0.0
+        version: 8.0.1
       '@procedures/mcp-dev-tools':
         specifier: ^0.76.4
         version: 0.76.4(bd63e1e955e75d9428dd528c53761715)
@@ -456,7 +456,7 @@ importers:
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^8.0.0
-        version: 8.0.0
+        version: 8.0.1
       '@types/node':
         specifier: ^26.6.4
         version: 26.6.12
@@ -1758,8 +1758,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@8.0.0':
-    resolution: {integrity: sha512-v4bjYlm+zpIL2qCMlvGEwSfW0bMT4hq7xBTXZxeVLpBaXe7WIxb4jXtjMROZbhqyru1/UTu474uio6XzP99mhQ==}
+  '@mark1russell7/cue@8.0.1':
+    resolution: {integrity: sha512-0TxK7eyxDOn223+8uhSAoQAmCf9wRUlPqCzohgDtgp1L/AEYsw5CiSJ7UhdtFchfHRxfz5C4XEUATn4XWHRLfQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -7144,7 +7144,7 @@ snapshots:
 
   '@mark1russell7/cue@2.1.8': {}
 
-  '@mark1russell7/cue@8.0.0':
+  '@mark1russell7/cue@8.0.1':
     dependencies:
       '@mark1russell7/text': 0.0.52
 

@@ -82,6 +82,7 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 </script>
 
 <script>
+	import { setupSearchButton } from '@mark1russell7/site-pages/chrome';
 	import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
 
 	class SiteSearch extends HTMLElement {
@@ -118,6 +119,8 @@ if (project.trailingSlash === 'never') dataAttributes['data-strip-trailing-slash
 
 			const closeModal = () => dialog.close();
 
+			// the change of this copy: the name of the button has its shortcut keys, as the button shows them
+			setupSearchButton(openBtn);
 			openBtn.addEventListener('click', openModal);
 			// the change of this copy: a pointer on the button or focus on it starts the load before the click
 			for (const name of ['pointerenter', 'focus', 'touchstart']) {

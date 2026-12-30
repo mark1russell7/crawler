@@ -513,7 +513,7 @@ export default function HybridRanks(): ReactElement {
                   data-doc={row.doc}
                   role="option"
                   aria-selected={isSelected}
-                  aria-label={`${String(at + 1)}: ${labelOf(row.doc)}, score ${fixed(row.score, 4)}`}
+                  aria-label={`${String(at + 1)} ${labelOf(row.doc)} ${fixed(row.score, 4)}, the score`}
                   tabIndex={
                     isSelected || (!fused.some((one) => one.doc === selected) && at === 0) ? 0 : -1
                   }
@@ -530,10 +530,10 @@ export default function HybridRanks(): ReactElement {
                   <rect x={layout.midX} y={top} width={layout.midW} height={PILL} rx={5} />
                   <text className="pc-hy-rank" x={layout.midX + 22} y={top + 16.5} textAnchor="end">
                     {at + 1}
-                  </text>
+                  </text>{" "}
                   <text className="pc-hy-label" x={layout.midX + 30} y={top + 16.5}>
                     {labelOf(row.doc)}
-                  </text>
+                  </text>{" "}
                   {layout.values ? (
                     <text
                       className="pc-hy-value"

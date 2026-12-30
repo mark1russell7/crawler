@@ -15,6 +15,12 @@ A prerelease version (`0.2.0-beta.1`) goes to the npm tag `next`. Each other ver
 
 ## Unreleased
 
+## 0.8.12 - 2026-12-30
+
+- The span of a request has no secret in its URL. `send` and `poll` of `polite-crawler/api` remove the `secrets` of the request from the URL before the span starts. Thus a key in the path of a URL does not get into the trace. The transport gets the URL with no change.
+  
+  `checkLink` has the new option `secrets`, so the spans of a link check have no secret too.
+
 ## 0.8.11 - 2026-12-30
 
 - A wrong first lookup of a host does not fail a read. A name lookup can give only addresses with no route for a short time, for example only IPv6 addresses on a network with only IPv4.

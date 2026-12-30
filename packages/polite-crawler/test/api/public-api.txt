@@ -3814,6 +3814,7 @@ interface LinkCheck {
   readonly source?: string | undefined;
   readonly headers?: Readonly<Record<string, string>> | undefined;
   readonly maxHops?: number | undefined;
+  readonly secrets?: readonly string[] | undefined;
   readonly redact?: Redact | undefined;
 }
 

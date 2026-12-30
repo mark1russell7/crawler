@@ -211,6 +211,28 @@ describe("the spans of polite-crawler/api", () => {
     expect(spanText(spans)).not.toContain(KEY);
   });
 
+  it("masks the secrets of a link check, and a key in the host name, with no redact function", async () => {
+    const path = `/csv/${KEY}`;
+    const server = await serve([{ path, method: "HEAD", replies: [{ status: 200 }] }]);
+    const link = { url: `${server.url}${path}`, secrets: [KEY] };
+    expect((await checkLink(fakePace(), transport, link)).verdict).toBe("live");
+    const answer = { status: 200, statusText: "OK", headers: {}, body: "" };
+    const exchange = {
+      method: "GET",
+      url: `https://${KEY}.example.com/v1`,
+      headers: {},
+      body: null,
+    };
+    const input = { source: "Example API", host: "key.example.com", what: "the data", exchange };
+    await send(fakePace(), () => Promise.resolve(answer), { ...input, secrets: [KEY] });
+    const spans = clientSpans(await capture.spans());
+    expect(spans.map((span) => span.attributes["url.full"])).toEqual([
+      `${server.url}/csv/[secret]`,
+      undefined,
+    ]);
+    expect(spanText(spans).toLowerCase()).not.toContain(KEY.toLowerCase());
+  });
+
   it("shows a new try as an event, and the token call as a span with no secret", async () => {
     const server = await serve([
       {

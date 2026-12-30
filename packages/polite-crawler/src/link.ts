@@ -46,7 +46,9 @@ export interface LinkCheck {
   readonly headers?: Readonly<Record<string, string>> | undefined;
   /** This value is the most redirects to follow. The default is `LINK_MAX_HOPS`. */
   readonly maxHops?: number | undefined;
-  /** This function removes the secrets from the text of each error. The default changes nothing. */
+  /** These are the secrets of the URL and of the headers. The check gives them to `redact`, and no span has them. */
+  readonly secrets?: readonly string[] | undefined;
+  /** This function removes the secrets from the text of each error and from the URL of each span. The default changes no error. */
   readonly redact?: Redact | undefined;
 }
 
@@ -136,6 +138,7 @@ export async function checkLink<S extends Signal = AbortSignal>(
           host: url!.host,
           what: `the link ${at}`,
           exchange: { method, url: at, headers: { ...check.headers }, body: null, read: "none" },
+          secrets: check.secrets,
           redact: check.redact,
           ...(resend === undefined ? {} : { resend }),
         },

@@ -1329,7 +1329,7 @@ const answer = await send(pace, transport, {
 - **The reaction is the reaction of the crawler.** `reactToOutcome` sets the rest and the stops of the host after each answer. A 429 waits the `Retry-After`, a 403 stops the host, and five failures in sequence stop it.
 - **Each answer comes back.** The send gives each status to the caller. It throws an `ApiError` only when the API gives no answer, or when the host is stopped.
 - **Tokens.** `tokenStore` keeps one token of the OAuth 2.0 client credentials grant, and `readGrant` reads the answer of the token endpoint. `sendWithToken` gets a new token after a 401 and sends one more time. A second 401 stops the host.
-- **No secret in a message.** Give the keys of the exchange in `secrets`, and a `redact` function. The send gives the text of each error to `redact`. `sendWithToken` adds the token to the secrets. The default `redact` changes nothing, so give one that removes each form of a secret.
+- **No secret in a message or in a span.** Give the keys of the exchange in `secrets`. The send removes each one from the URL of the span. Give a `redact` function too: the send gives the text of each error to it. `sendWithToken` adds the token to the secrets. The default `redact` changes no error, so give one that removes each form of a secret.
 
 ### Poll an API
 

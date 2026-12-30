@@ -1,0 +1,368 @@
+diff --git a/.changeset/host-lookup-from-its-home.md b/.changeset/host-lookup-from-its-home.md
+new file mode 100644
+index 000000000..77aa3ee5b
+--- /dev/null
++++ b/.changeset/host-lookup-from-its-home.md
+@@ -0,0 +1,5 @@
++---
++"@procedures/http": patch
++---
++
++The new lookups after a loopback answer come from `polite-crawler/lookup`, the one home of this code. The counter, the event and the records keep their names and their scope. The event and the records get the attribute `http.host.lookup.fault`.
+diff --git a/packages/http/README.md b/packages/http/README.md
+index ebfa7c703..53ac242da 100644
+--- a/packages/http/README.md
++++ b/packages/http/README.md
+@@ -111,7 +111,7 @@ The API of OpenTelemetry gets each lookup of such a name. The scope is `@procedu
+ | Signal | Name | Content |
+ |---|---|---|
+ | Counter | `http.host.lookups` | The lookups by `http.host.lookup.outcome`: `again`, `recovered`, `refused` or `failed` |
+-| Event of the active span | `http.host.lookup` | The host (`server.address`), the outcome, the number of the lookup, the addresses and the time from the first answer |
++| Event of the active span | `http.host.lookup` | The host (`server.address`), the outcome, the number of the lookup, the addresses, the time from the first answer and the fault (`loopback`) |
+ | WARN log record | none | The same attributes, for each loopback answer |
+ 
+ ### The host policy in other packages
+diff --git a/packages/http/package.json b/packages/http/package.json
+index f3e3a0730..358d19f84 100644
+--- a/packages/http/package.json
++++ b/packages/http/package.json
+@@ -89,9 +89,9 @@
+   },
+   "dependencies": {
+     "@mark1russell7/algebra": "^0.9.24",
+-    "@mark1russell7/service": "^0.15.8",
+     "@opentelemetry/api": "^1.10.0",
+     "@procedures/client": "workspace:^",
++    "polite-crawler": "^0.8.11",
+     "zod": "^4.6.5"
+   }
+ }
+diff --git a/packages/http/src/lookup-again.test.ts b/packages/http/src/lookup-again.test.ts
+index f3b6af330..142d61f11 100644
+--- a/packages/http/src/lookup-again.test.ts
++++ b/packages/http/src/lookup-again.test.ts
+@@ -1,5 +1,5 @@
+ /**
+- * The next lookups after a loopback answer (`lookup-again.ts`), through `checkHost` and through the procedure `http.request`.
++ * The next lookups after a loopback answer (`polite-crawler/lookup`), through `checkHost` and through the procedure `http.request`.
+  *
+  * A false resolver gives a list of answers, and a fake clock moves the waits. Thus no DNS runs, and no test waits for real time.
+  */
+@@ -13,11 +13,11 @@ import { createRegistry, invokePath, outputValue } from "@procedures/client";
+ import fc from "fast-check";
+ import { createServer } from "node:http";
+ import type { AddressInfo } from "node:net";
++import { HOST_LOOKUP_ATTRIBUTES as KEYS, HOST_LOOKUP_EVENT, HOST_LOOKUP_METRIC } from "polite-crawler/lookup";
+ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+ import { createHostFetch } from "./host-fetch.js";
+-import { HOST_LOOKUP_ATTRIBUTES as KEYS, HOST_LOOKUP_EVENT, HOST_LOOKUP_METRIC, HOST_LOOKUP_SCOPE } from "./lookup-again.js";
+ import { createHttpModule } from "./module.js";
+-import { checkHost, createHostPolicy, HOST_NOT_ALLOWED, MAX_LOOPBACK_WAIT_MS, type HostCheckOptions, type HostPolicyOptions, type HostResolver } from "./policy.js";
++import { checkHost, createHostPolicy, HOST_LOOKUP_SCOPE, HOST_NOT_ALLOWED, MAX_LOOPBACK_WAIT_MS, type HostCheckOptions, type HostPolicyOptions, type HostResolver } from "./policy.js";
+ import type { HttpRequestOutput } from "./types.js";
+ 
+ const PATH = ["http", "request"];
+@@ -71,7 +71,7 @@ const forbidden = { code: "FORBIDDEN", reason: HOST_NOT_ALLOWED };
+ 
+ beforeAll(async () => {
+   // The module is in the cache for each test
+-  await import("./lookup-again.js");
++  await import("polite-crawler/lookup");
+ });
+ 
+ describe("a public name with a loopback answer", () => {
+@@ -215,9 +215,9 @@ describe("the telemetry of the lookups", () => {
+   it("has an event, a count and a record for a name that recovers", async () => {
+     const { events, counts, keys, records } = await observed([LOOP, LOOP, GOOD]);
+     expect(events).toEqual([
+-      { [KEYS.host]: HOST, [KEYS.outcome]: "again", [KEYS.number]: 1, [KEYS.addresses]: LOOP, [KEYS.elapsed]: 0 },
+-      { [KEYS.host]: HOST, [KEYS.outcome]: "again", [KEYS.number]: 2, [KEYS.addresses]: LOOP, [KEYS.elapsed]: 1 },
+-      { [KEYS.host]: HOST, [KEYS.outcome]: "recovered", [KEYS.number]: 3, [KEYS.addresses]: GOOD, [KEYS.elapsed]: 3 },
++      { [KEYS.host]: HOST, [KEYS.outcome]: "again", [KEYS.number]: 1, [KEYS.addresses]: LOOP, [KEYS.elapsed]: 0, [KEYS.fault]: "loopback" },
++      { [KEYS.host]: HOST, [KEYS.outcome]: "again", [KEYS.number]: 2, [KEYS.addresses]: LOOP, [KEYS.elapsed]: 1, [KEYS.fault]: "loopback" },
++      { [KEYS.host]: HOST, [KEYS.outcome]: "recovered", [KEYS.number]: 3, [KEYS.addresses]: GOOD, [KEYS.elapsed]: 3, [KEYS.fault]: "loopback" },
+     ]);
+     expect(counts).toEqual({ again: 2, recovered: 1 });
+     // A host name is an attribute with many values, so the metric does not have it
+@@ -234,7 +234,7 @@ describe("the telemetry of the lookups", () => {
+     expect(events).toHaveLength(7);
+     expect(counts).toEqual({ again: 6, refused: 1 });
+     expect(records).toHaveLength(7);
+-    expect(records.at(-1)!.body).toContain("the check refuses it");
++    expect(records.at(-1)!.body).toContain("the client refuses it");
+   });
+ 
+   it.each<[string, Answer]>([
+diff --git a/packages/http/src/lookup-again.ts b/packages/http/src/lookup-again.ts
+deleted file mode 100644
+index 246de58c2..000000000
+--- a/packages/http/src/lookup-again.ts
++++ /dev/null
+@@ -1,191 +0,0 @@
+-/**
+- * The next lookups of a public host whose first answer has only loopback addresses.
+- *
+- * On some test machines, the name of a public host resolves to an address such as `127.0.0.2` for a time. The host check
+- * refuses that address, and the refusal stays. This module asks the same resolver again after a wait:
+- *
+- * - It connects to nothing, and it takes no address from another source. The host check examines each new answer.
+- * - The wait starts at 1 second and doubles up to 8 seconds, with a random part. The loop is `retry` of `@mark1russell7/service`.
+- * - The whole time is at most 30 seconds, and it ends before the time limit of the call. The signal of the call stops it.
+- * - Each of these lookups gives an event on the active span and counts in one metric. Each loopback answer writes one WARN
+- *   record. With no SDK, the API of OpenTelemetry does nothing.
+- *
+- * `policy.ts` loads this module only after such an answer. Thus a call with a good first answer does not load `retry`.
+- */
+-
+-import { retry } from "@mark1russell7/service";
+-import { backoffDelay, type Backoff } from "@mark1russell7/service/backoff";
+-import { delay, realClock, type Clock } from "@mark1russell7/algebra/clock";
+-import { logs, metrics, SeverityNumber, trace, type Attributes } from "@opentelemetry/api";
+-
+-/** The scope name of the metric and the records of the host check. */
+-export const HOST_LOOKUP_SCOPE = "@procedures/http";
+-
+-/** The counter of the lookups of a public host that first gave only loopback addresses, by outcome. */
+-export const HOST_LOOKUP_METRIC = "http.host.lookups";
+-
+-/** The name of the span event of each of these lookups. */
+-export const HOST_LOOKUP_EVENT = "http.host.lookup";
+-
+-/** The attributes of the event, the metric and the record. The metric has only the outcome. */
+-export const HOST_LOOKUP_ATTRIBUTES = {
+-  /** The host name (event and record) */
+-  host: "server.address",
+-  /** The outcome of the lookup: `HostLookupOutcome` (event, metric and record) */
+-  outcome: "http.host.lookup.outcome",
+-  /** The number of the lookup in the check, from 1 (event and record) */
+-  number: "http.host.lookup.number",
+-  /** The addresses of the answer (event and record) */
+-  addresses: "http.host.lookup.addresses",
+-  /** The time from the first answer, in seconds (event and record) */
+-  elapsed: "http.host.lookup.elapsed",
+-} as const;
+-
+-/**
+- * The outcome of a lookup.
+- *
+- * - `again`: a loopback answer, and one more lookup follows.
+- * - `refused`: a loopback answer, and the check refuses the host.
+- * - `recovered`: an address that the policy allows, after a loopback answer.
+- * - `failed`: an error of the resolver, no answer before the limit, or another address that the policy refuses.
+- */
+-export type HostLookupOutcome = "again" | "refused" | "recovered" | "failed";
+-
+-/** The time that the last lookup keeps before the end, in milliseconds. */
+-const LAST_LOOKUP_MS = 1_000;
+-
+-/** The waits: 1, 2, 4 and then 8 seconds. A random part takes up to a quarter of each wait. */
+-const BACKOFF: Backoff = { base: 1_000, factor: 2, cap: 8_000, jitter: { kind: "subtract", fraction: 0.25 } };
+-
+-/** The most lookups. The shortest waits fill the longest time with 9 lookups, so the time is the real limit. */
+-const MOST_LOOKUPS = 12;
+-
+-/** The parts of an answer that this module reads. */
+-export interface LookupAnswer {
+-  /** The addresses of the answer, as text. */
+-  readonly addresses: readonly string[];
+-  /** True when the policy allows one address or more. */
+-  readonly usable: boolean;
+-  /** True when each address is a loopback address that the policy refuses. */
+-  readonly loopback: boolean;
+-}
+-
+-/** The input of `lookUpAgain()`. */
+-export interface LookupAgainOptions<Answer extends LookupAnswer> {
+-  readonly hostname: string;
+-  /** The first answer: only loopback addresses. */
+-  readonly first: Answer;
+-  /** This function asks the resolver one time, and examines the answer. */
+-  readonly lookUp: () => Promise<Answer>;
+-  /** The longest time from the first answer, in milliseconds. */
+-  readonly limitMs: number;
+-  /** The time that the call has left, in milliseconds. The lookups end one second before it. */
+-  readonly remainingMs?: number | undefined;
+-  readonly signal?: AbortSignal | undefined;
+-  readonly clock?: Clock | undefined;
+-  readonly random?: (() => number) | undefined;
+-}
+-
+-/** The last answer, with the count of the lookups and their time. */
+-export interface LookupEnd<Answer extends LookupAnswer> {
+-  readonly answer: Answer;
+-  readonly lookups: number;
+-  readonly elapsedMs: number;
+-}
+-
+-/** A loopback answer, as the error of one try. It does not leave this module. */
+-class LoopbackAnswer extends Error {
+-  override readonly name = "LoopbackAnswer";
+-  /** True when the time has room for one more lookup. */
+-  readonly again: boolean;
+-  constructor(again: boolean) {
+-    super("The answer has only loopback addresses");
+-    this.again = again;
+-  }
+-}
+-
+-/** This function writes the event, the point and the record of one lookup. */
+-function recordLookup(hostname: string, outcome: HostLookupOutcome, number: number, addresses: readonly string[], elapsedMs: number): void {
+-  const keys = HOST_LOOKUP_ATTRIBUTES;
+-  const attributes: Attributes = { [keys.host]: hostname, [keys.outcome]: outcome, [keys.number]: number, [keys.addresses]: [...addresses], [keys.elapsed]: elapsedMs / 1000 };
+-  trace.getActiveSpan()?.addEvent(HOST_LOOKUP_EVENT, attributes);
+-  metrics
+-    .getMeter(HOST_LOOKUP_SCOPE)
+-    .createCounter(HOST_LOOKUP_METRIC, { unit: "{lookup}", description: "The lookups of a public host that first gave only loopback addresses, by outcome." })
+-    .add(1, { [keys.outcome]: outcome });
+-  if (outcome !== "again" && outcome !== "refused") return;
+-  const next = outcome === "again" ? "the check looks it up again" : "the check refuses it";
+-  logs.getLogger(HOST_LOOKUP_SCOPE).emit({ severityNumber: SeverityNumber.WARN, severityText: "WARN", body: `A public host has only loopback addresses, and ${next}`, attributes });
+-}
+-
+-/**
+- * This function looks a host up again until an answer has another address than a loopback address, or until the time ends.
+- * It gives the last answer. The caller refuses a loopback answer.
+- *
+- * @throws The reason of the signal after its abort, or the error of a lookup.
+- */
+-export async function lookUpAgain<Answer extends LookupAnswer>(options: LookupAgainOptions<Answer>): Promise<LookupEnd<Answer>> {
+-  const { hostname, first, lookUp, limitMs, remainingMs = Infinity, signal, clock = realClock, random } = options;
+-  signal?.throwIfAborted();
+-  const started = clock.now();
+-  const elapsed = (): number => clock.now() - started;
+-  const budgetMs = Math.min(limitMs, remainingMs - LAST_LOOKUP_MS);
+-  /** The longest wait that still leaves the last lookup its time. */
+-  const room = (): number => Math.ceil(budgetMs - LAST_LOOKUP_MS - elapsed());
+-  let answer = first;
+-  let lookups = 1;
+-
+-  const ended = new AbortController();
+-  const stop = (): void => ended.abort();
+-  signal?.addEventListener("abort", stop, { once: true });
+-
+-  const tries = retry(
+-    async (attempt): Promise<void> => {
+-      if (attempt > 1) {
+-        lookups = attempt;
+-        let next: Answer;
+-        try {
+-          next = await lookUp();
+-        } catch (error) {
+-          if (!ended.signal.aborted) recordLookup(hostname, "failed", attempt, [], elapsed());
+-          throw error;
+-        }
+-        // The limit or the caller ended the check during this lookup
+-        if (ended.signal.aborted) return;
+-        answer = next;
+-      }
+-      if (!answer.loopback) {
+-        recordLookup(hostname, answer.usable ? "recovered" : "failed", attempt, answer.addresses, elapsed());
+-        return;
+-      }
+-      const again = attempt < MOST_LOOKUPS && room() > 0;
+-      recordLookup(hostname, again ? "again" : "refused", attempt, answer.addresses, elapsed());
+-      throw new LoopbackAnswer(again);
+-    },
+-    {
+-      ...BACKOFF,
+-      tries: MOST_LOOKUPS,
+-      clock,
+-      signal: ended.signal,
+-      // The last wait is shorter, so the last lookup comes near the end of the time
+-      delayOf: (_error, attempt) => Math.max(0, Math.min(backoffDelay(BACKOFF, attempt, random), room())),
+-      retryable: (error) => error instanceof LoopbackAnswer && error.again,
+-    },
+-  );
+-  try {
+-    // A lookup of the system has no signal: the limit ends the wait for it
+-    const late = delay(clock, Math.max(0, budgetMs), ended.signal).then(
+-      () => true,
+-      () => false,
+-    );
+-    if ((await Promise.race([tries.then(() => false), late])) && !signal?.aborted) recordLookup(hostname, "failed", lookups, [], elapsed());
+-  } catch (error) {
+-    signal?.throwIfAborted();
+-    if (!(error instanceof LoopbackAnswer)) throw error;
+-  } finally {
+-    ended.abort();
+-    signal?.removeEventListener("abort", stop);
+-  }
+-  signal?.throwIfAborted();
+-  return { answer, lookups, elapsedMs: elapsed() };
+-}
+diff --git a/packages/http/src/policy.ts b/packages/http/src/policy.ts
+index a90f89f37..b6cf4f8b8 100644
+--- a/packages/http/src/policy.ts
++++ b/packages/http/src/policy.ts
+@@ -14,15 +14,15 @@
+  * reason `host-not-allowed`.
+  *
+  * On some machines, a public name resolves to a loopback address for a time. After an answer with
+- * only such addresses, the check looks the name up again for at most 30 seconds (`lookup-again.ts`).
++ * only such addresses, the check looks the name up again for at most 30 seconds (`polite-crawler/lookup`).
+  * It does not connect to a loopback address, and a last answer with only such addresses is a refusal.
+  */
+ 
+ import { lookup } from "node:dns/promises";
+-import type { Clock } from "@mark1russell7/algebra/clock";
++import { delay, realClock, type Clock } from "@mark1russell7/algebra/clock";
+ import { InvocationError, type ProcedurePath } from "@procedures/client";
+ import { formatAddress, isLocalName, parseAddress, parseRange, rangeHas, specialClass, type AddressBytes, type AddressRange } from "./address.js";
+-import type { LookupAnswer } from "./lookup-again.js";
++import type { LookupAnswer } from "polite-crawler/lookup";
+ 
+ /** The reason of the `FORBIDDEN` error for a host that the policy does not allow. */
+ export const HOST_NOT_ALLOWED = "host-not-allowed";
+@@ -62,6 +62,9 @@ export interface HostPolicyOptions {
+   readonly random?: (() => number) | undefined;
+ }
+ 
++/** The scope name of the metric and the records of the host check. */
++export const HOST_LOOKUP_SCOPE = "@procedures/http";
++
+ /** The default and the largest value of `loopbackWaitMs`. */
+ export const MAX_LOOPBACK_WAIT_MS = 30_000;
+ 
+@@ -201,7 +204,7 @@ function isPublicName(hostname: string): boolean {
+ /** This function examines each address of an answer. A name that `allow` names keeps each address. */
+ function examineAnswer(policy: HostPolicy, hostname: string, port: number, resolved: readonly ResolvedAddress[]): HostAnswer {
+   const addresses = resolved.map((entry) => entry.address);
+-  if (nameAllowed(policy, hostname, port)) return { addresses, allowed: resolved, refusals: [], usable: true, loopback: false };
++  if (nameAllowed(policy, hostname, port)) return { addresses, allowed: resolved, refusals: [], usable: true };
+   const allowed: ResolvedAddress[] = [];
+   const refusals: string[] = [];
+   let loopback = true;
+@@ -213,7 +216,7 @@ function examineAnswer(policy: HostPolicy, hostname: string, port: number, resol
+     // The class of an IPv6 address that holds an IPv4 address is "loopback (in IPv6)"
+     if (refusal === undefined || !bytes || !specialClass(bytes)?.startsWith("loopback")) loopback = false;
+   }
+-  return { addresses, allowed, refusals, usable: allowed.length > 0, loopback };
++  return { addresses, allowed, refusals, usable: allowed.length > 0, wrong: loopback ? "loopback" : undefined };
+ }
+ 
+ /** The words of an error for the source of the addresses and the count of the lookups. */
+@@ -257,11 +260,20 @@ export async function checkHost(policy: HostPolicy, url: URL, procedure: Procedu
+   let answer = await lookUp();
+   let lookups = 1;
+   let elapsedMs = 0;
+-  const { loopbackWaitMs: limitMs = MAX_LOOPBACK_WAIT_MS, clock, random } = policy;
+-  if (answer.loopback && limitMs > 0 && policy.publicHosts && isPublicName(hostname)) {
++  const { loopbackWaitMs: limitMs = MAX_LOOPBACK_WAIT_MS, clock = realClock, random } = policy;
++  if (answer.wrong === "loopback" && limitMs > 0 && policy.publicHosts && isPublicName(hostname)) {
+     // Only this path needs the retry and its telemetry
+-    const { lookUpAgain } = await import("./lookup-again.js");
+-    ({ answer, lookups, elapsedMs } = await lookUpAgain({ hostname, first: answer, lookUp, limitMs, clock, random, ...options }));
++    const { lookUpAgain } = await import("polite-crawler/lookup");
++    ({ answer, lookups, elapsedMs } = await lookUpAgain({
++      hostname,
++      first: answer,
++      lookUp,
++      limitMs,
++      clock: { now: () => clock.now(), sleep: (ms, signal) => delay(clock, ms, signal) },
++      random,
++      scope: HOST_LOOKUP_SCOPE,
++      ...options,
++    }));
+   }
+   if (!answer.usable) {
+     throw hostNotAllowed(procedure, `the host ${hostname} of ${what} is not allowed: ${answer.refusals.join(", ")} (${lookupWords(policy, lookups, elapsedMs)})`);

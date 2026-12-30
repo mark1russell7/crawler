@@ -82,6 +82,7 @@ The reports also show what API Extractor found:
 | `Resend` | `/api` | The mark of a new try of an exchange, for the span of the send. It is new, so the first API clients can change it. |
 | `freshUntil` | `/api` | The end of the freshness of an answer, as RFC 9111 calculates it. A client that keeps answers asks again at that time. It is new, so the first API clients can change it. |
 | `downloadPinned`, `DownloadOptions`, `isNoRead`, `NoRead`, `PINNED_TIMEOUT_MS`, `pinnedClient`, `PinnedClient`, `PinnedClientOptions`, `pinnedFile`, `PinnedSource`, `PinnedTry`, `sha256Of` | `/pinned` | The download of a pinned file. It is new, so the first clients can change it. |
+| `connectAgain`, `HOST_LOOKUP_ATTRIBUTES`, `HOST_LOOKUP_EVENT`, `HOST_LOOKUP_METRIC`, `HOST_LOOKUP_SCOPE`, `HostLookupOutcome`, `LookupAgainOptions`, `LookupAnswer`, `LookupEnd`, `LookupLimits`, `lookUpAgain`, `unreachableAddresses`, `WrongLookup` | `/lookup` | The second lookup of a host after a wrong first answer. It is new, so the first clients can change it. |
 
 These members of stable types are beta:
 
@@ -113,6 +114,8 @@ Version 0.2.0 removes these exports from the root entry point. `durationMs` stay
 Each export of its own in `polite-crawler/api` is beta. The entry also gives the types of its signatures from `/classify` and `/politeness`, and these stay stable. It imports no Node.js module too.
 
 Each export of its own in `polite-crawler/pinned` is beta. The entry also gives the types of its signatures from `/api` and `/politeness`, and each keeps its tier. It imports `node:fs` and `node:crypto`, so it needs Node.js.
+
+Each export of its own in `polite-crawler/lookup` is beta. The entry also gives the type `Clock` from `/politeness`, which stays stable. It imports no Node.js module.
 
 ## What 0.2.0 changes
 
@@ -156,6 +159,7 @@ The package is the MCP server of polite-crawler since 0.2.0. Its tiers follow th
 | --- | --- | --- | --- |
 | polite-crawler root | 238 | 140 | 0 |
 | `/robots`, `/hours`, `/html`, `/classify`, `/politeness`, `/signals`, `/urls`, `/text` | 94 | 2 | 0 |
-| `/api` | 13 | 91 | 0 |
+| `/api` | 14 | 91 | 0 |
 | `/pinned` | 12 | 20 | 0 |
+| `/lookup` | 1 | 13 | 0 |
 | polite-crawler-mcp | 17 | 5 | 0 |

@@ -517,6 +517,8 @@ export const start: typeof startMcpServer = startMcpServer;
     // @opentelemetry/api 1.10 add the API of OpenTelemetry: 24214 B in CI on 2026-12-07. The budget
     // adds 20 percent.
     api: 29_057,
+    // the size of the first version (5520 B, with the API of OpenTelemetry), and 20 percent more
+    lookup: 6624,
     html: 192_000,
   };
   // A budget is the size of an entry and 20 percent more. When the entry shrinks, a budget that

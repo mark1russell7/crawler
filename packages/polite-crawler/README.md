@@ -52,6 +52,7 @@ The package is ESM only, and it includes its TypeScript declarations. It has the
 | `polite-crawler/text` | The decoder of a body in its declared encoding. It imports no module. | Yes |
 | `polite-crawler/api` | The polite send of a documented API, with conditional polls and the OAuth 2.0 client credentials grant. [Send to a documented API](#send-to-a-documented-api) tells how. | Yes |
 | `polite-crawler/pinned` | The download of a file that the client names by its SHA-256, from the mirrors first, at the pace of each host. [Download a pinned file](#download-a-pinned-file) tells how. | No. It needs Node.js. |
+| `polite-crawler/lookup` | The second lookup of a host after a wrong first answer, for a different HTTP client. [Look a host up again](#look-a-host-up-again) tells how. | Yes |
 
 The entry points that work in a browser import no Node.js module. The package loads no MCP SDK and no `zod`: the MCP server is the package `polite-crawler-mcp`.
 
@@ -1264,6 +1265,7 @@ Each request of `fetch` and of `polite-crawler/api` is a span of kind CLIENT. Th
 - **A cut page.** `polite_crawler.truncated` is true when the crawler kept only the first part of the body.
 - **The wait of the host.** The event `polite_crawler.host_wait` marks the end of the wait of the host schedule. Its attribute `polite_crawler.wait_ms` is the wait. Thus a slow call shows the polite wait and the time of the server.
 - **A new try.** A new try of an earlier request has the event `polite_crawler.retry` and the attribute `http.request.resend_count`. `sendWithToken` marks its send after a 401. `checkLink` marks its GET after a HEAD. `downloadPinned` marks each new try. Give `resend` in a `Send` to mark a new try of your own.
+- **A second lookup.** After a wrong first answer, each lookup of a host gives the event `http.host.lookup` and a point of the counter `http.host.lookups`. Each wrong answer also gives a WARN log record. [Look a host up again](#look-a-host-up-again) tells when.
 - **The token.** Each call of the grant of `tokenStore` is a span `polite_crawler.token` of kind INTERNAL. The requests of the grant are its children. The span holds no token and no secret.
 - **The trace context.** By default, no request sends the header `traceparent`, so the trace context does not go to the servers of others. Name your own hosts in `traceparentHosts` of `CrawlerOptions`, `openCrawler` or a `Pace`. An entry with no port, for example `api.example.org`, matches each port. The propagator of your application writes the headers.
 
@@ -1278,6 +1280,26 @@ const pace = {
   traceparentHosts: ["api.internal.example"],
 };
 ```
+
+## Look a host up again
+
+A name lookup can give a wrong answer for a short time. An example is an answer with only IPv6 addresses, on a network that has no route for IPv6. The next lookup of the same name then gives the correct addresses.
+
+- **When.** Each address of the answer has no route from this computer: `ENETUNREACH`, `EHOSTUNREACH` or `EADDRNOTAVAIL` at the connection. A different error gets no second lookup, and a URL with an IP address gets none.
+- **What.** `fetch` of the crawler and `fetchTransport` wait for at most 1 second. Then they ask one more time before they fail. The first request did not start, so the host gets one request.
+- **The limits.** A request with 2 seconds or less before its time limit or its `deadline` gets no second lookup. The wait does not count as a time of the server.
+- **The counter.** `http.host.lookups` counts these lookups by `http.host.lookup.outcome`: `again`, `recovered`, `refused` or `failed`.
+
+The entry point `polite-crawler/lookup` gives the same functions to a different HTTP client. `connectAgain` goes around a client that does its own lookup:
+
+```ts
+import { connectAgain } from "polite-crawler/lookup";
+
+const url = "https://api.example.com/items";
+const response = await connectAgain(url, () => fetch(url), { remainingMs: 30_000 });
+```
+
+`lookUpAgain` is the loop below it, for a client that has the addresses before the connection. Give it the first answer, a function that asks the resolver again, and the limits. It also knows the fault `loopback`: a public name with only loopback addresses.
 
 ## Send to a documented API
 

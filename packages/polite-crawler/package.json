@@ -55,6 +55,7 @@
     "./text": "./src/text.ts",
     "./api": "./src/api.ts",
     "./pinned": "./src/pinned.ts",
+    "./lookup": "./src/lookup.ts",
     "./record.schema.json": "./record.schema.json",
     "./package.json": "./package.json"
   },
@@ -183,6 +184,10 @@
       "./pinned": {
         "types": "./build/pinned.d.mts",
         "default": "./build/pinned.mjs"
+      },
+      "./lookup": {
+        "types": "./build/lookup.d.mts",
+        "default": "./build/lookup.mjs"
       },
       "./record.schema.json": "./record.schema.json",
       "./package.json": "./package.json"

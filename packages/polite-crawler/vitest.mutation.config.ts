@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     include: [
       "src/hoststate.test.ts",
+      "src/lookup.test.ts",
       "src/quota.test.ts",
       "src/robots.conformance.test.ts",
       "src/robots.corpus.test.ts",

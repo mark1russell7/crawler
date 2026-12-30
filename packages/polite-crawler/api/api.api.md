@@ -51,6 +51,13 @@ export interface Classified {
     readonly retryAfterMs: number | undefined;
 }
 
+// @public
+export interface Clock {
+    // (undocumented)
+    readonly now: () => number;
+    readonly sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
+}
+
 // @beta
 export interface Condition {
     readonly digest: string;
@@ -108,6 +115,7 @@ export function fetchTransport(options: FetchTransportOptions): Transport;
 
 // @beta
 export interface FetchTransportOptions {
+    readonly clock?: Clock | undefined;
     readonly fetch?: FetchLike | undefined;
     readonly maxBytes?: number | undefined;
     readonly timeoutMs?: number | undefined;

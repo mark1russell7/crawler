@@ -10,6 +10,7 @@ import { classify } from "./classify.ts";
 import type { Variant } from "./docs.ts";
 import type { EgressOptions } from "./egress.ts";
 import { checkEgress, egressError, egressLookup, egressRefusal } from "./egress.ts";
+import { connectAgain } from "./lookup.ts";
 import { freshUntil, PERMANENT_REDIRECTS } from "./freshness.ts";
 import type {
   Clock,
@@ -2015,7 +2016,8 @@ export class Crawler {
           if (signed !== undefined) Object.assign(headers, signed.headers);
           const signedFacts = signed?.facts ?? {};
           // ── end of signed requests ──
-          const started = this.clock.now();
+          let started = this.clock.now();
+          const endAt = Math.min(started + policy.requestTimeoutMs, request_.deadline ?? Infinity);
           const timeout = AbortSignal.timeout(policy.requestTimeoutMs);
           const abort = AbortSignal.any([timeout, signal]);
           const cancelled = (): boolean => request_.signal?.aborted === true;
@@ -2027,12 +2029,27 @@ export class Crawler {
           this.emit({ type: "request", url, host, transport: "http" });
           let response: Dispatcher.ResponseData;
           try {
-            response = await request(target, {
-              method: "GET",
-              headers: traceHeaders(span, target, this.options.traceparentHosts, headers),
-              dispatcher: this.dispatcher,
-              signal: abort,
-            });
+            // a lookup can give only addresses with no route for a short time: the crawler then asks one more time
+            response = await connectAgain(
+              target,
+              () => {
+                // the wait before the second lookup is not a time of the server
+                started = this.clock.now();
+                return request(target, {
+                  method: "GET",
+                  headers: traceHeaders(span, target, this.options.traceparentHosts, headers),
+                  dispatcher: this.dispatcher,
+                  signal: abort,
+                });
+              },
+              {
+                clock: this.clock,
+                random: this.random,
+                signal: abort,
+                remainingMs: endAt - started,
+                span,
+              },
+            );
           } catch (error) {
             failure = error;
             const egress = egressError(error);

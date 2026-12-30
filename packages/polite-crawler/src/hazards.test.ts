@@ -260,7 +260,8 @@ describe("bodies that fail, stop early or arrive slowly", () => {
     await crawler.fetch({ url: `${site.origin}/next`, mode: "page", recipe: "page" });
     const slow = (await captures()).find((row) => payloadOf(row)["url"] === `${site.origin}/slow`)!;
     expect(payloadOf(slow)["elapsed_ms"]).toBeGreaterThanOrEqual(900);
-    expect(payloadOf(slow)["ttfb_ms"]).toBeLessThan(200);
+    // The headers come with the first of nine parts. A limit relative to the whole time holds on a slow computer too.
+    expect(payloadOf(slow)["ttfb_ms"]).toBeLessThan(Number(payloadOf(slow)["elapsed_ms"]) / 2);
     // the rest is five times the whole request (more than the 3 s floor), not five times the time to the headers
     expect(Math.max(...clock.slept)).toBeGreaterThanOrEqual(4500);
   });

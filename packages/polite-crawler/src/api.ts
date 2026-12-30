@@ -22,6 +22,7 @@
  * compatible with it. `signedFetch` signs each request of a `fetch`.
  */
 import { errorChain } from "@mark1russell7/text/chain";
+import { redactSecrets } from "@mark1russell7/text/redact";
 import { ApiError, BodyLimitError } from "./api-error.ts";
 import { cappedBytes } from "./capped.ts";
 import type { Classified } from "./classify.ts";
@@ -249,11 +250,12 @@ export interface Send {
   /** This value tells what the exchange asks for, in a message, for example `the product P-1`. */
   readonly what: string;
   readonly exchange: Exchange;
-  /** These are the secrets of the exchange. The send gives them to `redact`. */
+  /** These are the secrets of the exchange. The send gives them to `redact`, and no span has them. */
   readonly secrets?: readonly string[] | undefined;
   /**
-   * This function removes the secrets from the text of each error. The default changes nothing.
-   * Give a function that removes each form of a secret, for example `redactSecrets` of `@mark1russell7/text`.
+   * This function removes the secrets from the text of each error, and from the URL of the span. The default changes no
+   * error. For the URL of the span, the default is `redactSecrets` of `@mark1russell7/text`.
+   * Give a function that removes each form of a secret, for example `redactSecrets`.
    */
   readonly redact?: Redact | undefined;
   /** With true, a 401 does not stop the host. The client then gets a new token one time. */
@@ -343,7 +345,9 @@ export async function send<S extends Signal = AbortSignal>(
       scheduler.store.stop(host, reaction.stop.until, reaction.stop.reason);
     return reaction.restMs;
   };
-  const span = startRequestSpan(input.exchange.method, input.exchange.url);
+  // The path of a URL can hold a key, and the span keeps the path. So the mask comes before the span.
+  const { method, url } = input.exchange;
+  const span = startRequestSpan(method, (input.redact ?? redactSecrets)(url, input.secrets ?? []));
   if (input.resend !== undefined) noteRetry(span, input.resend.count, input.resend.reason);
   const queued = pace.now();
   let attempt: Answer | { readonly error: unknown };

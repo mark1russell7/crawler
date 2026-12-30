@@ -538,11 +538,13 @@ export const start: typeof startMcpServer = startMcpServer;
   > = {
     // the size with freshUntil, the quotas of @mark1russell7/service 0.8.20, the kept answers, the
     // seal, the kept replies and the SigV4 signer (8836 B in CI in 0.7.14). The spans of
-    // @opentelemetry/api 1.10 make it 14658 B in CI on 2026-12-07. The budget adds 20 percent.
+    // @opentelemetry/api 1.10 make it 14658 B in CI on 2026-12-07. The mask of the URL of a span,
+    // redactSecrets of @mark1russell7/text, adds about 1.5 kB: 18542 B in CI on 2026-12-30. The
+    // budget adds 20 percent.
     "api without the quota gates": {
       entry: "api",
       without: ["quotaGate", "withQuota"],
-      budget: 17_590,
+      budget: 22_250,
     },
   };
   // The files of @mark1russell7/quantity that a bundle keeps. The limiter converts only times and

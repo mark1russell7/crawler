@@ -7,6 +7,9 @@
  * No attribute holds a secret:
  *
  * - The URL of a span has no query, no fragment and no user information, because a query can hold a key.
+ * - The path of a URL can hold a key too. `send` removes its `secrets` from the URL before the span starts. When the
+ *   key is in the host name, the masked text is not a URL, so the span has no URL and no server address.
+ * - The page path (`Crawler.fetch`) has no input for a secret. Send a URL with a key in its path through `send`.
  * - A span holds no header and no body.
  * - The type of an error is its name or its code, not its message.
  *

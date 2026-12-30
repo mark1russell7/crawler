@@ -272,6 +272,7 @@ export interface LinkCheck {
     readonly headers?: Readonly<Record<string, string>> | undefined;
     readonly maxHops?: number | undefined;
     readonly redact?: Redact | undefined;
+    readonly secrets?: readonly string[] | undefined;
     readonly source?: string | undefined;
     readonly url: string;
 }

@@ -187,6 +187,10 @@ export const traceHeaders = (
   return carrier;
 };
 
+/** This function starts a task with the span as the active span, so an event of the task goes to it. */
+export const withSpan = <T>(span: Span, task: () => T): T =>
+  context.with(trace.setSpan(context.active(), span), task);
+
 /**
  * This function starts a task in a span of kind INTERNAL. The span is active during the task, so the
  * requests of the task are its children. An error of the task gives the type of the error, and not
@@ -202,7 +206,7 @@ export const inSpan = async <T>(
     attributes,
   });
   try {
-    return await context.with(trace.setSpan(context.active(), span), () => task(span));
+    return await withSpan(span, () => task(span));
   } catch (error) {
     span.setAttribute("error.type", errorType(error));
     span.setStatus({ code: SpanStatusCode.ERROR });

@@ -266,6 +266,14 @@ describe("an exchange of polite-crawler/api", () => {
     expect(site.seen).toEqual(["POST /items one item"]);
     expect(network.lookups()).toBe(2);
     expect(await countsOf()).toEqual({ again: 1, recovered: 1 });
+    // the events and the record go to the span of the request, also when the caller has no active span
+    const span = (await capture.spans()).find((one) => one.kind === SpanKind.CLIENT)!;
+    const events = span.events.filter((event) => event.name === HOST_LOOKUP_EVENT);
+    expect(events.map((event) => event.attributes?.[KEYS.outcome])).toEqual(["again", "recovered"]);
+    const records = await capture.logRecords();
+    expect(records.map((record) => record.spanContext?.spanId)).toEqual([
+      span.spanContext().spanId,
+    ]);
   });
 
   it("asks one more time only, and then throws the error with its cause", async () => {

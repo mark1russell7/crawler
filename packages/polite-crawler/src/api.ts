@@ -39,6 +39,7 @@ import {
   noteWait,
   startRequestSpan,
   traceHeaders,
+  withSpan,
 } from "./trace.ts";
 import { connectAgain } from "./lookup.ts";
 import type { KeepOptions, KeptStore } from "./kept.ts";
@@ -362,7 +363,7 @@ export async function send<S extends Signal = AbortSignal>(
           headers === input.exchange.headers ? input.exchange : { ...input.exchange, headers };
         let reply: Reply;
         try {
-          reply = await transport(exchange, signal);
+          reply = await withSpan(span, () => transport(exchange, signal));
         } catch (error) {
           // a quota refused the exchange before it started, so the host keeps its state and its pace.
           // The guard accepts a refusal of another copy of the package too.

@@ -514,6 +514,7 @@ ApiError: ./api#ApiError
 ApiScheduler: ./api#ApiScheduler
 BodyLimitError: ./api#BodyLimitError
 type Classified: ./classify#Classified
+type Clock: .#Clock
 Condition: ./api#Condition
 Conditions: ./api#Conditions
 Exchange: ./api#Exchange
@@ -646,6 +647,23 @@ isNoRead: ./pinned#isNoRead
 pinnedClient: ./pinned#pinnedClient
 pinnedFile: ./pinned#pinnedFile
 sha256Of: ./pinned#sha256Of
+
+## ./lookup (build/lookup.d.mts): names
+
+type Clock: .#Clock
+HOST_LOOKUP_ATTRIBUTES: ./lookup#HOST_LOOKUP_ATTRIBUTES
+HOST_LOOKUP_EVENT: ./lookup#HOST_LOOKUP_EVENT
+HOST_LOOKUP_METRIC: ./lookup#HOST_LOOKUP_METRIC
+HOST_LOOKUP_SCOPE: ./lookup#HOST_LOOKUP_SCOPE
+HostLookupOutcome: ./lookup#HostLookupOutcome
+LookupAgainOptions: ./lookup#LookupAgainOptions
+LookupAnswer: ./lookup#LookupAnswer
+LookupEnd: ./lookup#LookupEnd
+LookupLimits: ./lookup#LookupLimits
+WrongLookup: ./lookup#WrongLookup
+connectAgain: ./lookup#connectAgain
+lookUpAgain: ./lookup#lookUpAgain
+unreachableAddresses: ./lookup#unreachableAddresses
 
 ## ./record.schema.json: no declaration file for ./record.schema.json
 
@@ -3709,6 +3727,7 @@ export interface FetchTransportOptions {
   readonly timeoutMs?: number | undefined;
   readonly fetch?: FetchLike | undefined;
   readonly maxBytes?: number | undefined;
+  readonly clock?: Clock | undefined;
 }
 
 ### ./api#Grant
@@ -4167,6 +4186,73 @@ export declare const readJsonLd: (sources: readonly string[]) => Record<string, 
 
 ### ./html#visibleText
 export declare const visibleText: (root: DomNode) => string;
+
+### ./lookup#HOST_LOOKUP_ATTRIBUTES
+export declare const HOST_LOOKUP_ATTRIBUTES: {
+  readonly host: "server.address";
+  readonly outcome: "http.host.lookup.outcome";
+  readonly number: "http.host.lookup.number";
+  readonly addresses: "http.host.lookup.addresses";
+  readonly elapsed: "http.host.lookup.elapsed";
+  readonly fault: "http.host.lookup.fault";
+};
+
+### ./lookup#HOST_LOOKUP_EVENT
+export declare const HOST_LOOKUP_EVENT = "http.host.lookup";
+
+### ./lookup#HOST_LOOKUP_METRIC
+export declare const HOST_LOOKUP_METRIC = "http.host.lookups";
+
+### ./lookup#HOST_LOOKUP_SCOPE
+export declare const HOST_LOOKUP_SCOPE = "polite-crawler";
+
+### ./lookup#HostLookupOutcome
+export type HostLookupOutcome = "again" | "refused" | "recovered" | "failed";
+
+### ./lookup#LookupAgainOptions
+export interface LookupAgainOptions<Answer extends LookupAnswer> extends LookupLimits {
+  readonly hostname: string;
+  readonly first: Answer;
+  readonly lookUp: () => Promise<Answer>;
+}
+
+### ./lookup#LookupAnswer
+export interface LookupAnswer {
+  readonly addresses: readonly string[];
+  readonly usable: boolean;
+  readonly wrong?: WrongLookup | undefined;
+}
+
+### ./lookup#LookupEnd
+export interface LookupEnd<Answer extends LookupAnswer> {
+  readonly answer: Answer;
+  readonly lookups: number;
+  readonly elapsedMs: number;
+}
+
+### ./lookup#LookupLimits
+export interface LookupLimits {
+  readonly limitMs?: number | undefined;
+  readonly remainingMs?: number | undefined;
+  readonly most?: number | undefined;
+  readonly signal?: AbortSignal | undefined;
+  readonly clock?: Clock | undefined;
+  readonly random?: (() => number) | undefined;
+  readonly scope?: string | undefined;
+  readonly span?: Span | undefined;
+}
+
+### ./lookup#WrongLookup
+export type WrongLookup = "loopback" | "unreachable";
+
+### ./lookup#connectAgain
+export declare function connectAgain<T>(url: string | URL, request: () => Promise<T>, limits?: LookupLimits): Promise<T>;
+
+### ./lookup#lookUpAgain
+export declare function lookUpAgain<Answer extends LookupAnswer>(options: LookupAgainOptions<Answer>): Promise<LookupEnd<Answer>>;
+
+### ./lookup#unreachableAddresses
+export declare function unreachableAddresses(error: unknown): readonly string[] | undefined;
 
 ### ./pinned#DownloadOptions
 export interface DownloadOptions {

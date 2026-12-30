@@ -5,6 +5,7 @@
       "mutate": [
         "src/classify.ts",
         "src/hoststate.ts",
+        "src/lookup.ts",
         "src/politeness.ts",
         "src/reaction.ts",
         "src/robots.ts",

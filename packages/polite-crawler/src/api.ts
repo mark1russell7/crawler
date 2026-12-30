@@ -26,7 +26,7 @@ import { ApiError, BodyLimitError } from "./api-error.ts";
 import { cappedBytes } from "./capped.ts";
 import type { Classified } from "./classify.ts";
 import { classify } from "./classify.ts";
-import type { HostStateStore, Paced, PolicyOptions, ValidatorAnswer } from "./politeness.ts";
+import type { Clock, HostStateStore, Paced, PolicyOptions, ValidatorAnswer } from "./politeness.ts";
 import { policyFor, restAfter, validatorsToSend } from "./politeness.ts";
 import type { OutcomeFacts } from "./reaction.ts";
 import { outcomeResult, reactToOutcome } from "./reaction.ts";
@@ -39,7 +39,9 @@ import {
   noteWait,
   startRequestSpan,
   traceHeaders,
+  withSpan,
 } from "./trace.ts";
+import { connectAgain } from "./lookup.ts";
 import type { KeepOptions, KeptStore } from "./kept.ts";
 import {
   hasValidator,
@@ -50,6 +52,7 @@ import {
   keptRequestHeaders,
 } from "./kept.ts";
 
+export type { Clock } from "./politeness.ts";
 export { ApiError, BodyLimitError, isApiError } from "./api-error.ts";
 export type { Classified, Outcome } from "./classify.ts";
 export { freshUntil } from "./freshness.ts";
@@ -360,7 +363,7 @@ export async function send<S extends Signal = AbortSignal>(
           headers === input.exchange.headers ? input.exchange : { ...input.exchange, headers };
         let reply: Reply;
         try {
-          reply = await transport(exchange, signal);
+          reply = await withSpan(span, () => transport(exchange, signal));
         } catch (error) {
           // a quota refused the exchange before it started, so the host keeps its state and its pace.
           // The guard accepts a refusal of another copy of the package too.
@@ -652,6 +655,11 @@ export interface FetchTransportOptions {
    * replaces it. The default is `API_MAX_BYTES`.
    */
   readonly maxBytes?: number | undefined;
+  /**
+   * This clock waits before the second lookup of a host, after a first lookup that gave only
+   * addresses with no route. The default is the real clock. A test gives a fake clock.
+   */
+  readonly clock?: Clock | undefined;
 }
 
 /** This function tells if a value is a limit of a body: a whole number of bytes, 1 or more. */
@@ -724,6 +732,10 @@ const USER_AGENT = /^[!-~](?:[ -~]{0,510}[!-~])?$/;
  * coding. The text of a body is its UTF-8 decode, as `text()` of `fetch` gives it, with no byte
  * order mark.
  *
+ * A lookup of the host can give only addresses with no route from this computer. The transport then
+ * waits for at most 1 second, and sends the exchange one more time. The first request did not
+ * start, so this is safe for each method. The counter `http.host.lookups` counts these lookups.
+ *
  * A `FetchLike` with no `body` gives the body with `text`, or with `arrayBuffer` for an exchange
  * that reads `bytes`. The transport then examines the size after the read.
  *
@@ -765,13 +777,18 @@ export function fetchTransport(options: FetchTransportOptions): Transport {
     );
     const headers: Record<string, string> = { "user-agent": userAgent, ...exchange.headers };
     try {
-      const response = await fetchOf(exchange.url, {
-        method: exchange.method,
-        headers,
-        ...(exchange.body === null ? {} : { body: exchange.body }),
-        redirect: "manual",
-        signal: both,
-      });
+      const response = await connectAgain(
+        exchange.url,
+        () =>
+          fetchOf(exchange.url, {
+            method: exchange.method,
+            headers,
+            ...(exchange.body === null ? {} : { body: exchange.body }),
+            redirect: "manual",
+            signal: both,
+          }),
+        { clock: options.clock, signal: both, remainingMs: timeoutMs },
+      );
       const replyHeaders: Record<string, string> = {};
       response.headers.forEach((value, name) => {
         replyHeaders[name.toLowerCase()] = value;

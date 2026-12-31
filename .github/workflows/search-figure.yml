@@ -35,12 +35,12 @@ jobs:
         with:
           persist-credentials: false
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@7ec673a06b9924bcc5a81049f627f121be5c2668 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@7ec673a06b9924bcc5a81049f627f121be5c2668 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@ca945514a1cbabebc74d5382ae0dcc376ce54aee # main
       # The first use of the model downloads it from the Hugging Face Hub (approximately 34 MB).
       - name: Rank the corpus
         run: pnpm exec tsx packages/site/scripts/search-figure.ts --out search-figure.json

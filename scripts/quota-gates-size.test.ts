@@ -28,6 +28,13 @@ const GATES: readonly string[] = ["quotaGate", "withQuota"];
  */
 const BUDGET = 10_100;
 
+/**
+ * This part of the budget is the smallest cost that passes. A smaller cost is a gain, and the budget then
+ * comes down with it. Thus a later growth to the old cost fails. The patch of the units in `notes/` gives
+ * 9276 B, which is below this limit of 9393 B.
+ */
+const NEAR = 0.93;
+
 interface Bundle {
   /** The size after the minifier and gzip. */
   readonly size: number;
@@ -67,9 +74,8 @@ void describe("the size of the quota gates in a browser", () => {
   void it("is in the budget, and the budget is near the size", async () => {
     const cost = await costOfGates();
     assert.ok(cost <= BUDGET, `the gates add ${String(cost)} B, the budget is ${String(BUDGET)} B`);
-    // a budget far above the size finds no growth
     assert.ok(
-      cost >= BUDGET * 0.8,
+      cost >= BUDGET * NEAR,
       `the gates add ${String(cost)} B: make the budget ${String(Math.ceil(cost * 1.05))} B`,
     );
   });

@@ -21,6 +21,8 @@ The patch is for [`metrograph-labs/systems`](https://github.com/metrograph-labs/
 - The patch divides the unit system into `unitTable` (read and convert) and `withProducts`. The API of `quantity` stays the same, and its API report does not change.
 - The functions `keyedQuota`, `takeQuotas` and `quotaProblems` go from 8501 B to 7975 B after gzip. The new test `packages/service/src/limiter-bytes.test.ts` holds 8370 B, so it fails without the change.
 - `polite-crawler/api` goes from 28,248 B to 27,889 B, measured with the time entry of the patch in the bundle of this repository.
+- The patch does not bring the entry to 13,500 B, its size of 2026-11. The entry is 18,613 B with no quota gates, because it also has the telemetry, the mask of the secrets and the check of a link. No change to the units can reach that size.
+- Until the patch lands in `systems`, no release has the smaller units. This repository cannot land it.
 - It applies to the commit `f4b68abe` of `systems`. Run `git apply` with the patch. It has a changeset for a PATCH version of `quantity`, and it needs no new package.
 - All tests of `packages/quantity`, three test files of `packages/service` and the type checks of the two packages passed on 2027-01-01.
-- After the release, this repository needs a version of `service` that uses the new `quantity`. Then lower the budget in `scripts/quota-gates-size.test.ts`.
+- After the release, this repository needs a version of `service` that uses the new `quantity`. The test `scripts/quota-gates-size.test.ts` then fails, and its message gives the lower budget.

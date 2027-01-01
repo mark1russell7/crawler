@@ -137,9 +137,10 @@ describe("robots.txt per RFC 9309", () => {
     expect(decide(robots, ["bot"], "/late").allowed).toBe(true);
   });
 
-  it("reads the fetch status: 4xx allows all; 5xx, 429 and silence allow nothing", () => {
+  it("reads the fetch status: 4xx allows all; 5xx, 425, 429 and silence allow nothing", () => {
     expect(robotsFromStatus(404, "")).toBe(ALLOW_ALL);
     expect(robotsFromStatus(403, "")).toBe(ALLOW_ALL);
+    expect(robotsFromStatus(425, "")).toMatchObject({ unreachable: "status 425, too early" });
     expect(robotsFromStatus(429, "")).toMatchObject({ unreachable: "status 429, rate-limited" });
     expect(robotsFromStatus(503, "")).toMatchObject({ unreachable: "status 503" });
     expect(robotsFromStatus(0, undefined)).toMatchObject({ unreachable: "no response" });

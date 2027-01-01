@@ -786,12 +786,13 @@ describe("waits, errors and stops", () => {
     expect((await get("/blog/post")).outcome).toBe("ok");
   });
 
-  it("uses the last good robots.txt while robots.txt answers 503, and asks again minutes later", async () => {
+  /** This function gives the results of a site whose robots.txt answers with a status after 25 hours. */
+  const robotsGoesDown = async (status: number) => {
     let robotsDown = false;
     const site = await serve((request, response) => {
       if (request.url === "/robots.txt") {
         if (robotsDown) {
-          response.writeHead(503);
+          response.writeHead(status);
           response.end();
           return;
         }
@@ -804,20 +805,34 @@ describe("waits, errors and stops", () => {
     const get = (path: string) =>
       crawler.fetch({ url: `${site.origin}${path}`, mode: "page", recipe: "page" });
     const robotsAsked = () => site.paths().filter((path) => path === "/robots.txt").length;
-    expect((await get("/public")).outcome).toBe("ok");
+    const before = (await get("/public")).outcome;
     robotsDown = true;
     clock.advance(25 * 60 * 60 * 1000);
-    // the robots.txt answers 503, and the copy of yesterday still applies
-    expect((await get("/public")).outcome).toBe("ok");
-    expect((await get("/private")).note).toBe("robots.txt disallows it for PoliteCrawler");
-    expect(robotsAsked()).toBe(2);
+    const after = (await get("/public")).outcome;
+    const forbidden = (await get("/private")).note;
+    const asked = [robotsAsked()];
+    for (let step = 0; step < 2; step += 1) {
+      clock.advance(2 * 60 * 1000);
+      await get("/public");
+      asked.push(robotsAsked());
+    }
+    return { before, after, forbidden, asked };
+  };
+  const LAST_GOOD = {
+    before: "ok",
+    // the copy of yesterday still applies
+    after: "ok",
+    forbidden: "robots.txt disallows it for PoliteCrawler",
     // the first wait is half to all of 5 minutes: 3.75 minutes at random 0.5
-    clock.advance(2 * 60 * 1000);
-    await get("/public");
-    expect(robotsAsked()).toBe(2);
-    clock.advance(2 * 60 * 1000);
-    await get("/public");
-    expect(robotsAsked()).toBe(3);
+    asked: [2, 2, 3],
+  };
+
+  it("uses the last good robots.txt while robots.txt answers 503, and asks again minutes later", async () => {
+    expect(await robotsGoesDown(503)).toEqual(LAST_GOOD);
+  });
+
+  it("uses the last good robots.txt while robots.txt answers 425, and asks again minutes later", async () => {
+    expect(await robotsGoesDown(425)).toEqual(LAST_GOOD);
   });
 
   it("honors the Retry-After of an unreachable robots.txt before it asks again", async () => {

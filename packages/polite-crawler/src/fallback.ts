@@ -94,8 +94,8 @@ const HOST_STOPPED = "host stopped";
 
 /**
  * This function tells if the result of a live fetch can get an archived copy, and why. These
- * refusals can: robots.txt, a stop of the host, a 401, a 402, a 403 and a challenge. A 502, 503 or
- * 504, a 5xx error and a dead host can too. A 404, a 429, a cancel and a refusal of the egress
+ * refusals can: robots.txt, a stop of the host, a 401, a 402, a 403 and a challenge. A 425, 502,
+ * 503 or 504, a 5xx error and a dead host can too. A 404, a 429, a cancel and a refusal of the egress
  * policy cannot.
  */
 export const fallbackReason = (indexed: Indexed): FallbackReason | undefined => {

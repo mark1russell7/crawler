@@ -328,11 +328,12 @@ describe("the archived fallback", () => {
     expect((await crawler.read(result.doc!)).archived).toEqual(result.archived);
   });
 
-  it("gives a copy after each kind of refusal: 401, 402, a challenge, 503, 500, a bot check, a stop and a dead host", async () => {
+  it("gives a copy after each kind of refusal: 401, 402, a challenge, 425, 503, 500, a bot check, a stop and a dead host", async () => {
     const urls = {
       unauthorized: "https://a401.test/p",
       payment: "https://a402.test/p",
       challenge: "https://challenge.test/p",
+      early: "https://a425.test/p",
       unavailable: "https://a503.test/p",
       error: "https://a500.test/p",
       botCheck: "https://botcheck.test/p",
@@ -349,6 +350,7 @@ describe("the archived fallback", () => {
         "https://a401.test": only(401),
         "https://a402.test": only(402, { ...TEXT, "crawler-price": "USD 0.01" }),
         "https://challenge.test": only(403, { ...HTML, "cf-mitigated": "challenge" }),
+        "https://a425.test": only(425),
         "https://a503.test": only(503, { ...TEXT, "retry-after": "60" }),
         "https://a500.test": only(500),
         "https://botcheck.test": only(
@@ -376,6 +378,7 @@ describe("the archived fallback", () => {
       unauthorized: { outcome: "blocked", archived: "wayback" },
       payment: { outcome: "payment-required", archived: "wayback" },
       challenge: { outcome: "challenge", archived: "wayback" },
+      early: { outcome: "unavailable", archived: "wayback" },
       unavailable: { outcome: "unavailable", archived: "wayback" },
       error: { outcome: "error", archived: "wayback" },
       botCheck: { outcome: "ok", archived: "wayback" },

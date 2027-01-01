@@ -67,7 +67,7 @@ export interface HostReaction {
  * This function tells how one answer changes the counts of its host. Give the result to
  * `HostStateStore.record`. These are the rules:
  *
- * - A 429, 502, 503 or 504 is a wait.
+ * - A 425, 429, 502, 503 or 504 is a wait.
  * - A different error and a request with no answer are failures. A client error (`isClientError`) is neutral.
  * - Each other outcome is a success. A refusal is a success too, because its stop is the reaction.
  *
@@ -85,7 +85,7 @@ export const outcomeResult = (facts: OutcomeFacts): HostResult => {
  * the result of `outcomeResult`. The `Crawler` and the send of `polite-crawler/api` use it. These
  * are the rules, with the times of the policy:
  *
- * - A 429, 502, 503 or 504 parks the host for its `Retry-After`, or for a backoff with jitter. A
+ * - A 425, 429, 502, 503 or 504 parks the host for its `Retry-After`, or for a backoff with jitter. A
  *   `Retry-After` longer than `maxRetryAfterMs` stops the host for that time, up to 30 days.
  * - A failure parks the host for a backoff with jitter. After `maxFailures` failures in sequence, the host also stops.
  * - A 401 or a 403 stops the host for `blockedStopMs`. A 402 and a bot challenge stop it longer.

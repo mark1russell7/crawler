@@ -94,7 +94,7 @@ describe("checkLink", () => {
   });
 
   it("gives unknown for a bot wall, a rate limit or an error of the server, with no GET after a stop of the host", async () => {
-    for (const status of [401, 403, 429, 503]) {
+    for (const status of [401, 403, 425, 429, 503]) {
       const { transport, sent } = fakeTransport(() => reply(status));
       const result = await checkLink(fakePace().pace, transport, { url: "https://a.example/" });
       expect(result).toMatchObject({ verdict: "unknown", status });

@@ -56,7 +56,7 @@ describe("classifying responses", () => {
   it("keeps a client error apart from a failure of the host", () => {
     for (const status of [400, 405, 406, 409, 413, 414, 422, 451])
       expect(isClientError(status), String(status)).toBe(true);
-    for (const status of [401, 402, 403, 404, 408, 410, 429, 500, 503, 200])
+    for (const status of [401, 402, 403, 404, 408, 410, 425, 429, 500, 503, 200])
       expect(isClientError(status), String(status)).toBe(false);
   });
   it("recognizes challenges, licence demands and refusals", () => {
@@ -77,6 +77,21 @@ describe("classifying responses", () => {
       outcome: "unavailable",
       retryAfterMs: 60_000,
     });
+  });
+  it("gives each status from 400 to 599 that passes with time to the wait or to the failures of the host", () => {
+    const statuses = Array.from({ length: 200 }, (_, index) => 400 + index);
+    const withResult = (wanted: string): number[] =>
+      statuses.filter(
+        (status) =>
+          outcomeResult({ outcome: classify(status, headers({}), now).outcome, status }) === wanted,
+      );
+    // a 425 (Too Early, RFC 8470) asks for the same request again, later
+    const waits = [425, 429, 502, 503, 504];
+    expect(withResult("wait")).toEqual(waits);
+    expect(withResult("failure")).toEqual([
+      408,
+      ...statuses.filter((status) => status >= 500 && !waits.includes(status)),
+    ]);
   });
 });
 

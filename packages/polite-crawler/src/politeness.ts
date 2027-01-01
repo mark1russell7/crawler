@@ -82,7 +82,7 @@ export interface HostStop {
 export interface HostCounts {
   /** This value counts errors and requests with no answer. At the limit of the policy, the host stops. */
   readonly failures: number;
-  /** This value counts the requests to wait (429, 502, 503, 504). It sets the backoff and does not stop the host. */
+  /** This value counts the requests to wait (425, 429, 502, 503, 504). It sets the backoff and does not stop the host. */
   readonly waits: number;
 }
 
@@ -633,7 +633,7 @@ export class HostScheduler {
     return this.store.record(host, "failure").failures;
   }
 
-  /** This value counts the requests to wait (429, 503) of a host in sequence. They do not stop the host. */
+  /** This value counts the requests to wait (425, 429, 502, 503, 504) of a host in sequence. They do not stop the host. */
   waited(host: string): number {
     return this.store.record(host, "wait").waits;
   }

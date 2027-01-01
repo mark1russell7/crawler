@@ -10,8 +10,9 @@
  *   records the price and does not pay. The host stops for 24 hours.
  * - `blocked` (401, 403): RFC 9110 tells a client not to send the request again automatically.
  *   The host stops for 1 hour.
- * - `rate-limited` (429) and `unavailable` (502, 503, 504): the host waits until the time of
+ * - `rate-limited` (429) and `unavailable` (425, 502, 503, 504): the host waits until the time of
  *   Retry-After, or for a backoff with jitter. A busy gateway is a reason to wait, not a failure.
+ *   A 425 (Too Early, RFC 8470) asks for the same request again, later.
  * - `error`: a different status, or no answer. A 5xx or no answer counts toward the stop of the
  *   host. A different 4xx (a 400 or a 422) is a problem of the request, and it does not count.
  *
@@ -110,11 +111,11 @@ export const STOPS_HOST: ReadonlySet<Outcome> = new Set([
 
 /**
  * This function tells if a status is a client error with no meaning for the host. Such a status
- * is a 4xx other than 401, 402, 403, 404, 408, 410 and 429. The request was wrong, and a
+ * is a 4xx other than 401, 402, 403, 404, 408, 410, 425 and 429. The request was wrong, and a
  * different request can succeed. Thus the failure count of the host does not change.
  */
 export const isClientError = (status: number): boolean =>
-  status >= 400 && status < 500 && ![401, 402, 403, 404, 408, 410, 429].includes(status);
+  status >= 400 && status < 500 && ![401, 402, 403, 404, 408, 410, 425, 429].includes(status);
 
 export const classify = (
   status: number,
@@ -147,6 +148,7 @@ export const classify = (
   if (status === 401 || status === 403) return result("blocked");
   if (status === 404 || status === 410) return result("not-found");
   if (status === 429) return result("rate-limited");
-  if (status === 502 || status === 503 || status === 504) return result("unavailable");
+  if (status === 425 || status === 502 || status === 503 || status === 504)
+    return result("unavailable");
   return result("error", status === 0 ? "no response" : `status ${String(status)}`);
 };

@@ -298,7 +298,7 @@ export function statusLine(reply: Reply): string {
  * host first. After the answer, `reactToOutcome` sets the rest of the host and its stops, as for
  * the `Crawler`:
  *
- * - A 429, 502, 503 or 504 parks the host for its `Retry-After`, or for a backoff with jitter.
+ * - A 425, 429, 502, 503 or 504 parks the host for its `Retry-After`, or for a backoff with jitter.
  * - A 401 or a 403 stops the host for 1 hour. A 402 and a bot challenge stop it for 24 hours.
  * - An error 5xx and an exchange with no answer are failures. After 5 failures in sequence, the host stops.
  * - A `QuotaError` of the transport (`withQuota`) does not change the host.

@@ -159,6 +159,27 @@ describe("send", () => {
     }
   });
 
+  it("parks the host after a 425 as after a 503, with and with no Retry-After", async () => {
+    const exchange = async (status: number, headers: Record<string, string>) => {
+      const { pace, clock } = fakePace();
+      const { transport, sent } = fakeTransport(clock, (_, index) =>
+        index === 0 ? reply(status, {}, headers) : reply(200, {}),
+      );
+      const first = await send(pace, transport, input());
+      await send(pace, transport, input());
+      return { first: first.classified, waitMs: sent[1]!.at - sent[0]!.at };
+    };
+    for (const [headers, waitMs] of [
+      [{}, 3750],
+      [{ "retry-after": "30" }, 30_000],
+    ] as const) {
+      const early = await exchange(425, headers);
+      expect(early.waitMs).toBe(waitMs);
+      expect(early.first.outcome).toBe("unavailable");
+      expect(early).toEqual(await exchange(503, headers));
+    }
+  });
+
   it("stops the host for a Retry-After longer than 1 hour", async () => {
     const { pace, clock, scheduler } = fakePace();
     const { transport, sent } = fakeTransport(clock, () =>

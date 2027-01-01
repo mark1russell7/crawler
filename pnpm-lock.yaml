@@ -212,8 +212,8 @@ importers:
         specifier: ^0.4.7
         version: 0.4.7(@types/node@22.20.8)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       '@mark1russell7/ste-lint':
-        specifier: ^0.12.0
-        version: 0.12.2
+        specifier: ^0.14.0
+        version: 0.14.0
       '@mark1russell7/template-cli':
         specifier: ^0.2.0
         version: 0.2.0
@@ -1785,6 +1785,10 @@ packages:
     resolution: {integrity: sha512-Pb978ZnvlAxzcdWtRtqTGb7mZFCvlNrdKnpZqhxQ7gafzeNGf1JqYFuB4RWiLbJzRuFUWjEoAVG5f2TndCIlSg==}
     engines: {node: '>=22'}
 
+  '@mark1russell7/files@0.1.0':
+    resolution: {integrity: sha512-fLusqxHmmj9l5xy/ZTrTUoBp/hoZwP9kRDvElFcD58FQviSw60UFg8/jyPZIXMD7Yvsw0DgvIATVl+kYPtZy0w==}
+    engines: {node: '>=22'}
+
   '@mark1russell7/geo@0.5.33':
     resolution: {integrity: sha512-Q6/58TOkPzF+v5FxPe0HyAHjdqLok+LMr2EmX9QhLzhYkJhrnznAeUmVVJypeNRHwSnN2NUK9GbTdAFgAxMK0Q==}
     engines: {node: '>=22.12'}
@@ -2106,9 +2110,9 @@ packages:
     resolution: {integrity: sha512-LANgtuaGCvL1VGbU61F51sgd3ytmqrgMN3pSihPs5EdD1xq93te7rPllmyPV9mH7QetUabHlcVVUZsf+Ju98cA==}
     engines: {node: '>=22.13'}
 
-  '@mark1russell7/ste-lint@0.12.2':
-    resolution: {integrity: sha512-dBS4IZ8ZLDyY1W52TBBU2vAClvhIIJleGgfoiW+wp29khWpLiBQAFDZ4iIz9N85h/sZr8EVQ3dC6VEO2KFQnBA==}
-    engines: {node: '>=22'}
+  '@mark1russell7/ste-lint@0.14.0':
+    resolution: {integrity: sha512-4NHybRMSYyP96WXs9WKPISe6ZjEGADMMnyTWnav/puPVIL8iPCAqNKelzuok8lLPbOQLaEqNKAqnIaI2uf4y7Q==}
+    engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
 
   '@mark1russell7/strategy-space@0.1.4':
@@ -7182,6 +7186,8 @@ snapshots:
 
   '@mark1russell7/files@0.0.4': {}
 
+  '@mark1russell7/files@0.1.0': {}
+
   '@mark1russell7/geo@0.5.33(@opentelemetry/context-async-hooks@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-node@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(zod@4.6.7)':
     dependencies:
       '@mark1russell7/collections': 0.12.8(@opentelemetry/context-async-hooks@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/core@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-node@0.302.0(@opentelemetry/api@1.10.0)(supports-color@8.1.1))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(zod@4.6.7)
@@ -7405,10 +7411,10 @@ snapshots:
 
   '@mark1russell7/sqlite@0.3.12': {}
 
-  '@mark1russell7/ste-lint@0.12.2':
+  '@mark1russell7/ste-lint@0.14.0':
     dependencies:
-      '@babel/parser': 7.29.21
-      '@mark1russell7/files': 0.0.13
+      '@babel/parser': 8.1.9
+      '@mark1russell7/files': 0.1.0
       js-tokens: 10.0.3
 
   '@mark1russell7/strategy-space@0.1.4':

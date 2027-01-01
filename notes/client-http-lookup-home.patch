@@ -10,10 +10,10 @@ index 000000000..77aa3ee5b
 +
 +The new lookups after a loopback answer come from `polite-crawler/lookup`, the one home of this code. The counter, the event and the records keep their names and their scope. The event and the records get the attribute `http.host.lookup.fault`.
 diff --git a/packages/http/README.md b/packages/http/README.md
-index ebfa7c703..53ac242da 100644
+index cb8d2ace9..ef5aa84c0 100644
 --- a/packages/http/README.md
 +++ b/packages/http/README.md
-@@ -111,7 +111,7 @@ The API of OpenTelemetry gets each lookup of such a name. The scope is `@procedu
+@@ -112,7 +112,7 @@ The API of OpenTelemetry gets each lookup of such a name. The scope is `@procedu
  | Signal | Name | Content |
  |---|---|---|
  | Counter | `http.host.lookups` | The lookups by `http.host.lookup.outcome`: `again`, `recovered`, `refused` or `failed` |
@@ -23,7 +23,7 @@ index ebfa7c703..53ac242da 100644
  
  ### The host policy in other packages
 diff --git a/packages/http/package.json b/packages/http/package.json
-index f3e3a0730..358d19f84 100644
+index 4f51d4cac..93bae3d75 100644
 --- a/packages/http/package.json
 +++ b/packages/http/package.json
 @@ -89,9 +89,9 @@
@@ -38,7 +38,7 @@ index f3e3a0730..358d19f84 100644
    }
  }
 diff --git a/packages/http/src/lookup-again.test.ts b/packages/http/src/lookup-again.test.ts
-index f3b6af330..142d61f11 100644
+index 803dc59e4..cd806dcab 100644
 --- a/packages/http/src/lookup-again.test.ts
 +++ b/packages/http/src/lookup-again.test.ts
 @@ -1,5 +1,5 @@
@@ -71,7 +71,7 @@ index f3b6af330..142d61f11 100644
  });
  
  describe("a public name with a loopback answer", () => {
-@@ -215,9 +215,9 @@ describe("the telemetry of the lookups", () => {
+@@ -245,9 +245,9 @@ describe("the telemetry of the lookups", () => {
    it("has an event, a count and a record for a name that recovers", async () => {
      const { events, counts, keys, records } = await observed([LOOP, LOOP, GOOD]);
      expect(events).toEqual([
@@ -84,7 +84,7 @@ index f3b6af330..142d61f11 100644
      ]);
      expect(counts).toEqual({ again: 2, recovered: 1 });
      // A host name is an attribute with many values, so the metric does not have it
-@@ -234,7 +234,7 @@ describe("the telemetry of the lookups", () => {
+@@ -264,7 +264,7 @@ describe("the telemetry of the lookups", () => {
      expect(events).toHaveLength(7);
      expect(counts).toEqual({ again: 6, refused: 1 });
      expect(records).toHaveLength(7);
@@ -291,16 +291,17 @@ index 246de58c2..000000000
 -  return { answer, lookups, elapsedMs: elapsed() };
 -}
 diff --git a/packages/http/src/policy.ts b/packages/http/src/policy.ts
-index a90f89f37..b6cf4f8b8 100644
+index 9d1e8777d..b264940ff 100644
 --- a/packages/http/src/policy.ts
 +++ b/packages/http/src/policy.ts
-@@ -14,15 +14,15 @@
+@@ -14,16 +14,16 @@
   * reason `host-not-allowed`.
   *
   * On some machines, a public name resolves to a loopback address for a time. After an answer with
 - * only such addresses, the check looks the name up again for at most 30 seconds (`lookup-again.ts`).
 + * only such addresses, the check looks the name up again for at most 30 seconds (`polite-crawler/lookup`).
   * It does not connect to a loopback address, and a last answer with only such addresses is a refusal.
+  * A name of `allow` keeps its loopback addresses. With `loopbackNames: false`, a public name of `allow` gets the new lookups too.
   */
  
  import { lookup } from "node:dns/promises";
@@ -313,7 +314,7 @@ index a90f89f37..b6cf4f8b8 100644
  
  /** The reason of the `FORBIDDEN` error for a host that the policy does not allow. */
  export const HOST_NOT_ALLOWED = "host-not-allowed";
-@@ -62,6 +62,9 @@ export interface HostPolicyOptions {
+@@ -68,6 +68,9 @@ export interface HostPolicyOptions {
    readonly random?: (() => number) | undefined;
  }
  
@@ -323,32 +324,32 @@ index a90f89f37..b6cf4f8b8 100644
  /** The default and the largest value of `loopbackWaitMs`. */
  export const MAX_LOOPBACK_WAIT_MS = 30_000;
  
-@@ -201,7 +204,7 @@ function isPublicName(hostname: string): boolean {
- /** This function examines each address of an answer. A name that `allow` names keeps each address. */
+@@ -211,7 +214,7 @@ function isPublicName(hostname: string): boolean {
  function examineAnswer(policy: HostPolicy, hostname: string, port: number, resolved: readonly ResolvedAddress[]): HostAnswer {
    const addresses = resolved.map((entry) => entry.address);
--  if (nameAllowed(policy, hostname, port)) return { addresses, allowed: resolved, refusals: [], usable: true, loopback: false };
-+  if (nameAllowed(policy, hostname, port)) return { addresses, allowed: resolved, refusals: [], usable: true };
+   const named = nameAllowed(policy, hostname, port);
+-  if (named && (policy.loopbackNames !== false || !isPublicName(hostname))) return { addresses, allowed: resolved, refusals: [], usable: true, loopback: false };
++  if (named && (policy.loopbackNames !== false || !isPublicName(hostname))) return { addresses, allowed: resolved, refusals: [], usable: true };
    const allowed: ResolvedAddress[] = [];
    const refusals: string[] = [];
    let loopback = true;
-@@ -213,7 +216,7 @@ function examineAnswer(policy: HostPolicy, hostname: string, port: number, resol
-     // The class of an IPv6 address that holds an IPv4 address is "loopback (in IPv6)"
-     if (refusal === undefined || !bytes || !specialClass(bytes)?.startsWith("loopback")) loopback = false;
+@@ -225,7 +228,7 @@ function examineAnswer(policy: HostPolicy, hostname: string, port: number, resol
+     else refusals.push(refusal);
+     if (refusal === undefined || !own) loopback = false;
    }
 -  return { addresses, allowed, refusals, usable: allowed.length > 0, loopback };
 +  return { addresses, allowed, refusals, usable: allowed.length > 0, wrong: loopback ? "loopback" : undefined };
  }
  
  /** The words of an error for the source of the addresses and the count of the lookups. */
-@@ -257,11 +260,20 @@ export async function checkHost(policy: HostPolicy, url: URL, procedure: Procedu
+@@ -270,11 +273,20 @@ export async function checkHost(policy: HostPolicy, url: URL, procedure: Procedu
    let answer = await lookUp();
    let lookups = 1;
    let elapsedMs = 0;
 -  const { loopbackWaitMs: limitMs = MAX_LOOPBACK_WAIT_MS, clock, random } = policy;
--  if (answer.loopback && limitMs > 0 && policy.publicHosts && isPublicName(hostname)) {
+-  if (answer.loopback && limitMs > 0 && (policy.publicHosts || nameAllowed(policy, hostname, port)) && isPublicName(hostname)) {
 +  const { loopbackWaitMs: limitMs = MAX_LOOPBACK_WAIT_MS, clock = realClock, random } = policy;
-+  if (answer.wrong === "loopback" && limitMs > 0 && policy.publicHosts && isPublicName(hostname)) {
++  if (answer.wrong === "loopback" && limitMs > 0 && (policy.publicHosts || nameAllowed(policy, hostname, port)) && isPublicName(hostname)) {
      // Only this path needs the retry and its telemetry
 -    const { lookUpAgain } = await import("./lookup-again.js");
 -    ({ answer, lookups, elapsedMs } = await lookUpAgain({ hostname, first: answer, lookUp, limitMs, clock, random, ...options }));

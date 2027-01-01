@@ -18,7 +18,8 @@
  * The function `robotsFromStatus` gives the meaning of the status of the fetch. A 4xx is
  * "unavailable", so all paths are permitted. A 5xx or no response is "unreachable", so no path is
  * permitted. A 429 is unreachable too, as Google does it. A site that limits the rate of its robots
- * file does not ask for a crawl.
+ * file does not ask for a crawl. A 425 (Too Early) asks for the same request later, so it tells
+ * nothing about the file, and it is unreachable too.
  */
 
 export const ROBOTS_MAX_BYTES: number = 500 * 1024;
@@ -462,6 +463,7 @@ export const robotsFromResponse = (
 /** This function gives the meaning of the status of a robots.txt fetch (RFC 9309 §2.3.1). */
 export const robotsFromStatus = (status: number, body: string | undefined): Robots => {
   if (status >= 200 && status < 300) return parseRobots(body ?? "");
+  if (status === 425) return unreachableRobots("status 425, too early");
   if (status === 429) return unreachableRobots("status 429, rate-limited");
   if (status >= 400 && status < 500) return ALLOW_ALL;
   return unreachableRobots(status === 0 ? "no response" : `status ${String(status)}`);

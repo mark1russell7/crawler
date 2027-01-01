@@ -1,6 +1,6 @@
 diff --git a/.changeset/time-entry-no-products.md b/.changeset/time-entry-no-products.md
 new file mode 100644
-index 0000000..2c49ae8
+index 0000000..dc17e66
 --- /dev/null
 +++ b/.changeset/time-entry-no-products.md
 @@ -0,0 +1,5 @@
@@ -8,25 +8,32 @@ index 0000000..2c49ae8
 +"@mark1russell7/quantity": patch
 +---
 +
-+A bundle that only converts times, rates and counts no longer has the code of the products, the quotients and the factors of units. It uses `@mark1russell7/quantity/time`, and the API stays the same. The quota functions of `@mark1russell7/service/limiter` are 526 bytes smaller after gzip.
++A bundle that only converts times, rates and counts no longer has the code of the products, the quotients and the factors of units. It uses `@mark1russell7/quantity/time`, and the API stays the same. The quota functions of `@mark1russell7/service/limiter` are 578 bytes smaller after gzip.
 diff --git a/packages/quantity/src/system.ts b/packages/quantity/src/system.ts
-index d462cba..d11e5e2 100644
+index 034688f..9fec409 100644
 --- a/packages/quantity/src/system.ts
 +++ b/packages/quantity/src/system.ts
-@@ -214,15 +214,18 @@ const ucumFactors = (token: string): string[] => {
+@@ -296,15 +296,25 @@ const ucumFactors = (token: string): string[] => {
    return parts;
  };
  
-+/** A unit table is the part of a unit system that reads and converts units. It has no factors as doubles, no products and no quotients. */
-+export type UnitTable = Omit<UnitSystem, "factorOf" | "multiplyUnits" | "divideUnits">;
++/** A unit table is the part of a unit system that reads and converts units. It has no factors as doubles, no keys, no products and no quotients. */
++export type UnitTable = Omit<UnitSystem, "factorOf" | "unitKey" | "multiplyUnits" | "divideUnits">;
++
++/** This function gives the two units of a conversion, or throws the reason that the one cannot become the other. */
++const pairOf = (table: Pick<UnitTable, "parseUnit" | "whyNotConvertible">, from: string, to: string): readonly [Unit, Unit] => {
++  const why = table.whyNotConvertible(from, to);
++  if (why !== undefined) throw new UnitError(`cannot convert ${shownText(from)} to ${shownText(to)}: ${why}`, "not-convertible");
++  return [table.parseUnit(from), table.parseUnit(to)];
++};
 +
  /**
-- * This function makes a unit system from a table of atoms and the whole spellings of other
-- * systems. Each spelling of an atom (its symbol and its aliases) names one atom only, or the
-- * function throws.
-+ * This function makes a unit table from a table of atoms and the whole spellings of other systems.
-+ * A bundler cannot drop a function of an object. Thus a caller that only converts uses a table and
-+ * not a system, and its bundle does not get the code of `withProducts`.
+- * This function makes a unit system from a table of atoms and the whole spellings of other systems. Each spelling of an atom (its symbol
+- * and its aliases) names one atom only. A whole spelling stands for a unit of the table, and it has no meaning without the list.
+- * Each other table gives an error.
++ * This function makes a unit table from a table of atoms and the whole spellings of other systems. It gives the same errors as `unitSystem`.
++ * A bundler cannot drop a function of an object. Thus a caller that only converts uses a table and not a system, and its bundle does not
++ * get the code of `withProducts`.
   */
 -export const unitSystem = (
 +export const unitTable = (
@@ -37,7 +44,23 @@ index d462cba..d11e5e2 100644
    const bySpelling = new Map<string, Atom>();
    for (const a of atoms) {
      for (const spelling of [a.symbol, ...(a.aliases ?? [])]) {
-@@ -410,6 +413,25 @@ export const unitSystem = (
+@@ -487,21 +497,33 @@ export const unitSystem = (
+     return undefined;
+   };
+ 
+-  /** This function gives the two units of a conversion, or throws the reason that the one cannot become the other. */
+-  const pairOf = (from: string, to: string): readonly [Unit, Unit] => {
+-    const why = whyNotConvertible(from, to);
+-    if (why !== undefined) throw new UnitError(`cannot convert ${shownText(from)} to ${shownText(to)}: ${why}`, "not-convertible");
+-    return [parseUnit(from), parseUnit(to)];
+-  };
+-
+   const convertExact = (value: Rational, from: string, to: string, on?: MeasuredOn): Rational => {
+-    const [a, b] = pairOf(from, to);
++    const [a, b] = pairOf({ parseUnit, whyNotConvertible }, from, to);
+     // one unit needs no work, thus a jiffy is a jiffy with no HZ
+     if (a.symbol === b.symbol) return value;
+     const base = mul(add(value, a.offset ?? ZERO), factorOn(a, on));
      return sub(div(base, factorOn(b, on)), b.offset ?? ZERO);
    };
  
@@ -56,15 +79,24 @@ index d462cba..d11e5e2 100644
 +  };
 +};
 +
-+/** This function adds the factors, the products and the quotients of units to a unit table. The result uses the caches of the table. */
++/** This function adds the factors, the keys, the products and the quotients of units to a unit table. The result uses the caches of the table. */
 +export const withProducts = (table: UnitTable): UnitSystem => {
-+  const { lookupAtom, parseUnit, whyNotConvertible } = table;
++  const { lookupAtom, parseUnit } = table;
 +
-   /**
-    * This function joins the factors of `a` and of `b` to the power `sign`. The factors keep their
-    * order: the factors of `a`, then the new factors of `b`. Thus the product of two units is the same
-@@ -485,19 +507,19 @@ export const unitSystem = (
-   };
+   /** This function gives the factors with no plain number. When only plain numbers stay, it gives the symbol of the one that stays. */
+   const withoutNeutral = (factors: readonly Component[]): readonly Component[] | "count" | "ratio" => {
+     const kept = factors.filter((component) => !isNeutral(component));
+@@ -550,7 +572,7 @@ export const unitSystem = (
+   const factorOf = (from: string, to: string): number => {
+     const known = factors.get(from, to);
+     if (known !== undefined) return known;
+-    const [a, b] = pairOf(from, to);
++    const [a, b] = pairOf(table, from, to);
+     for (const unit of [a, b]) {
+       if (unit.offset !== undefined) {
+         throw new UnitError(`${unit.symbol} is an absolute temperature, and it has no factor: use convert`, "offset");
+@@ -568,20 +590,20 @@ export const unitSystem = (
+     products[sign].get(from, by) ?? products[sign].keep(from, by, productOf(from, by, sign));
  
    return {
 -    atoms,
@@ -74,10 +106,11 @@ index d462cba..d11e5e2 100644
 -    tryParseUnit,
 -    isCanonicalUnit: (spelling) => tryParseUnit(spelling)?.symbol === spelling,
 -    canonicalUnit: (spelling) => parseUnit(spelling).symbol,
++    ...table,
+     unitKey,
 -    kindOf: (spelling) => parseUnit(spelling).kind,
 -    whyNotConvertible,
 -    convertible: (from, to) => whyNotConvertible(from, to) === undefined,
-+    ...table,
      multiplyUnits: (a, b) => productKept(a, b, 1),
      divideUnits: (a, b) => productKept(a, b, -1),
 -    convertExact,
@@ -86,16 +119,16 @@ index d462cba..d11e5e2 100644
  };
 +
 +/**
-+ * This function makes a unit system from a table of atoms and the whole spellings of other
-+ * systems. Each spelling of an atom (its symbol and its aliases) names one atom only, or the
-+ * function throws.
++ * This function makes a unit system from a table of atoms and the whole spellings of other systems. Each spelling of an atom (its symbol
++ * and its aliases) names one atom only. A whole spelling stands for a unit of the table, and it has no meaning without the list.
++ * Each other table gives an error.
 + */
 +export const unitSystem = (
 +  atoms: readonly Atom[],
 +  spellings: Readonly<Record<string, string>> = {},
 +): UnitSystem => withProducts(unitTable(atoms, spellings));
 diff --git a/packages/quantity/src/time.ts b/packages/quantity/src/time.ts
-index 2ebbf87..aaae1b1 100644
+index 9dda25c..67a093c 100644
 --- a/packages/quantity/src/time.ts
 +++ b/packages/quantity/src/time.ts
 @@ -8,7 +8,7 @@
@@ -107,7 +140,7 @@ index 2ebbf87..aaae1b1 100644
  import { DIMENSIONLESS_ATOMS, FREQUENCY_ATOMS, TIME_ATOMS, TIME_SPELLINGS } from "./time-atoms.ts";
  
  export type { Rational } from "@mark1russell7/rational";
-@@ -20,31 +20,34 @@ export { UnitError, sameVector, unitSystem } from "./system.ts";
+@@ -20,36 +20,39 @@ export { UnitError, sameVector, unitErrorCode, unitSystem } from "./system.ts";
  export type { Quantity } from "./quantity.ts";
  export { DIMENSIONLESS_ATOMS, FREQUENCY_ATOMS, TIME_ATOMS, TIME_SPELLINGS } from "./time-atoms.ts";
  
@@ -138,6 +171,11 @@ index 2ebbf87..aaae1b1 100644
 -export const canonicalUnit: (spelling: string) => string = TIME_UNITS.canonicalUnit;
 +export const canonicalUnit: (spelling: string) => string = TABLE.canonicalUnit;
  
+ /** This function gives one text for each unit, whatever the order of its factors, as `unitKey` of the root entry does. */
+-export const unitKey: (spelling: string) => string = TIME_UNITS.unitKey;
++export const unitKey: (spelling: string) => string = (spelling) => TIME_UNITS.unitKey(spelling);
+ 
+ /** This function gives the kind of a unit from its dimensions only, as `kindOf` of the root entry does. */
 -export const kindOf: (spelling: string) => Kind | "derived" = TIME_UNITS.kindOf;
 +export const kindOf: (spelling: string) => Kind | "derived" = TABLE.kindOf;
  
@@ -146,12 +184,13 @@ index 2ebbf87..aaae1b1 100644
 -  TIME_UNITS.whyNotConvertible;
 +  TABLE.whyNotConvertible;
  
+ /** This function tells if `from` can become `to`. A spelling that names no unit of this table gives false, not an error. */
 -export const convertible: (from: string, to: string) => boolean = TIME_UNITS.convertible;
 +export const convertible: (from: string, to: string) => boolean = TABLE.convertible;
  
  /** This function converts a value in one unit, exactly, into another unit. */
  export const convertExact: (
-@@ -52,10 +55,10 @@ export const convertExact: (
+@@ -57,10 +60,10 @@ export const convertExact: (
    from: string,
    to: string,
    on?: MeasuredOn,
@@ -167,7 +206,7 @@ index 2ebbf87..aaae1b1 100644
 +export const divideUnits: (a: string, b: string) => string = (a, b) => TIME_UNITS.divideUnits(a, b);
 diff --git a/packages/service/src/limiter-bytes.test.ts b/packages/service/src/limiter-bytes.test.ts
 new file mode 100644
-index 0000000..843c2d3
+index 0000000..667829b
 --- /dev/null
 +++ b/packages/service/src/limiter-bytes.test.ts
 @@ -0,0 +1,19 @@
@@ -177,8 +216,8 @@ index 0000000..843c2d3
 +// The byte gate of a quota gate in a browser. The limiter converts only times, rates and counts. Thus its bundle
 +// has the units of time and the code that converts them, and not the products of units.
 +
-+/** This limit is about 5% above the measured bytes of 2027-01-01: 7,975. With the products of units in the bundle, it was 8,501. */
-+const LIMIT = 8_370;
++/** This limit is about 5% above the measured bytes of 2027-01-01: 9,163. With the products of units in the bundle, it was 9,741. */
++const LIMIT = 9_620;
 +
 +describe("the bytes of a quota gate in a browser", () => {
 +  it(`are at most ${String(LIMIT)} after gzip`, async () => {

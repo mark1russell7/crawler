@@ -30,8 +30,7 @@ const BUDGET = 10_100;
 
 /**
  * This part of the budget is the smallest cost that passes. A smaller cost is a gain, and the budget then
- * comes down with it. Thus a later growth to the old cost fails. The patch of the units in `notes/` gives
- * 9276 B, which is below this limit of 9393 B.
+ * comes down with it. Thus a later growth to the old cost fails.
  */
 const NEAR = 0.93;
 

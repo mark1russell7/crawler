@@ -19,10 +19,18 @@ The patch is for [`metrograph-labs/systems`](https://github.com/metrograph-labs/
 
 - The entry `/time` leaves out the table of all units. But its unit system is one object, and a bundler cannot drop a function of an object. Thus each bundle has the code of the products, the quotients and the factors of units.
 - The patch divides the unit system into `unitTable` (read and convert) and `withProducts`. The API of `quantity` stays the same, and its API report does not change.
-- The functions `keyedQuota`, `takeQuotas` and `quotaProblems` go from 8501 B to 7975 B after gzip. The new test `packages/service/src/limiter-bytes.test.ts` holds 8370 B, so it fails without the change.
-- `polite-crawler/api` goes from 28,248 B to 27,889 B, measured with the time entry of the patch in the bundle of this repository.
-- The patch does not bring the entry to 13,500 B, its size of 2026-11. The entry is 18,613 B with no quota gates, because it also has the telemetry, the mask of the secrets and the check of a link. No change to the units can reach that size.
+- The functions `keyedQuota`, `takeQuotas` and `quotaProblems` go from 9741 B to 9163 B after gzip. The new test `packages/service/src/limiter-bytes.test.ts` holds 9620 B, so it fails without the change.
+- It applies to the commit `29bf910e` of `systems`. An earlier copy did not apply after `quantity` got new rules for rare units. Run `git apply` with the patch. It has a changeset for a PATCH version of `quantity`, and it needs no new package.
+- All tests of `packages/quantity`, the limiter tests and the size tests of `packages/service`, and the type checks of the two packages passed on 2027-01-01.
 - Until the patch lands in `systems`, no release has the smaller units. This repository cannot land it.
-- It applies to the commit `f4b68abe` of `systems`. Run `git apply` with the patch. It has a changeset for a PATCH version of `quantity`, and it needs no new package.
-- All tests of `packages/quantity`, three test files of `packages/service` and the type checks of the two packages passed on 2027-01-01.
-- After the release, this repository needs a version of `service` that uses the new `quantity`. The test `scripts/quota-gates-size.test.ts` then fails, and its message gives the lower budget.
+
+The table gives the size of `polite-crawler/api` with each time entry in the bundle of this repository, in bytes after gzip.
+
+| Time entry of `quantity` | `polite-crawler/api` | Added by the quota gates |
+| --- | --- | --- |
+| 0.5.4, the version of the lockfile | 28,258 | 9637 |
+| `systems` at `29bf910e` | 29,772 | 11,151 |
+| `systems` at `29bf910e` with the patch | 29,089 | 10,468 |
+
+- The entry does not go back to 13,500 B, its size of 2026-11. It is 18,621 B with no quota gates, because it also has the telemetry, the mask of the secrets and the check of a link. No change to the units can reach that size.
+- The newer `quantity` is larger than 0.5.4, also with the patch. Thus a raise of `service` to a version that uses it breaks two budgets: 10,100 B in `scripts/quota-gates-size.test.ts` and 29,057 B in `scripts/smoke.ts`. Land the patch before that raise, because it makes the two new budgets smaller.

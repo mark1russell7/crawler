@@ -50,12 +50,12 @@ jobs:
         with:
           persist-credentials: false
       # The pnpm version comes from "packageManager" in package.json
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@7a8e9470b1db32c76773fb594dd023c3927456cf # main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: mark1russell7/template/.github/actions/pnpm-install@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@7a8e9470b1db32c76773fb594dd023c3927456cf # main
 
       # The newest daily Tranco list, through polite-crawler: its id, its date and its top 1,000 domains
       - name: Get the Tranco list

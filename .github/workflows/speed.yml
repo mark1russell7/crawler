@@ -40,7 +40,7 @@ jobs:
       match: ${{ steps.changes.outputs.match }}
     steps:
       - id: changes
-        uses: mark1russell7/template/.github/actions/changes@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+        uses: mark1russell7/template/.github/actions/changes@7a8e9470b1db32c76773fb594dd023c3927456cf # main
         with:
           paths: |
             packages/polite-crawler/src/politeness.ts
@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
           # The gate makes a worktree of the base commit.
           fetch-depth: 0
-      - uses: mark1russell7/template/.github/actions/setup-pnpm@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/setup-pnpm@7a8e9470b1db32c76773fb594dd023c3927456cf # main
         with:
           package-json-file: package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -70,8 +70,8 @@ jobs:
           node-version: "24"
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-      - uses: mark1russell7/template/.github/actions/pnpm-install@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
-      - uses: mark1russell7/template/.github/actions/gate-record@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/pnpm-install@7a8e9470b1db32c76773fb594dd023c3927456cf # main
+      - uses: mark1russell7/template/.github/actions/gate-record@7a8e9470b1db32c76773fb594dd023c3927456cf # main
         with:
           mode: start
       - name: Time the host schedule against the base commit
@@ -79,7 +79,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || inputs.base }}
         run: node packages/polite-crawler/bench/speed-gate.ts --base "$BASE" --dir "$RUNNER_TEMP/speed-base"
       # The gate record of the read, as the artifact gate-run-*. A read that blocks also keeps its record.
-      - uses: mark1russell7/template/.github/actions/gate-record@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/gate-record@7a8e9470b1db32c76773fb594dd023c3927456cf # main
         if: always()
         with:
           mode: upload
@@ -92,7 +92,7 @@ jobs:
     timeout-minutes: 10
     permissions: {}
     steps:
-      - uses: mark1russell7/template/.github/actions/gate-summary@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+      - uses: mark1russell7/template/.github/actions/gate-summary@7a8e9470b1db32c76773fb594dd023c3927456cf # main
         with:
           needs: ${{ toJSON(needs) }}
           gate: speed

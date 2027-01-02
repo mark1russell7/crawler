@@ -76,7 +76,7 @@ jobs:
   build:
     name: Build and pack
     needs: verify
-    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-build.yml@7a8e9470b1db32c76773fb594dd023c3927456cf # main
     permissions:
       contents: read
     with:
@@ -130,7 +130,7 @@ jobs:
     name: Version pull request
     needs: build
     if: ${{ !cancelled() && needs.build.result == 'success' && (needs.build.outputs.mode == 'version' || needs.build.outputs.drift != '') }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-version.yml@7a8e9470b1db32c76773fb594dd023c3927456cf # main
     permissions:
       # The branch changeset-release/main and the pull request
       contents: write
@@ -158,7 +158,7 @@ jobs:
       # this repository and release.yml. It downloads the artifact "release" and publishes each
       # version that npm does not have, with provenance (.github/actions/npm-publish of the template).
       - id: publish
-        uses: mark1russell7/template/.github/actions/npm-publish@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+        uses: mark1russell7/template/.github/actions/npm-publish@7a8e9470b1db32c76773fb594dd023c3927456cf # main
 
   mcp-registry:
     name: Publish to the MCP registry
@@ -217,7 +217,7 @@ jobs:
     needs: [build, publish]
     # Also after a failed publish: each version that it published before the failure gets its tag.
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.mode != 'version' }}
-    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@cec1cf928ac2b14ebfdf293c28d5fe8669a48688 # main
+    uses: mark1russell7/template/.github/workflows/reusable-release-tag.yml@7a8e9470b1db32c76773fb594dd023c3927456cf # main
     permissions:
       contents: write
     with:
